@@ -73,6 +73,7 @@ details.card summary::-webkit-details-marker{display:none}
 details.card summary::after{content:"";width:.55rem;height:.55rem;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);margin-left:auto;flex:none;transition:transform .15s}
 details[open].card summary::after{transform:rotate(-135deg)}
 details.card>div{padding:0 1rem 1rem}
+details.card summary:has(.chip)::after{margin-left:.6rem}
 details.sub{margin:0;border-width:1px 0 0;border-radius:0}
 .jp{font-size:1.6rem;line-height:1.45;font-weight:700;word-break:break-all;margin:.3rem 0}
 .big{font-size:2rem;line-height:1.3;font-weight:800;margin:.2rem 0}
@@ -101,6 +102,26 @@ dialog::backdrop{background:#0008}
 .lbl{font-size:.85rem;font-weight:700;color:var(--mu);margin-top:.6rem}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 a{color:var(--ac)}
+
+.now{background:var(--ac);color:var(--on);border:0}
+.now .mu{color:inherit;opacity:.85}
+.now .btn{background:color-mix(in srgb,var(--on) 18%,transparent);color:inherit}.now .btn.p{background:var(--on);color:var(--ac)}
+.nn+.nn{border-top:1px solid color-mix(in srgb,var(--on) 30%,transparent);margin-top:.9rem;padding-top:.9rem}
+.lb2{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.tm{font-size:.85rem;opacity:.85;margin-bottom:.15rem}
+.nn b{font-size:1.15rem;line-height:1.3;display:block}
+.ck{display:flex;gap:.75rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid var(--ln);cursor:pointer;min-height:48px;position:relative}
+.ck:first-of-type{border-top:0}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.bx{width:1.5rem;height:1.5rem;border-radius:8px;border:2px solid var(--mu);flex:none;display:grid;place-items:center;margin-top:.05rem}
+.ck.on .bx{background:var(--ac);border-color:var(--ac)}
+.ck.on .bx::after{content:"";width:.38rem;height:.72rem;border:solid var(--on);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.ck.on .lt{text-decoration:line-through;color:var(--mu)}
+.ck input:focus-visible+.bx{outline:3px solid var(--ac);outline-offset:2px}
+.ck a{font-weight:650}
+.gh{font-size:.8rem;font-weight:700;color:var(--mu);margin:.9rem 0 .1rem;text-transform:uppercase;letter-spacing:.05em}
+.acx{color:var(--ac);font-weight:650}.wab{color:var(--wa);font-weight:700}
+.lost{width:100%;min-height:64px;border:0;border-radius:16px;background:var(--was);color:var(--wa);font:inherit;font-weight:750;font-size:1.1rem;display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.6rem 0 .2rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{header,nav,#fab,.acts,.flt,dialog,.ph,.hero{display:none!important}section{display:block!important}body{padding:0}.card{break-inside:avoid}details>div{display:block!important}}
 </style>
@@ -115,7 +136,8 @@ a{color:var(--ac)}
 <section id="s-info"></section>
 </main>
 <button id="fab"></button>
-<dialog id="nmd"><div class="sh"><div class="gr"></div><div class="shh"><h2 id="nmh"></h2><button class="ib" data-close></button></div><p id="nmp" class="mu sm"></p><div class="nm" id="nml"></div></div></dialog>
+<dialog id="nmd"><div class="sh"><div class="gr"></div><div class="shh"><h2 id="nmh"></h2><button class="ib" data-close></button></div><button class="lost" id="lostb"></button><p id="nmp" class="mu sm"></p><div class="nm" id="nml"></div></div></dialog>
+<dialog id="lsd"><div class="sh"><div class="gr"></div><div class="shh"><h2 id="lsh"></h2><button class="ib" data-close></button></div><div id="lsb"></div></div></dialog>
 <dialog id="std"><div class="sh"><div class="gr"></div><div class="shh"><h2 id="sth"></h2><button class="ib" data-close></button></div><div id="stb"></div></div></dialog>
 <nav id="nav"></nav>
 <script>
@@ -139,6 +161,101 @@ const PHOTOS = {"shirakawa":{"src":"https://images.unsplash.com/photo-1645541842
 /* ===== EDIT HERE: all trip content. {en,id} pairs = bilingual text. img = key in PHOTOS ===== */
 const DATA = {
 verified:'2026-12-03',
+/* plan: time steps for the Now / Next card. at = local time with UTC offset. fix:1 = fixed time (flight, check-in) */
+plan:[
+ {at:'2027-01-14T15:10+07:00',t:{en:'Arrive Soekarno-Hatta Terminal 3',id:'Tiba di Terminal 3 Soekarno-Hatta'},d:{en:'Check in at Singapore Airlines. Bags to Nagoya. Get 2 boarding passes.',id:'Check-in Singapore Airlines. Bagasi ke Nagoya. Minta 2 boarding pass.'},q:'Soekarno-Hatta Terminal 3'},
+ {at:'2027-01-14T18:10+07:00',fix:1,t:{en:'SQ963 departs to Singapore',id:'SQ963 berangkat ke Singapura'}},
+ {at:'2027-01-14T20:55+08:00',fix:1,t:{en:'Land in Singapore. Follow "Transfer" signs.',id:'Mendarat di Singapura. Ikuti tanda "Transfer".'},d:{en:'Rest, eat, charge phones. Stay in the transit area.',id:'Istirahat, makan, isi baterai HP. Tetap di area transit.'}},
+ {at:'2027-01-15T00:35+08:00',t:{en:'Go to the SQ672 gate (security at gate)',id:'Ke gate SQ672 (pemeriksaan di gate)'}},
+ {at:'2027-01-15T01:20+08:00',fix:1,t:{en:'SQ672 departs to Nagoya. Sleep!',id:'SQ672 berangkat ke Nagoya. Tidur!'}},
+ {at:'2027-01-15T08:30+09:00',fix:1,t:{en:'Land at Nagoya Centrair',id:'Mendarat di Nagoya Centrair'},d:{en:'Immigration, bags, customs. SIM and cash in the arrivals lobby (2F).',id:'Imigrasi, bagasi, bea cukai. SIM dan uang tunai di lobi kedatangan (lt. 2).'},q:'Chubu Centrair International Airport'},
+ {at:'2027-01-15T09:15+09:00',t:{en:'μSKY train to Meitetsu Nagoya',id:'Kereta μSKY ke Meitetsu Nagoya'},d:{en:'About 28 min. Buy fare + μticket.',id:'Sekitar 28 menit. Beli tiket + μticket.'},q:'Central Japan International Airport Station'},
+ {at:'2027-01-15T09:50+09:00',t:{en:'Bus to Shirakawa-go (check your ticket time)',id:'Bus ke Shirakawa-go (cek jam di tiket)'},d:{en:'Meitetsu Bus Center 3F. About 2 h 45.',id:'Meitetsu Bus Center lt. 3. Sekitar 2 jam 45 menit.'},q:'Meitetsu Bus Center Nagoya'},
+ {at:'2027-01-15T12:40+09:00',t:{en:'Arrive Shirakawa-go. Lunch, then to WAY SHIRAKAWAGO.',id:'Tiba di Shirakawa-go. Makan siang, lalu ke WAY SHIRAKAWAGO.'},q:'WAY SHIRAKAWAGO, 56-1 Hatogaya, Shirakawa, Gifu'},
+ {at:'2027-01-15T15:00+09:00',t:{en:'Check in at WAY SHIRAKAWAGO (time: see booking)',id:'Check-in WAY SHIRAKAWAGO (jam: lihat booking)'},d:{en:'Rest. Short walk in the village if not tired.',id:'Istirahat. Jalan santai di desa kalau tidak capek.'},q:'WAY SHIRAKAWAGO, 56-1 Hatogaya, Shirakawa, Gifu'},
+ {at:'2027-01-16T08:30+09:00',t:{en:'Wada House, then shuttle to the viewpoint',id:'Rumah Wada, lalu shuttle ke titik pandang'},q:'Wada House Shirakawa-go'},
+ {at:'2027-01-16T10:00+09:00',t:{en:'Check out (time: see booking)',id:'Check-out (jam: lihat booking)'}},
+ {at:'2027-01-16T12:40+09:00',t:{en:'Idea: bus to Kanazawa (about 1 h 15)',id:'Ide: bus ke Kanazawa (sekitar 1 jam 15 menit)'},q:'Shirakawa-go Bus Terminal'},
+ {at:'2027-01-16T14:00+09:00',t:{en:'Kanazawa: hotel not booked yet',id:'Kanazawa: hotel belum dipesan'},q:'Kanazawa Station'},
+ {at:'2027-01-17T10:00+09:00',t:{en:'Idea: Shinkansen Kagayaki to Tokyo (about 2 h 30)',id:'Ide: Shinkansen Kagayaki ke Tokyo (sekitar 2,5 jam)'},q:'Kanazawa Station'},
+ {at:'2027-01-17T13:00+09:00',t:{en:'Tokyo Station → Sangen-jaya (taxi or train)',id:'Stasiun Tokyo → Sangen-jaya (taksi atau kereta)'},q:'LEGALAND Sangenjaya ANNEX, 1-13-12 Kamiuma, Setagaya, Tokyo 154-0011'},
+ {at:'2027-01-17T16:00+09:00',fix:1,t:{en:'Check in at LEGALAND Sangenjaya ANNEX (16:00–22:00)',id:'Check-in LEGALAND Sangenjaya ANNEX (16.00–22.00)'},q:'LEGALAND Sangenjaya ANNEX, 1-13-12 Kamiuma, Setagaya, Tokyo 154-0011'},
+ {at:'2027-01-17T18:30+09:00',t:{en:'Free night view: Carrot Tower 26F',id:'Pemandangan malam gratis: Carrot Tower lt. 26'},q:'Carrot Tower Sangenjaya'},
+ {at:'2027-01-18T09:00+09:00',t:{en:'Meiji Jingu shrine',id:'Kuil Meiji Jingu'},q:'Meiji Jingu'},
+ {at:'2027-01-18T12:30+09:00',t:{en:'Lunch and slow walk on Omotesando',id:'Makan siang dan jalan santai di Omotesando'},q:'Omotesando Station'},
+ {at:'2027-01-18T16:00+09:00',t:{en:'Back to the hotel, or SHIBUYA SKY at sunset',id:'Pulang ke hotel, atau SHIBUYA SKY saat matahari terbenam'},q:'SHIBUYA SKY'},
+ {at:'2027-01-19T09:00+09:00',t:{en:'Tsukiji Outer Market',id:'Pasar Tsukiji'},q:'Tsukiji Outer Market'},
+ {at:'2027-01-19T13:00+09:00',t:{en:'Ginza / GINZA SIX, cafe break',id:'Ginza / GINZA SIX, istirahat di kafe'},q:'GINZA SIX'},
+ {at:'2027-01-20T09:00+09:00',t:{en:'Senso-ji temple (early, before crowds)',id:'Kuil Senso-ji (pagi, sebelum ramai)'},q:'Senso-ji Asakusa'},
+ {at:'2027-01-20T13:00+09:00',t:{en:'Tokyo Skytree and Solamachi',id:'Tokyo Skytree dan Solamachi'},q:'Tokyo Skytree'},
+ {at:'2027-01-20T18:00+09:00',t:{en:'Pack. Ask the hotel about sending bags ahead.',id:'Berkemas. Tanya hotel soal kirim koper duluan.'}},
+ {at:'2027-01-21T09:30+09:00',fix:1,t:{en:'Check out before 10:00, taxi to Shinagawa',id:'Check-out sebelum 10.00, taksi ke Shinagawa'},q:'Shinagawa Station'},
+ {at:'2027-01-21T11:00+09:00',t:{en:'Nozomi Shinkansen to Nagoya (about 1 h 35)',id:'Shinkansen Nozomi ke Nagoya (sekitar 1 jam 35 menit)'},q:'Shinagawa Station'},
+ {at:'2027-01-21T13:30+09:00',t:{en:'μSKY to Centrair. Hotel not booked yet.',id:'μSKY ke Centrair. Hotel belum dipesan.'},q:'Meitetsu Nagoya Station'},
+ {at:'2027-01-22T07:30+09:00',t:{en:'At Centrair: tax refund first, then check-in (3F)',id:'Di Centrair: urus pajak dulu, lalu check-in (lt. 3)'},q:'Chubu Centrair International Airport'},
+ {at:'2027-01-22T10:20+09:00',fix:1,t:{en:'SQ671 departs to Singapore',id:'SQ671 berangkat ke Singapura'}},
+ {at:'2027-01-22T16:15+08:00',fix:1,t:{en:'Land in Singapore: go straight to the SQ964 gate',id:'Mendarat di Singapura: langsung ke gate SQ964'},d:{en:'Only 1 h 05. Do not shop.',id:'Hanya 1 jam 5 menit. Jangan belanja.'}},
+ {at:'2027-01-22T17:20+08:00',fix:1,t:{en:'SQ964 departs to Jakarta',id:'SQ964 berangkat ke Jakarta'}},
+ {at:'2027-01-22T18:10+07:00',fix:1,t:{en:'Home in Jakarta! Show All Indonesia at arrival.',id:'Sampai di Jakarta! Tunjukkan All Indonesia saat tiba.'}}
+],
+/* book: reminders. opens = date booking opens, by = deadline. Ticks are saved on each phone only. */
+book:[
+ {k:'javes',by:'2027-01-07',t:{en:'Japan visa waiver (JAVES) for every passport',id:'Bebas visa Jepang (JAVES) untuk semua paspor'},d:{en:'Without it, no entry to Japan',id:'Tanpa ini, tidak bisa masuk Jepang'},url:'https://www.evisa.mofa.go.jp/'},
+ {k:'h16',by:'2026-12-31',t:{en:'Hotel for 16 Jan (idea: Kanazawa)',id:'Hotel 16 Jan (ide: Kanazawa)'}},
+ {k:'h21',by:'2026-12-31',t:{en:'Hotel for 21 Jan (near Centrair)',id:'Hotel 21 Jan (dekat Centrair)'}},
+ {k:'ins',by:'2027-01-10',t:{en:'Travel insurance',id:'Asuransi perjalanan'}},
+ {k:'bus15',opens:'2026-12-15',by:'2027-01-05',t:{en:'Bus Nagoya → Shirakawa-go, 15 Jan',id:'Bus Nagoya → Shirakawa-go, 15 Jan'},d:{en:'Seats sell out',id:'Kursi bisa habis'},url:'https://www.highwaybus.com/gp/index'},
+ {k:'bus16',opens:'2026-12-16',by:'2027-01-05',t:{en:'Bus Shirakawa-go → Kanazawa, 16 Jan',id:'Bus Shirakawa-go → Kanazawa, 16 Jan'},url:'https://www.highwaybus.com/gp/index'},
+ {k:'sk17',opens:'2026-12-17',by:'2027-01-10',t:{en:'Shinkansen Kanazawa → Tokyo, 17 Jan',id:'Shinkansen Kanazawa → Tokyo, 17 Jan'},d:{en:'JR East eki-net or a JR ticket office',id:'JR East eki-net atau loket JR'}},
+ {k:'sk21',opens:'2026-12-21',by:'2027-01-14',t:{en:'Nozomi Tokyo → Nagoya, 21 Jan',id:'Nozomi Tokyo → Nagoya, 21 Jan'},d:{en:'Bags over 160 cm: book a seat with oversized baggage area',id:'Koper lebih dari 160 cm: pesan kursi dengan area bagasi besar'},url:'https://smart-ex.jp/en/'},
+ {k:'vjw',opens:'2026-12-31',by:'2027-01-12',t:{en:'Visit Japan Web (immigration + customs QR)',id:'Visit Japan Web (QR imigrasi + bea cukai)'},url:'https://services.digital.go.jp/en/visit-japan-web/'},
+ {k:'wch',by:'2027-01-12',t:{en:'SQ wheelchair / buggy help (48 h before)',id:'Bantuan kursi roda / buggy SQ (48 jam sebelum)'},url:'https://www.singaporeair.com/en_UK/id/home'},
+ {k:'meal',by:'2027-01-12',t:{en:'SQ special meals (if needed)',id:'Makanan khusus SQ (kalau perlu)'},url:'https://www.singaporeair.com/en_UK/id/home'},
+ {k:'host',by:'2027-01-13',t:{en:'Tell WAY SHIRAKAWAGO host your arrival time',id:'Beri tahu host WAY SHIRAKAWAGO jam kedatangan'}},
+ {k:'legal',by:'2027-01-16',t:{en:'LEGALAND online pre-registration',id:'Registrasi online LEGALAND'},d:{en:'Link is in the booking email',id:'Link ada di email booking'}},
+ {k:'sky',by:'2027-01-17',t:{en:'SHIBUYA SKY sunset slot, 18 Jan (optional)',id:'SHIBUYA SKY jam matahari terbenam, 18 Jan (opsional)'},url:'https://www.shibuya-scramble-square.com/sky/'},
+ {k:'tree',by:'2027-01-19',t:{en:'Tokyo Skytree tickets online, 20 Jan',id:'Tiket Tokyo Skytree online, 20 Jan'},url:'https://www.tokyo-skytree.jp/en/ticket/'},
+ {k:'allid',opens:'2027-01-19',by:'2027-01-22',t:{en:'All Indonesia arrival form (3 days before)',id:'Formulir kedatangan All Indonesia (H-3)'},url:'https://allindonesia.imigrasi.go.id/'}
+],
+/* pack: packing list groups. Ticks are saved on each phone only. */
+pack:[
+ {h:{en:'Documents',id:'Dokumen'},items:[
+  {k:'pass',en:'Passport (valid 6+ months)',id:'Paspor (berlaku 6 bulan lebih)'},
+  {k:'javes',en:'Visa waiver proof (JAVES)',id:'Bukti bebas visa (JAVES)'},
+  {k:'tix',en:'E-tickets and hotel bookings',id:'E-tiket dan booking hotel'},
+  {k:'vjw',en:'Visit Japan Web QR screenshots',id:'Screenshot QR Visit Japan Web'},
+  {k:'ins',en:'Travel insurance details',id:'Data asuransi perjalanan'},
+  {k:'card',en:'Credit card + some yen cash',id:'Kartu kredit + sedikit uang yen'},
+  {k:'copy',en:'Photo of passport on phone',id:'Foto paspor di HP'}]},
+ {h:{en:'Health',id:'Kesehatan'},items:[
+  {k:'med',en:'Daily medicine + extra, in cabin bag',id:'Obat rutin + cadangan, di tas kabin'},
+  {k:'cold',en:'Pain, cold and stomach medicine',id:'Obat sakit, flu, dan perut'},
+  {k:'plast',en:'Plasters',id:'Plester'},
+  {k:'mask',en:'Masks and hand sanitizer',id:'Masker dan hand sanitizer'},
+  {k:'lip',en:'Lip balm and lotion (dry air)',id:'Lip balm dan lotion (udara kering)'}]},
+ {h:{en:'Phone and power',id:'HP dan listrik'},items:[
+  {k:'chg',en:'Phone chargers',id:'Charger HP'},
+  {k:'plug',en:'Plug adapter (type A, flat 2-pin)',id:'Adaptor colokan (tipe A, 2 pin pipih)'},
+  {k:'pb',en:'Power bank up to 100 Wh (max 2, cabin bag)',id:'Power bank maks 100 Wh (maks 2, tas kabin)'},
+  {k:'sim',en:'eSIM / SIM ready',id:'eSIM / SIM siap'},
+  {k:'off',en:'Offline Google Maps downloaded',id:'Peta offline Google Maps sudah diunduh'}]},
+ {h:{en:'Clothes (cold!)',id:'Pakaian (dingin!)'},items:[
+  {k:'therm',en:'Thermal innerwear',id:'Baju dalam thermal'},
+  {k:'coat',en:'Warm coat',id:'Jaket tebal'},
+  {k:'sweat',en:'Sweater (also for the plane)',id:'Sweter (juga untuk di pesawat)'},
+  {k:'hat',en:'Hat, gloves, scarf',id:'Topi, sarung tangan, syal'},
+  {k:'boots',en:'Waterproof shoes with grip',id:'Sepatu anti-air bersol kasar'},
+  {k:'grip',en:'Snow grips for Shirakawa-go',id:'Alas anti-licin untuk Shirakawa-go'},
+  {k:'sock',en:'Warm socks + compression socks for the flight',id:'Kaus kaki tebal + kaus kaki kompresi untuk terbang'}]},
+ {h:{en:'Other',id:'Lainnya'},items:[
+  {k:'bag',en:'Foldable shopping bag',id:'Tas belanja lipat'},
+  {k:'trash',en:'Small bag for trash',id:'Kantong kecil untuk sampah'},
+  {k:'towel',en:'Small hand towel (many toilets have no paper towels)',id:'Handuk kecil (banyak toilet tanpa tisu tangan)'},
+  {k:'tiss',en:'Tissues and wet wipes',id:'Tisu dan tisu basah'},
+  {k:'umb',en:'Folding umbrella',id:'Payung lipat'},
+  {k:'pillow',en:'Neck pillow',id:'Bantal leher'},
+  {k:'pen',en:'Pen',id:'Pulpen'}]}
+],
 cats:{how:{en:'Basics',id:'Dasar'},tokyo:{en:'Tokyo',id:'Tokyo'},shira:{en:'Shirakawa-go',id:'Shirakawa-go'},plan:{en:'Shirakawa-go',id:'Shirakawa-go'},temple:{en:'Temples',id:'Kuil'},malls:{en:'Malls & streets',id:'Mal & jalan'},shop:{en:'Local shops',id:'Toko lokal'},park:{en:'Parks & views',id:'Taman & pemandangan'},food:{en:'Markets & cafes',id:'Pasar & kafe'}},
 days:[
 {date:'2027-01-14',img:'plane',place:{en:'Jakarta → Singapore',id:'Jakarta → Singapura'},items:[
@@ -196,7 +313,7 @@ baggage:[
  {en:'Liquids in cabin bag: 100 ml or less per bottle.',id:'Cairan di tas kabin: maksimal 100 ml per botol.'}
 ],
 hotels:[
-{dates:{en:'15 → 16 Jan · 1 night',id:'15 → 16 Jan · 1 malam'},name:'WAY SHIRAKAWAGO',img:'shirakawa',addr:{en:'56-1 Hatogaya, Shirakawa-mura, Ono-gun, Gifu 501-5629',id:'56-1 Hatogaya, Shirakawa-mura, Ono-gun, Gifu 501-5629'},
+{dates:{en:'15 → 16 Jan · 1 night',id:'15 → 16 Jan · 1 malam'},name:'WAY SHIRAKAWAGO',nights:['2027-01-15'],img:'shirakawa',addr:{en:'56-1 Hatogaya, Shirakawa-mura, Ono-gun, Gifu 501-5629',id:'56-1 Hatogaya, Shirakawa-mura, Ono-gun, Gifu 501-5629'},
  cin:{en:'From 14:00 or 15:00 (sites differ). Check the booking.',id:'Mulai 14.00 atau 15.00 (tiap situs beda). Cek booking.'},cout:{en:'10:00 or 11:00. Check the booking.',id:'10.00 atau 11.00. Cek booking.'},
  enter:[{en:'Tell the host your arrival time before the trip.',id:'Beri tahu host jam kedatangan sebelum berangkat.'},{en:'Entry instructions come from the host in the booking app. They are not on this site.',id:'Cara masuk dikirim host lewat aplikasi booking. Tidak ditulis di sini.'},{en:'Bring passport (photo ID). Local stay tax is paid there.',id:'Bawa paspor. Pajak menginap dibayar di tempat.'}],
  rules:[{en:'Whole house with kitchen, washing machine, free parking.',id:'Satu rumah, ada dapur, mesin cuci, parkir gratis.'},{en:'No smoking. No pets.',id:'Dilarang merokok. Tidak boleh bawa hewan.'},{en:'About 7–10 min walk to the village. In snow it can take 20+ min. Take a taxi if possible.',id:'Sekitar 7–10 menit jalan kaki ke desa. Saat salju bisa 20 menit lebih. Naik taksi kalau bisa.'}],
@@ -204,7 +321,7 @@ hotels:[
  around:[{i:'🚌',n:{en:'Shirakawa-go Bus Terminal',id:'Terminal Bus Shirakawa-go'},d:{en:'Main bus stop, 1 min from the village. Some Nagoya buses also stop at Hatogaya (鳩ヶ谷), nearer the house. Check your ticket.',id:'Halte utama, 1 menit dari desa. Sebagian bus dari Nagoya juga berhenti di Hatogaya (鳩ヶ谷), lebih dekat ke penginapan. Cek tiket.'},q:'Shirakawa-go Bus Terminal'},
   {i:'ℹ️',n:{en:'Tourist info: +81-5769-6-1013 (9:00–17:00)',id:'Info wisata: +81-5769-6-1013 (9.00–17.00)'},q:'Shirakawa-go Tourist Information Center'}]},
 {tbd:1,dates:{en:'Night of 16 Jan',id:'Malam 16 Jan'},notes:[{en:'Idea: Kanazawa, near the station (bus from Shirakawa-go about 1 h 15). Easy Shinkansen to Tokyo next day.',id:'Ide: Kanazawa, dekat stasiun (bus dari Shirakawa-go sekitar 1 jam 15 menit). Besoknya mudah naik Shinkansen ke Tokyo.'},{en:'Other idea: Takayama old town. But the trip to Tokyo is longer (about 5 h, 2 changes).',id:'Ide lain: kota tua Takayama. Tapi ke Tokyo lebih lama (sekitar 5 jam, 2 kali ganti kereta).'}]},
-{dates:{en:'17 → 21 Jan · 4 nights',id:'17 → 21 Jan · 4 malam'},name:'LEGALAND Sangenjaya ANNEX',img:'sangenjaya',addr:{en:'1-13-12 Kamiuma, Setagaya-ku, Tokyo 154-0011',id:'1-13-12 Kamiuma, Setagaya-ku, Tokyo 154-0011'},phone:'+81-3-6778-7790',
+{dates:{en:'17 → 21 Jan · 4 nights',id:'17 → 21 Jan · 4 malam'},name:'LEGALAND Sangenjaya ANNEX',nights:['2027-01-17','2027-01-18','2027-01-19','2027-01-20'],img:'sangenjaya',addr:{en:'1-13-12 Kamiuma, Setagaya-ku, Tokyo 154-0011',id:'1-13-12 Kamiuma, Setagaya-ku, Tokyo 154-0011'},phone:'+81-3-6778-7790',
  cin:{en:'17 Jan, 16:00–22:00',id:'17 Jan, 16.00–22.00'},cout:{en:'21 Jan, before 10:00',id:'21 Jan, sebelum 10.00'},
  enter:[{en:'Self check-in. Do the online pre-registration before arrival (link is in the booking email).',id:'Check-in sendiri. Isi registrasi online sebelum tiba (link ada di email booking).'},{en:'Door codes come by email/app. They are not on this site.',id:'Kode pintu dikirim lewat email/aplikasi. Tidak ditulis di sini.'}],
  rules:[{en:'See the house rules in the booking message.',id:'Lihat aturan di pesan booking.'},{en:'Be quiet at night. Sort trash as the hotel asks.',id:'Jangan berisik di malam hari. Pisahkan sampah sesuai aturan hotel.'}],
@@ -426,8 +543,8 @@ phrases:[
 };
 </script>
 <script>
-const UI={en:{trip:'Trip',stay:'Stay',eat:'Eat',explore:'Explore',info:'Info',near:'Near me',nearP:'Opens Google Maps around where you are now.',close:'Close',map:'Maps',dir:'Directions',today:'Today',tbd:'To be booked',ver:'Last verified',flights:'Flights',days:'Day by day',taxi:'Show to taxi driver',copy:'Copy',copied:'Copied',addr:'Address',phone:'Phone',in:'Check-in',out:'Check-out',enter:'How to enter',rules:'Good to know',around:'Nearby',effort:{easy:'Easy',medium:'Medium',long:'Long walk'},how:'Getting there',best:'Best time',hours:'Hours',order:'Order',veg:'Vegetarian OK',bag:'Baggage',settings:'Settings',lang:'Language',theme:'Theme',size:'Text size',auto:'Auto',light:'Light',dark:'Dark',emg:'Emergency',guides:'Guides and tips',phr:'Phrases',all:'All',sample:'This is how text looks.',togo:n=>n===1?'1 day to go':n+' days to go',dayN:(n,t)=>'Day '+n+' of '+t,home:'Welcome home',heroT:'Japan, January 2027',photo:'Photo'},
-id:{trip:'Jadwal',stay:'Hotel',eat:'Makan',explore:'Wisata',info:'Info',near:'Dekat saya',nearP:'Membuka Google Maps di sekitar lokasi Anda sekarang.',close:'Tutup',map:'Maps',dir:'Rute',today:'Hari ini',tbd:'Belum dipesan',ver:'Terakhir dicek',flights:'Penerbangan',days:'Jadwal harian',taxi:'Tunjukkan ke sopir taksi',copy:'Salin',copied:'Tersalin',addr:'Alamat',phone:'Telepon',in:'Check-in',out:'Check-out',enter:'Cara masuk',rules:'Perlu diketahui',around:'Sekitar',effort:{easy:'Mudah',medium:'Sedang',long:'Jalan jauh'},how:'Cara ke sana',best:'Waktu terbaik',hours:'Jam buka',order:'Pesan',veg:'Ada vegetarian',bag:'Bagasi',settings:'Pengaturan',lang:'Bahasa',theme:'Tema',size:'Ukuran huruf',auto:'Otomatis',light:'Terang',dark:'Gelap',emg:'Darurat',guides:'Panduan dan tips',phr:'Kalimat penting',all:'Semua',sample:'Begini ukuran hurufnya.',togo:n=>n+' hari lagi',dayN:(n,t)=>'Hari ke-'+n+' dari '+t,home:'Selamat datang di rumah',heroT:'Jepang, Januari 2027',photo:'Foto'}};
+const UI={en:{trip:'Trip',stay:'Stay',eat:'Eat',explore:'Explore',info:'Info',near:'Near me',nearP:'Opens Google Maps around where you are now.',close:'Close',map:'Maps',dir:'Directions',today:'Today',tbd:'To be booked',ver:'Last verified',flights:'Flights',days:'Day by day',taxi:'Show to taxi driver',copy:'Copy',copied:'Copied',addr:'Address',phone:'Phone',in:'Check-in',out:'Check-out',enter:'How to enter',rules:'Good to know',around:'Nearby',effort:{easy:'Easy',medium:'Medium',long:'Long walk'},how:'Getting there',best:'Best time',hours:'Hours',order:'Order',veg:'Vegetarian OK',bag:'Baggage',settings:'Settings',lang:'Language',theme:'Theme',size:'Text size',auto:'Auto',light:'Light',dark:'Dark',emg:'Emergency',guides:'Guides and tips',phr:'Phrases',all:'All',sample:'This is how text looks.',togo:n=>n===1?'1 day to go':n+' days to go',dayN:(n,t)=>'Day '+n+' of '+t,home:'Welcome home',heroT:'Japan, January 2027',photo:'Photo',now:'Now',next:'Next',inT:x=>'in '+x,planned:'planned',first:'First step',min:'min',hr:'h',dys:'days',before:'Before you go',book:'To book',pack:'Packing list',left:n=>n+' left',done:'Done',opens:'Opens',by:'Do by',openNow:'Do now',overdue:'Late! Was due',site:'Website',lost:'I\'m lost',lostB:'I\'m lost: take me to the hotel',tonight:'Tonight\'s hotel',other:'Other hotels',noT:'No hotel set for tonight. Pick one below, or ask station staff for help.',takeMe:'Show this to a taxi driver or police:',callH:'Call hotel',help:'Help lines'},
+id:{trip:'Jadwal',stay:'Hotel',eat:'Makan',explore:'Wisata',info:'Info',near:'Dekat saya',nearP:'Membuka Google Maps di sekitar lokasi Anda sekarang.',close:'Tutup',map:'Maps',dir:'Rute',today:'Hari ini',tbd:'Belum dipesan',ver:'Terakhir dicek',flights:'Penerbangan',days:'Jadwal harian',taxi:'Tunjukkan ke sopir taksi',copy:'Salin',copied:'Tersalin',addr:'Alamat',phone:'Telepon',in:'Check-in',out:'Check-out',enter:'Cara masuk',rules:'Perlu diketahui',around:'Sekitar',effort:{easy:'Mudah',medium:'Sedang',long:'Jalan jauh'},how:'Cara ke sana',best:'Waktu terbaik',hours:'Jam buka',order:'Pesan',veg:'Ada vegetarian',bag:'Bagasi',settings:'Pengaturan',lang:'Bahasa',theme:'Tema',size:'Ukuran huruf',auto:'Otomatis',light:'Terang',dark:'Gelap',emg:'Darurat',guides:'Panduan dan tips',phr:'Kalimat penting',all:'Semua',sample:'Begini ukuran hurufnya.',togo:n=>n+' hari lagi',dayN:(n,t)=>'Hari ke-'+n+' dari '+t,home:'Selamat datang di rumah',heroT:'Jepang, Januari 2027',photo:'Foto',now:'Sekarang',next:'Berikutnya',inT:x=>x+' lagi',planned:'rencana',first:'Langkah pertama',min:'menit',hr:'jam',dys:'hari',before:'Sebelum berangkat',book:'Perlu dipesan',pack:'Daftar bawaan',left:n=>n+' belum',done:'Selesai',opens:'Dibuka',by:'Paling lambat',openNow:'Lakukan sekarang',overdue:'Terlambat! Batasnya',site:'Situs',lost:'Saya tersesat',lostB:'Saya tersesat: antar ke hotel',tonight:'Hotel malam ini',other:'Hotel lain',noT:'Hotel malam ini belum diatur. Pilih di bawah, atau minta tolong petugas stasiun.',takeMe:'Tunjukkan ini ke sopir taksi atau polisi:',callH:'Telepon hotel',help:'Nomor bantuan'}};
 const IC={trip:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',stay:'<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/>',eat:'<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2 1.2-3 4-3 7.5h3"/>',explore:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',set:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',dir:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',go:'<path d="m9 6 6 6-6 6"/>'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const TABS=['trip','stay','eat','explore','info'];
@@ -439,6 +556,11 @@ let L=store.g('lang')||(nl.startsWith('id')||nl.startsWith('ms')?'id':'en');
 let TH=store.g('theme')||'auto';
 let FS=Math.min(FS_MAX,Math.max(FS_MIN,+store.g('fs2')||FS_MIN));
 let EXF='all',EAF='all';
+const NOWQ=new URLSearchParams(location.search).get('now'); // test: ?now=2027-01-15T09:00%2B09:00
+const nowMs=()=>NOWQ?Date.parse(NOWQ):Date.now();
+const todayS=(()=>{const d=new Date(nowMs());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+let CHK;try{CHK=new Set(JSON.parse(store.g('chk')||'[]'))}catch(e){CHK=new Set()}
+const saveChk=()=>store.s('chk',JSON.stringify([...CHK]));
 const u=k=>UI[L][k];
 const t=x=>x==null?'':typeof x==='string'?x:(x[L]??x.en??'');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -454,12 +576,27 @@ const kv=(k,v)=>v&&t(v)?`<dt>${u(k)}</dt><dd>${T(v)}</dd>`:'';
 const credit=p=>`<small>${u('photo')}: <a href="${esc(p.link||p.src)}" target="_blank" rel="noopener">${esc(p.by||'')}</a>${p.lic?' · '+esc(p.lic):''}</small>`;
 const photo=k=>{const p=PHOTOS[k];if(!p)return'';return `<div class="ph"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()">${credit(p)}</div>`};
 function fmtD(s,o){if(!s)return'';return new Date(s+'T12:00:00').toLocaleDateString(L==='id'?'id-ID':'en-GB',o||{day:'numeric',month:'short',year:'numeric'})}
-const todayS=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
 const dDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
 
+function dur(ms){const m=Math.max(1,Math.round(ms/6e4));if(m<60)return m+' '+u('min');const hh=Math.floor(m/60);if(hh<36)return hh+' '+u('hr')+(m%60?' '+m%60+' '+u('min'):'');return Math.round(m/1440)+' '+u('dys')}
+function rNow(){const P=DATA.plan,n=nowMs();let i=-1;P.forEach((p,j)=>{if(Date.parse(p.at)<=n)i=j});
+if(i===P.length-1&&n-Date.parse(P[i].at)>6*36e5)return '';
+const cur=i>=0?P[i]:null,nx=P[i+1];
+const st=(p,lb,x)=>`<div class="nn"><div class="lb2">${lb}</div><div class="tm">${fmtD(p.at.slice(0,10),{weekday:'short',day:'numeric',month:'short'})} · ${p.at.slice(11,16)}${p.fix?'':' · '+u('planned')}</div><b>${T(p.t)}</b>${p.d?`<div class="mu sm">${T(p.d)}</div>`:''}${x||''}</div>`;
+return `<div class="card pad now" id="nowc">${cur?st(cur,u('now'),acts(nx?null:cur.q)):''}${nx?st(nx,(cur?u('next'):u('first'))+' · '+u('inT')(dur(Date.parse(nx.at)-n)),acts(nx.q)):''}</div>`}
+function ck(id,label,sub,cls){const on=CHK.has(id);return `<label class="ck${on?' on':''}"><input type="checkbox" data-ck="${id}"${on?' checked':''}><span class="bx"></span><span><span class="lt">${label}</span>${sub?`<span class="sm ${cls||'mu'}" style="display:block">${sub}</span>`:''}</span></label>`}
+function bstat(b){const sd={day:'numeric',month:'short'};if(CHK.has('b-'+b.k))return[u('done'),'mu'];if(b.by&&todayS>b.by)return[u('overdue')+' '+fmtD(b.by,sd),'wab'];if(b.opens&&todayS<b.opens)return[u('opens')+' '+fmtD(b.opens,sd),'mu'];return[b.by?u('by')+' '+fmtD(b.by,sd):u('openNow'),'acx']}
+function rBefore(){const B=DATA.book,K=DATA.pack,bl=B.filter(b=>!CHK.has('b-'+b.k)).length,pi=K.flatMap(g=>g.items),pl=pi.filter(x=>!CHK.has('p-'+x.k)).length;
+return `<p class="h">${u('before')}</p><details class="card"><summary>${u('book')}<span class="chip${bl?' w':''}" style="margin-left:auto">${bl?u('left')(bl):'✓'}</span></summary><div>${B.map(b=>{const[s,c]=bstat(b);return ck('b-'+b.k,T(b.t),esc(s)+(b.d?' · '+T(b.d):'')+(b.url?` · <a href="${esc(b.url)}" target="_blank" rel="noopener">${u('site')}</a>`:''),c)}).join('')}</div></details><details class="card"><summary>${u('pack')}<span class="chip${pl?'':' a'}" style="margin-left:auto">${pi.length-pl}/${pi.length}</span></summary><div>${K.map(g=>`<div class="gh">${T(g.h)}</div>`+g.items.map(x=>ck('p-'+x.k,T(x))).join('')).join('')}</div></details>`}
+function tonight(){return DATA.hotels.find(x=>x.nights&&x.nights.includes(todayS))||null}
+function rLost(){const h=tonight(),H=DATA.hotels.filter(x=>!x.tbd&&x.jp&&x!==h);
+const card=x=>`<div class="card pad"><span class="chip a">${T(x.dates)}</span><h3 style="margin-top:.3rem">${esc(x.name)}</h3><p class="mu sm" style="margin-top:.5rem">${u('takeMe')}</p><p class="big" lang="ja" style="font-size:1.6rem">この住所まで連れて行ってください</p><p class="jp" lang="ja">${esc(x.jp)}</p><div class="acts"><a class="btn p" target="_blank" rel="noopener" href="${dirU(x.q)}">${ic('dir')}${u('dir')}</a>${x.phone?`<a class="btn" href="tel:${x.phone.replace(/[^+\d]/g,'')}">${ic('tel')}${u('callH')}</a>`:''}</div></div>`;
+const em=DATA.emergency.filter(e=>e.p||/050-/.test(e.n));
+return (h?`<p class="h" style="margin-top:.6rem">${u('tonight')}</p>`+card(h):`<p class="wab">${u('noT')}</p>`)+(H.length?`<p class="h">${h?u('other'):u('stay')}</p>`+H.map(card).join(''):'')+`<p class="h">${u('help')}</p><div class="card">${em.map(e=>`<a class="row" href="tel:${e.n.replace(/[^+\d]/g,'')}"><span class="ic">${ic('tel')}</span><div><b>${T(e.l)}</b><div class="mu">${e.n}</div></div></a>`).join('')}</div>`}
 function rTrip(){const D=DATA,n=dDiff(todayS,START),tot=dDiff(START,END)+1,hp=PHOTOS.tokyo;
 const st=n>0?u('togo')(n):todayS<=END?u('dayN')(1-n,tot):u('home');
 let h=`<div class="hero">${hp?`<img src="${esc(hp.src)}" alt="" onerror="this.remove()">${credit(hp)}`:''}<div><span class="chip a">${esc(st)}</span><b>${u('heroT')}</b><span class="sm">Nagoya · Shirakawa-go · Tokyo</span></div></div>`;
+h+=rNow()+rBefore();
 h+=`<p class="h">${u('days')}</p>`+ver()+DATA.days.map(d=>{const dt=new Date(d.date+'T12:00:00');return `<div class="day${d.date===todayS?' td':''}${d.tbd?' tbd':''}" id="d-${d.date}"><div class="dn"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString(L==='id'?'id-ID':'en-GB',{weekday:'short'})}</span></div><div class="card">${d.img?photo(d.img):''}<div class="pad">${d.date===todayS?`<span class="chip a">${u('today')}</span>`:''}<h3>${T(d.place)}</h3>${list(d.items)}${d.tbd?`<span class="chip w">${T(d.tbd)}</span>`:''}</div></div></div>`}).join('');
 h+=`<p class="h">${u('flights')}</p>`+D.flights.map(f=>`<div class="card pad"><div class="chips" style="margin:0"><span class="chip a">${f.no}</span><span class="chip">${fmtD(f.date,{weekday:'short',day:'numeric',month:'short'})}</span></div><div class="fl"><div><b>${f.from.code}</b><span class="mu sm">${T(f.from.n)} ${f.from.term||''}</span><div class="t">${f.from.time}</div></div><hr><div><b>${f.to.code}</b><span class="mu sm">${T(f.to.n)} ${f.to.term||''}</span><div class="t">${f.to.time}</div></div></div>${f.lay?`<span class="chip${f.layW?' w':''}">${T(f.lay)}</span>`:''}${list(f.notes)}</div>`).join('');
 h+=`<p class="h">${u('bag')}</p><div class="card pad">${list(D.baggage)}</div>`;
@@ -490,7 +627,7 @@ $('#fab').innerHTML=ic('pin')+u('near');
 $('#lang').textContent=L==='id'?'EN':'ID';$('#lang').setAttribute('aria-label',L==='id'?'Switch to English':'Ganti ke Bahasa Indonesia');
 $('#set').innerHTML=ic('set');$('#set').setAttribute('aria-label',u('settings'));
 document.querySelectorAll('[data-close]').forEach(b=>{b.innerHTML=ic('x');b.setAttribute('aria-label',u('close'))});
-$('#nmh').textContent=u('near');$('#nmp').textContent=u('nearP');
+$('#nmh').textContent=u('near');$('#lostb').innerHTML='🆘 '+u('lostB');$('#lsh').textContent=u('lost');$('#nmp').textContent=u('nearP');
 $('#nml').innerHTML=NEAR_ME.map((n,i)=>`<a class="${i<2?'x':''}" href="${mapU(n.q)}" data-q="${esc(n.q)}" target="_blank" rel="noopener"><span>${n.i||''}</span>${esc(L==='id'?n.id_:n.en)}</a>`).join('');
 rSet();show()}
 function rSet(){$('#sth').textContent=u('settings');const seg=(k,opts,cur)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-${k}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
@@ -508,10 +645,13 @@ else if(ds.fs){FS=Math.min(FS_MAX,Math.max(FS_MIN,FS+2*ds.fs));store.s('fs2',FS)
 else if(ds.f){if(ds.f==='ex')EXF=ds.c;else EAF=ds.c;const k=ds.f==='ex'?'explore':'eat';$('#s-'+k).innerHTML=R[k]();const c=$('#s-'+k+' .flt [aria-pressed=true]');c&&c.scrollIntoView({inline:'center',block:'nearest'})}
 else if(b.id==='set'){$('#std').showModal()}
 else if(b.id==='fab'){$('#nmd').showModal()}
+else if(b.id==='lostb'){$('#nmd').close();$('#lsb').innerHTML=rLost();$('#lsd').showModal()}
 else if('close'in ds){b.closest('dialog').close()}
 else if(ds.copy){const s=$('#'+ds.copy).textContent,ok=()=>{b.innerHTML=ic('copy')+u('copied');setTimeout(()=>b.innerHTML=ic('copy')+u('copy'),1500)};
 if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,()=>{});else{const r=document.createRange();r.selectNode($('#'+ds.copy));getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy');ok()}catch(x){}}}
 else if(ds.q){e.preventDefault();nearMe(ds.q)}});
+document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.ck;if(!c)return;e.target.checked?CHK.add(c):CHK.delete(c);saveChk();const r=$('#s-trip'),o=[...r.querySelectorAll('details')].map(d=>d.open);r.innerHTML=rTrip();r.querySelectorAll('details').forEach((d,i)=>d.open=o[i])});
+setInterval(()=>{const el=$('#nowc');if(el)el.outerHTML=rNow()},60000);
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 function nearMe(q){let done=false;const w=window.open('about:blank','_blank');const go=url=>{if(done)return;done=true;if(w&&!w.closed)w.location=url;else location.href=url};
 const tm=setTimeout(()=>go(mapU(q)),3000);

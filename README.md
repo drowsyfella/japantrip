@@ -31,10 +31,18 @@ Open `index.html`. Content lives in three marked blocks:
     - Any other block renders a collapsible section with `steps` (numbered), `list` (bullets) or `phr` (phrase cards).
   - `emergency`, `phrases`.
   - `verified`: the "Last verified" date shown on each tab.
+  - `plan`: the time steps for the Now / Next card at the top of the Trip tab. `at` is the local time with its UTC offset, for example `2027-01-15T08:30+09:00`. Set `fix:1` for fixed times such as flights; other steps show as "planned".
+  - `book`: the To book reminders. `opens` is the date booking opens, `by` is the deadline, and `url` is the official site.
+  - `pack`: the packing list groups.
+  - `nights` on a hotel: the dates for the "I'm lost" sheet, which shows tonight's hotel first.
 - **`PHOTOS`**: the photo list, as `key: {src, by, lic, link}`. Use a photo by adding `img:'key'` to a day, hotel, place or section. Use only freely licensed photos (Unsplash, or Wikimedia Commons with an author and license) and keep the credit fields. Other image hosts also need to be added to `img-src` in `vercel.json` and to `IMG_HOSTS` in `sw.js`.
 - **`DATA.cats`**: the filter chips on Eat and Explore. A block shows under a chip when its `cat` matches.
 - **`UI`**: the labels for buttons and headings.
 - **Text size**: the default is 16px, the smallest step. A+ in Settings goes up to 26px (`FS_MIN` / `FS_MAX`).
+
+Ticks on the To book and packing lists are saved on each phone only (localStorage). They are not shared between phones.
+
+To test the Now / Next card at another time, add `?now=` to the URL, for example `?now=2027-01-15T09:20%2B09:00`.
 
 After editing, bump `V` in `sw.js` (for example to `trip-v2`) so phones load the new version.
 
