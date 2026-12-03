@@ -1,3 +1,64 @@
 # japantrip
 
-Family trip itinerary site (static).
+A small static itinerary site for a family trip to Japan (14–22 Jan 2027). It has English and Bahasa Indonesia, light and dark mode, and big text. It is built for older parents using a phone.
+
+- One `index.html` file with inline CSS and JS. No framework, no web fonts, no CDN, no analytics.
+- Total size is about 66 KB.
+- After the first visit it works offline (`sw.js`), and it can be added to the home screen (`manifest.webmanifest`).
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole site: styles, content (`DATA`), Near me buttons (`NEAR_ME`), UI text (`UI`) |
+| `sw.js` | Offline cache, network first |
+| `manifest.webmanifest`, `icon.svg` | Add to Home Screen |
+| `vercel.json` | noindex, security headers and cache headers |
+
+## Editing content
+
+Open `index.html`. Content lives in three marked blocks:
+
+- **`NEAR_ME`**: the Near me buttons. Each line is one button: `{ id, en, id_, q, i }`. `q` is the Google Maps search term and `i` is the emoji. The first two entries are shown as the biggest buttons.
+- **`DATA`**: all trip content. Any text is a `{en:'…', id:'…'}` pair, or a plain string if it is the same in both languages.
+  - `days`: the day-by-day timeline. Add `tbd` to mark a day as not booked.
+  - `flights`, `baggage`.
+  - `hotels`: an entry with `tbd:1` shows the "To be booked" placeholder. Replace it with a full hotel object once booked. Hotel fields:
+    - `q` is the Google Maps query.
+    - `jp` is the Japanese address shown in the taxi card.
+  - `eat`, `explore`, `info`: these are lists of blocks.
+    - A block with `places` renders a list of place cards with `name, jp, area, why, effort (easy|medium|long), how, best, hours, order, price, veg, q`.
+    - Any other block renders a collapsible section with `steps` (numbered), `list` (bullets) or `phr` (phrase cards).
+  - `emergency`, `phrases`.
+  - `verified`: the "Last verified" date shown on each tab.
+- **`UI`**: the labels for buttons and headings.
+
+After editing, bump `V` in `sw.js` (for example to `trip-v2`) so phones load the new version.
+
+### Privacy (the URL is public)
+
+Never add any of these:
+
+- passport numbers
+- door PINs or check-in codes
+- booking or confirmation numbers
+- pre-registration links
+- personal emails or phone numbers
+- traveler names
+
+Hotel phone numbers are fine.
+
+## Run locally
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open http://localhost:4173.
+
+## Deploy to Vercel
+
+1. Import this repo at vercel.com/new. Framework preset: **Other**. No build command. Output directory: `.` (root).
+2. Deploy. `vercel.json` adds the `X-Robots-Tag: noindex` header and the security headers.
+3. Use a non-obvious project name, because anyone with the URL can open the site.
+4. After deploying, test the Near me buttons on a real phone, because location permission behaves differently on each device.
