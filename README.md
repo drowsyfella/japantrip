@@ -3,7 +3,7 @@
 A small static itinerary site for a family trip to Japan (14–22 Jan 2027). It has English and Bahasa Indonesia, light and dark mode, and big text. It is built for older parents using a phone.
 
 - One `index.html` file with inline CSS and JS. No framework, no web fonts, no CDN, no analytics.
-- Total size is about 66 KB.
+- The page itself is about 88 KB. Photos load from Unsplash and Wikimedia Commons, so they don't count toward that, and they are cached for offline use after the first view.
 - After the first visit it works offline (`sw.js`), and it can be added to the home screen (`manifest.webmanifest`).
 
 ## Files
@@ -31,7 +31,10 @@ Open `index.html`. Content lives in three marked blocks:
     - Any other block renders a collapsible section with `steps` (numbered), `list` (bullets) or `phr` (phrase cards).
   - `emergency`, `phrases`.
   - `verified`: the "Last verified" date shown on each tab.
+- **`PHOTOS`**: the photo list, as `key: {src, by, lic, link}`. Use a photo by adding `img:'key'` to a day, hotel, place or section. Use only freely licensed photos (Unsplash, or Wikimedia Commons with an author and license) and keep the credit fields. Other image hosts also need to be added to `img-src` in `vercel.json` and to `IMG_HOSTS` in `sw.js`.
+- **`DATA.cats`**: the filter chips on Eat and Explore. A block shows under a chip when its `cat` matches.
 - **`UI`**: the labels for buttons and headings.
+- **Text size**: the default is 16px, the smallest step. A+ in Settings goes up to 26px (`FS_MIN` / `FS_MAX`).
 
 After editing, bump `V` in `sw.js` (for example to `trip-v2`) so phones load the new version.
 

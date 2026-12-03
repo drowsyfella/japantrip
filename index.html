@@ -5,68 +5,108 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b3d91">
-<title>Japan Trip · Jan 2027</title>
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Japan Trip</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--bg:#faf8f4;--card:#fff;--tx:#141414;--mu:#4a4a4a;--ac:#0b3d91;--act:#fff;--bd:#d9d4ca;--hi:#fff4c2;--warn:#8a1c00;--wbg:#fde8e1;--fs:20px;color-scheme:light}
-:root[data-theme=dark]{--bg:#121212;--card:#1e1e1e;--tx:#f2f0eb;--mu:#c4c0b8;--ac:#8ab4ff;--act:#0b1a33;--bd:#3a3a3a;--hi:#3a3300;--warn:#ffb4a0;--wbg:#3a1a12;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--card:#1e1e1e;--tx:#f2f0eb;--mu:#c4c0b8;--ac:#8ab4ff;--act:#0b1a33;--bd:#3a3a3a;--hi:#3a3300;--warn:#ffb4a0;--wbg:#3a1a12;color-scheme:dark}}
-*{box-sizing:border-box}
+:root{--bg:#f6f5f2;--sf:#fff;--sf2:#efede8;--tx:#141414;--mu:#5f5f5f;--ln:#e4e1da;--ac:#1546a0;--acs:#e6ecf8;--on:#fff;--wa:#9a2a0a;--was:#fcebe4;--fs:16px;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f0f10;--sf:#1a1a1c;--sf2:#242427;--tx:#f3f2ef;--mu:#a6a6ab;--ln:#2e2e32;--ac:#8ab4ff;--acs:#1c2a44;--on:#0b1a33;--wa:#ffb49c;--was:#3a1c12;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0f10;--sf:#1a1a1c;--sf2:#242427;--tx:#f3f2ef;--mu:#a6a6ab;--ln:#2e2e32;--ac:#8ab4ff;--acs:#1c2a44;--on:#0b1a33;--wa:#ffb49c;--was:#3a1c12;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:var(--fs);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:calc(9rem + env(safe-area-inset-bottom))}
-header{background:var(--bg);border-bottom:1px solid var(--bd);padding:.4rem .8rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between}
-header h1{font-size:1.1rem;margin:0;flex:1 1 100%}
-.sp{flex:1}
-.tg{display:flex;gap:.3rem}
-button,.btn{font:inherit;font-size:1rem;min-height:56px;min-width:56px;border-radius:12px;border:2px solid var(--ac);background:var(--card);color:var(--ac);padding:.3rem .8rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;font-weight:600}
-button[aria-pressed=true],.btn.p{background:var(--ac);color:var(--act)}
-main{max-width:44rem;margin:0 auto;padding:0 .8rem}
-section{display:none}section.on{display:block}
-h2{font-size:1.6rem;line-height:1.25;margin:1.2rem 0 .4rem}
-h3{font-size:1.3rem;line-height:1.3;margin:0 0 .3rem}
-h4{font-size:1.1rem;margin:.8rem 0 .2rem}
-p,ul,ol{margin:.3rem 0 .6rem}li{margin:.2rem 0}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1rem;margin:.8rem 0}
-.today{border:3px solid var(--ac);background:var(--hi)}
-.tbd{border:3px dashed var(--warn);background:var(--wbg)}
-.tag{display:inline-block;font-size:.9rem;font-weight:700;border-radius:8px;padding:0 .5rem;border:2px solid currentColor;margin:0 .3rem .3rem 0}
-.w{color:var(--warn)}
-.mu{color:var(--mu)}
-.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
-.row .btn{flex:1 1 12rem}
-.jp{font-size:1.8rem;line-height:1.4;font-weight:700;word-break:break-all}
-.big{font-size:2.4rem;line-height:1.3;font-weight:800}
-.ver{font-size:.9rem;color:var(--mu);margin:.2rem 0 .8rem}
-dl{margin:.3rem 0;display:grid;grid-template-columns:auto 1fr;gap:.1rem .8rem}dt{font-weight:700}dd{margin:0}
-.fl{display:grid;grid-template-columns:1fr auto 1fr;gap:.3rem;align-items:center;text-align:center}.fl b{font-size:1.6rem;display:block}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--tx);text-decoration:none;font-size:.9rem;font-weight:600}
-nav a span{font-size:1.3rem;line-height:1}
-nav a[aria-current=page]{color:var(--ac);box-shadow:inset 0 4px 0 var(--ac)}
-#fab{position:fixed;right:.8rem;bottom:calc(64px + 1rem + env(safe-area-inset-bottom));z-index:7;border-radius:999px;background:var(--ac);color:var(--act);font-size:1.1rem;padding:.5rem 1.2rem;min-height:64px;box-shadow:0 4px 14px #0005}
-dialog{border:0;border-radius:20px;padding:1rem;width:min(40rem,94vw);max-height:90vh;background:var(--bg);color:var(--tx)}
-dialog::backdrop{background:#000a}
-.nm{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem}
-.nm .btn{min-height:72px;font-size:1.05rem;flex-direction:column;text-align:center;line-height:1.25;overflow-wrap:anywhere;gap:.1rem}
-.nm .btn.x{grid-column:1/-1;min-height:96px;font-size:1.4rem;flex-direction:row}
-.dh{display:flex;align-items:flex-start;gap:.5rem}.dh h2{flex:1;margin-top:.2rem}
-details{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin:.8rem 0;padding:0 1rem}
-summary{min-height:56px;display:flex;align-items:center;font-weight:700;font-size:1.15rem;cursor:pointer}
-details[open]{padding-bottom:.8rem}
-a{color:var(--ac)}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:calc(8.5rem + env(safe-area-inset-bottom))}
+.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.5rem;padding:calc(.5rem + env(safe-area-inset-top)) 1rem .5rem;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent}
+header.sc{border-color:var(--ln)}
+header h1{flex:1;margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+.ib{width:44px;height:44px;border-radius:999px;border:0;background:var(--sf2);color:var(--tx);display:inline-grid;place-items:center;cursor:pointer;font:inherit;font-weight:700;font-size:.85rem;padding:0}
+main{max-width:40rem;margin:0 auto;padding:0 1rem}
+section{display:none}section.on{display:block;animation:f .18s ease-out}
+@keyframes f{from{opacity:0;transform:translateY(4px)}}
+h2{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em;margin:1rem 0 .2rem}
+h3{font-size:1.1rem;line-height:1.3;margin:0}
+.h{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:1.6rem 0 .5rem}
+p{margin:.25rem 0 .5rem}ul,ol{margin:.3rem 0 .4rem;padding-left:1.2rem}li{margin:.25rem 0}li::marker{color:var(--mu)}
+.mu{color:var(--mu)}.sm{font-size:.875rem}
+.ver{font-size:.8rem;color:var(--mu);margin:0 0 .6rem}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;margin:.75rem 0;overflow:hidden}
+.pad{padding:1rem}
+.ph{position:relative;aspect-ratio:16/9;background:var(--sf2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph small,.hero small{position:absolute;right:.5rem;bottom:.3rem;font-size:.65rem;color:#fff;text-shadow:0 1px 2px #000;opacity:.85}
+.ph small a,.hero small a{color:inherit}
+.hero{position:relative;border-radius:22px;overflow:hidden;margin:.5rem 0 1rem;aspect-ratio:4/3;max-height:22rem;width:100%;background:var(--ac)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero div{position:absolute;inset:auto 0 0 0;padding:1.2rem 1rem 1rem;color:#fff;background:linear-gradient(transparent,#000c)}
+.hero b{display:block;font-size:1.7rem;line-height:1.15;letter-spacing:-.02em;margin:.3rem 0 .1rem}
+.hero small{top:.4rem;bottom:auto}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.chip{font-size:.8rem;font-weight:600;border-radius:999px;padding:.15rem .6rem;background:var(--sf2);color:var(--tx);white-space:nowrap;display:inline-block}
+.chip.w{background:var(--was);color:var(--wa)}.chip.a{background:var(--acs);color:var(--ac)}
+.flt{display:flex;gap:.4rem;overflow-x:auto;margin:0 -1rem;padding:.3rem 1rem .6rem;scrollbar-width:none;position:sticky;top:3.6rem;z-index:4;background:var(--bg)}
+.flt::-webkit-scrollbar{display:none}
+.flt button{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;font-size:.9rem;font-weight:600;padding:0 1rem;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.acts{display:flex;gap:.5rem;margin-top:.75rem}
+.btn{flex:1;min-height:48px;border-radius:14px;border:0;background:var(--acs);color:var(--ac);font:inherit;font-size:.95rem;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;text-decoration:none;cursor:pointer;padding:0 .9rem}
+.btn.p{background:var(--ac);color:var(--on)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;margin:.6rem 0 0;font-size:.95rem}
+.kv dt{color:var(--mu)}.kv dd{margin:0}
+.day{display:grid;grid-template-columns:3rem 1fr;gap:.7rem;margin-bottom:.75rem}
+.dn{text-align:center;padding-top:.8rem}.dn b{display:block;font-size:1.5rem;line-height:1}.dn span{font-size:.75rem;color:var(--mu);text-transform:uppercase;font-weight:700}
+.day .card{margin:0}
+.day.td .card{border:2px solid var(--ac)}.day.td .dn b{color:var(--ac)}
+.day.tbd .card{border:1.5px dashed var(--wa)}
+.fl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:.4rem;margin:.5rem 0}
+.fl b{display:block;font-size:1.7rem;letter-spacing:-.02em;line-height:1.1}.fl .t{font-weight:700;font-size:1.05rem}
+.fl hr{border:0;border-top:2px dashed var(--ln);width:2.5rem;margin:0}
+.row{display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;border-top:1px solid var(--ln);color:inherit;text-decoration:none;min-height:56px}
+.row:first-child{border-top:0}
+.row .ic{width:2.3rem;height:2.3rem;border-radius:12px;background:var(--sf2);display:grid;place-items:center;flex:none;font-size:1.1rem}
+.row div{flex:1;min-width:0}.row .go{color:var(--mu)}
+details.card summary{list-style:none;display:flex;align-items:center;gap:.6rem;padding:1rem;font-weight:650;font-size:1.05rem;cursor:pointer;min-height:56px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"";width:.55rem;height:.55rem;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);margin-left:auto;flex:none;transition:transform .15s}
+details[open].card summary::after{transform:rotate(-135deg)}
+details.card>div{padding:0 1rem 1rem}
+details.sub{margin:0;border-width:1px 0 0;border-radius:0}
+.jp{font-size:1.6rem;line-height:1.45;font-weight:700;word-break:break-all;margin:.3rem 0}
+.big{font-size:2rem;line-height:1.3;font-weight:800;margin:.2rem 0}
+.wa{color:var(--wa)}
+.tbdc{background:var(--was);border-color:transparent}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:color-mix(in srgb,var(--sf) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--ln);padding:.3rem .3rem calc(.3rem + env(safe-area-inset-bottom))}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:.1rem;min-height:52px;justify-content:center;color:var(--mu);text-decoration:none;font-size:.75rem;font-weight:600;border-radius:12px}
+nav a .i{width:1.5rem;height:1.5rem}
+nav a[aria-current=page]{color:var(--ac)}
+nav a[aria-current=page] .i{stroke-width:2.4}
+#fab{position:fixed;right:1rem;bottom:calc(4.6rem + env(safe-area-inset-bottom));z-index:7;border:0;border-radius:999px;background:var(--ac);color:var(--on);font:inherit;font-weight:700;font-size:.95rem;min-height:52px;padding:0 1.1rem 0 .9rem;display:flex;align-items:center;gap:.4rem;box-shadow:0 6px 20px #0003;cursor:pointer}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:40rem;max-height:92vh;border-radius:24px 24px 0 0;background:var(--bg);color:var(--tx)}
+dialog[open]{animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+dialog::backdrop{background:#0008}
+.sh{padding:.6rem 1rem calc(1.2rem + env(safe-area-inset-bottom))}
+.sh .gr{width:2.5rem;height:5px;border-radius:9px;background:var(--ln);margin:0 auto .6rem}
+.shh{display:flex;align-items:center;gap:.5rem}.shh h2{flex:1;margin:.2rem 0}
+.nm{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin-top:.6rem}
+.nm a{min-height:64px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:.55rem;padding:.6rem .8rem;font-weight:650;line-height:1.2}
+.nm a span{font-size:1.4rem}
+.nm a.x{grid-column:1/-1;min-height:76px;background:var(--ac);color:var(--on);border:0;font-size:1.2rem}
+.seg{display:flex;background:var(--sf2);border-radius:12px;padding:3px;gap:3px;margin:.3rem 0 1rem}
+.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sf);box-shadow:0 1px 3px #0002}
+.lbl{font-size:.85rem;font-weight:700;color:var(--mu);margin-top:.6rem}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-@media print{header .tg,nav,#fab,.row,dialog{display:none!important}section{display:block!important}body{padding:0}.card,details{break-inside:avoid;border-color:#999}details>*{display:block}}
+a{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,nav,#fab,.acts,.flt,dialog,.ph,.hero{display:none!important}section{display:block!important}body{padding:0}.card{break-inside:avoid}details>div{display:block!important}}
 </style>
 </head>
 <body>
-<header>
-<h1 id="ttl"></h1>
-<div class="tg" role="group" aria-label="Language"><button id="l-en" data-l="en">EN</button><button id="l-id" data-l="id">ID</button></div>
-<div class="tg"><button id="thm" aria-label="Theme"></button></div><span class="sp"></span>
-<div class="tg" role="group" aria-label="Text size"><button id="fs-" aria-label="Smaller text">A−</button><button id="fs+" aria-label="Bigger text">A+</button></div>
-</header>
+<header id="hd"><h1 id="ttl"></h1><button class="ib" id="lang"></button><button class="ib" id="set"></button></header>
 <main>
 <section id="s-trip"></section>
 <section id="s-stay"></section>
@@ -74,8 +114,9 @@ a{color:var(--ac)}
 <section id="s-explore"></section>
 <section id="s-info"></section>
 </main>
-<button id="fab">📍 <span id="fabt"></span></button>
-<dialog id="nmd"><div class="dh"><h2 id="nmh"></h2><button id="nmx" class="btn" aria-label="Close">✕</button></div><p id="nmp" class="mu"></p><div class="nm" id="nml"></div><div class="row"><button id="nmc" class="btn p"></button></div></dialog>
+<button id="fab"></button>
+<dialog id="nmd"><div class="sh"><div class="gr"></div><div class="shh"><h2 id="nmh"></h2><button class="ib" data-close></button></div><p id="nmp" class="mu sm"></p><div class="nm" id="nml"></div></div></dialog>
+<dialog id="std"><div class="sh"><div class="gr"></div><div class="shh"><h2 id="sth"></h2><button class="ib" data-close></button></div><div id="stb"></div></div></dialog>
 <nav id="nav"></nav>
 <script>
 /* ===== EDIT HERE: Near me buttons (one line = one button) ===== */
@@ -91,37 +132,42 @@ const NEAR_ME = [
 ];
 </script>
 <script>
-/* ===== EDIT HERE: all trip content. {en,id} pairs = bilingual text ===== */
+/* ===== EDIT HERE: photos. key -> {src, by (author), lic (license), link (source page)} ===== */
+const PHOTOS = {"shirakawa":{"src":"https://images.unsplash.com/photo-1645541842639-756da85c2175?w=800&q=60&auto=format&fit=crop","by":"Hyungman Jeon","lic":"Unsplash"},"wada":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Wada_House_%28Shirakawa_Village%2C_Gifu_Prefecture%29_01.jpg/960px-Wada_House_%28Shirakawa_Village%2C_Gifu_Prefecture%29_01.jpg","by":"小石川人晃","lic":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Wada_House_(Shirakawa_Village,_Gifu_Prefecture)_01.jpg"},"kanazawa":{"src":"https://images.unsplash.com/photo-1705333079221-3f0a238bac32?w=800&q=60&auto=format&fit=crop","by":"Roméo A.","lic":"Unsplash"},"centrair":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Chubu_Centrair_International_Airport_Terminal_1.jpg/960px-Chubu_Centrair_International_Airport_Terminal_1.jpg","by":"Tokumeigakarinoaoshima","lic":"CC0","link":"https://commons.wikimedia.org/wiki/File:Chubu_Centrair_International_Airport_Terminal_1.jpg"},"sangenjaya":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Carrot_Tower_and_an_alley_in_Sangenjaya%2C_Setagaya%2C_Tokyo.jpg/960px-Carrot_Tower_and_an_alley_in_Sangenjaya%2C_Setagaya%2C_Tokyo.jpg","by":"Doricono","lic":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Carrot_Tower_and_an_alley_in_Sangenjaya,_Setagaya,_Tokyo.jpg"},"meiji":{"src":"https://images.unsplash.com/photo-1785735138498-48f3a0c0db25?w=800&q=60&auto=format&fit=crop","by":"Zion C","lic":"Unsplash"},"sensoji":{"src":"https://images.unsplash.com/photo-1643431543449-d078a74c9f31?w=800&q=60&auto=format&fit=crop","by":"Roméo A.","lic":"Unsplash"},"gotokuji":{"src":"https://images.unsplash.com/photo-1611652186231-d57b72f19405?w=800&q=60&auto=format&fit=crop","by":"Johan Sjögren","lic":"Unsplash"},"zojoji":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Tokyo_Tower_and_Zojoji_temple_%287475558188%29.jpg/960px-Tokyo_Tower_and_Zojoji_temple_%287475558188%29.jpg","by":"KimonBerlin","lic":"CC BY-SA 2.0","link":"https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Zojoji_temple_(7475558188).jpg"},"shibuya":{"src":"https://images.unsplash.com/photo-1547448526-5e9d57fa28f7?w=800&q=60&auto=format&fit=crop","by":"Timo Volz","lic":"Unsplash"},"futako":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Futako-Tamagawa_Rise_Shopping_Center_view_2018.jpg/960px-Futako-Tamagawa_Rise_Shopping_Center_view_2018.jpg","by":"Wpcpey","lic":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Futako-Tamagawa_Rise_Shopping_Center_view_2018.jpg"},"ginza":{"src":"https://images.unsplash.com/photo-1777826726556-88bd45f62f94?w=800&q=60&auto=format&fit=crop","by":"Chrishaun Byrom","lic":"Unsplash"},"omotesando":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Omotesando_Avenue_at_sunset_from_pedestrian_bridge%2C_Jingumae%2C_Shibuya%2C_Tokyo.jpg/960px-Omotesando_Avenue_at_sunset_from_pedestrian_bridge%2C_Jingumae%2C_Shibuya%2C_Tokyo.jpg","by":"gog.creator","lic":"CC BY 4.0","link":"https://commons.wikimedia.org/wiki/File:Omotesando_Avenue_at_sunset_from_pedestrian_bridge,_Jingumae,_Shibuya,_Tokyo.jpg"},"gyoen":{"src":"https://images.unsplash.com/photo-1722591758851-74b4333b4272?w=800&q=60&auto=format&fit=crop","by":"Nelemson Guevarra","lic":"Unsplash"},"shibuyasky":{"src":"https://images.unsplash.com/photo-1622989428689-569c4fe81c11?w=800&q=60&auto=format&fit=crop","by":"Leo Okuyama","lic":"Unsplash"},"skytree":{"src":"https://images.unsplash.com/photo-1581269430027-73c853960333?w=800&q=60&auto=format&fit=crop","by":"Spencer Chow","lic":"Unsplash"},"komazawa":{"src":"https://images.unsplash.com/photo-1595662713367-3078fdd87c65?w=800&q=60&auto=format&fit=crop","by":"Roman Davydko","lic":"Unsplash"},"tsukiji":{"src":"https://images.unsplash.com/photo-1709196316656-7a54a3e6afda?w=800&q=60&auto=format&fit=crop","by":"Mark D'Ambrosi","lic":"Unsplash"},"ameyoko":{"src":"https://images.unsplash.com/photo-1707739371498-bd8a386d7774?w=800&q=60&auto=format&fit=crop","by":"Nichika Sakurai","lic":"Unsplash","link":"https://unsplash.com/photos/ufYGGCtboO0"},"shimokita":{"src":"https://images.unsplash.com/photo-1626666756883-a1c9de6fab60?w=800&q=60&auto=format&fit=crop","by":"Susann Schuster","lic":"Unsplash"},"nakameguro":{"src":"https://images.unsplash.com/photo-1621211877339-2fed302d4b9c?w=800&q=60&auto=format&fit=crop","by":"Mylène Larnaud","lic":"Unsplash"},"konbini":{"src":"https://images.unsplash.com/photo-1716947375981-73b1b0886a71?w=800&q=60&auto=format&fit=crop","by":"Frank Huang","lic":"Unsplash"},"soba":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Zaru_soba_by_spinachdip.jpg/960px-Zaru_soba_by_spinachdip.jpg","by":"spinachdip","lic":"CC BY-SA 2.0","link":"https://commons.wikimedia.org/wiki/File:Zaru_soba_by_spinachdip.jpg"},"hoba":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Hida_beef_with_Hoba-miso.jpg/960px-Hida_beef_with_Hoba-miso.jpg","by":"Gofukuji","lic":"CC0","link":"https://commons.wikimedia.org/wiki/File:Hida_beef_with_Hoba-miso.jpg"},"curry":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Beef_curry_rice_003.jpg/960px-Beef_curry_rice_003.jpg","by":"Ocdp","lic":"CC0","link":"https://commons.wikimedia.org/wiki/File:Beef_curry_rice_003.jpg"},"sushi":{"src":"https://images.unsplash.com/photo-1784322164119-581e4999e3b1?w=800&q=60&auto=format&fit=crop","by":"Andrew Mascote","lic":"Unsplash"},"shinkansen":{"src":"https://images.unsplash.com/photo-1619082707981-6c8fafea2e8e?w=800&q=60&auto=format&fit=crop","by":"henry perks","lic":"Unsplash"},"plane":{"src":"https://images.unsplash.com/photo-1577326079127-066da1bdae6a?w=800&q=60&auto=format&fit=crop","by":"Troy Mortier","lic":"Unsplash"},"tokyo":{"src":"https://images.unsplash.com/photo-1779275859283-4c91ebcb4130?w=800&q=60&auto=format&fit=crop","by":"Ryusei Machida","lic":"Unsplash"}};
+</script>
+<script>
+/* ===== EDIT HERE: all trip content. {en,id} pairs = bilingual text. img = key in PHOTOS ===== */
 const DATA = {
 verified:'2026-12-03',
+cats:{how:{en:'Basics',id:'Dasar'},tokyo:{en:'Tokyo',id:'Tokyo'},shira:{en:'Shirakawa-go',id:'Shirakawa-go'},plan:{en:'Shirakawa-go',id:'Shirakawa-go'},temple:{en:'Temples',id:'Kuil'},malls:{en:'Malls & streets',id:'Mal & jalan'},shop:{en:'Local shops',id:'Toko lokal'},park:{en:'Parks & views',id:'Taman & pemandangan'},food:{en:'Markets & cafes',id:'Pasar & kafe'}},
 days:[
-{date:'2027-01-14',place:{en:'Jakarta → Singapore',id:'Jakarta → Singapura'},items:[
+{date:'2027-01-14',img:'plane',place:{en:'Jakarta → Singapore',id:'Jakarta → Singapura'},items:[
  {en:'Be at Soekarno-Hatta Terminal 3 by about 15:10 (3 hours early).',id:'Tiba di Terminal 3 Soekarno-Hatta sekitar jam 15.10 (3 jam sebelum terbang).'},
  {en:'SQ963 departs 18:10, lands Singapore 20:55.',id:'SQ963 berangkat 18.10, tiba di Singapura 20.55.'},
  {en:'Stay in the transit area at Changi. Rest, eat, charge phones.',id:'Tetap di area transit Changi. Istirahat, makan, isi baterai HP.'}]},
-{date:'2027-01-15',place:{en:'Singapore → Nagoya → Shirakawa-go',id:'Singapura → Nagoya → Shirakawa-go'},items:[
+{date:'2027-01-15',img:'shirakawa',place:{en:'Singapore → Nagoya → Shirakawa-go',id:'Singapura → Nagoya → Shirakawa-go'},items:[
  {en:'SQ672 departs 01:20, lands Nagoya Centrair 08:30. Sleep on the plane.',id:'SQ672 berangkat 01.20, tiba di Nagoya (Centrair) 08.30. Tidur di pesawat.'},
  {en:'Immigration, bags, customs. Get SIM, cash (7-Eleven ATM).',id:'Imigrasi, ambil bagasi, bea cukai. Beli SIM, ambil uang di ATM 7-Eleven.'},
  {en:'Meitetsu μSKY train to Meitetsu Nagoya (about 28 min).',id:'Kereta Meitetsu μSKY ke Meitetsu Nagoya (sekitar 28 menit).'},
  {en:'Highway bus from Meitetsu Bus Center to Shirakawa-go (about 2 h 45). Book ahead. The 09:50 bus is tight.',id:'Bus dari Meitetsu Bus Center ke Shirakawa-go (sekitar 2 jam 45 menit). Wajib pesan. Bus jam 09.50 waktunya mepet.'},
  {en:'Check in at WAY SHIRAKAWAGO. Short walk in the village if not tired.',id:'Check-in di WAY SHIRAKAWAGO. Jalan santai di desa kalau tidak capek.'}]},
-{date:'2027-01-16',place:{en:'Shirakawa-go → ? (night not booked)',id:'Shirakawa-go → ? (malam belum dipesan)'},items:[
+{date:'2027-01-16',img:'wada',place:{en:'Shirakawa-go → ? (night not booked)',id:'Shirakawa-go → ? (malam belum dipesan)'},items:[
  {en:'Morning: Wada House and the open-air museum (Minkaen). Shuttle bus to the viewpoint.',id:'Pagi: Rumah Wada dan museum terbuka (Minkaen). Naik shuttle bus ke titik pandang.'},
  {en:'Check out (time: see booking).',id:'Check-out (jam: lihat booking).'},
  {en:'Idea: bus 12:40 to Kanazawa (about 1 h 15). Sleep near Kanazawa Station.',id:'Ide: bus jam 12.40 ke Kanazawa (sekitar 1 jam 15 menit). Menginap dekat Stasiun Kanazawa.'}],
  tbd:{en:'Hotel for tonight is not booked yet.',id:'Hotel malam ini belum dipesan.'}},
-{date:'2027-01-17',place:{en:'→ Tokyo (Sangen-jaya)',id:'→ Tokyo (Sangen-jaya)'},items:[
+{date:'2027-01-17',img:'shinkansen',place:{en:'→ Tokyo (Sangen-jaya)',id:'→ Tokyo (Sangen-jaya)'},items:[
  {en:'Idea: Hokuriku Shinkansen Kagayaki Kanazawa → Tokyo (about 2 h 30).',id:'Ide: Shinkansen Kagayaki Kanazawa → Tokyo (sekitar 2,5 jam).'},
  {en:'Taxi or train to the hotel. Check-in 16:00–22:00.',id:'Taksi atau kereta ke hotel. Check-in 16.00–22.00.'},
  {en:'Evening: free night view at Carrot Tower 26F, next to Sangen-jaya Station.',id:'Malam: lihat pemandangan gratis di Carrot Tower lantai 26, sebelah Stasiun Sangen-jaya.'}]},
-{date:'2027-01-18',place:{en:'Tokyo · Meiji Jingu + Omotesando',id:'Tokyo · Meiji Jingu + Omotesando'},items:[
+{date:'2027-01-18',img:'meiji',place:{en:'Tokyo · Meiji Jingu + Omotesando',id:'Tokyo · Meiji Jingu + Omotesando'},items:[
  {en:'Morning: Meiji Jingu shrine (go around 09:00).',id:'Pagi: Kuil Meiji Jingu (datang sekitar jam 09.00).'},
  {en:'Lunch and slow walk on Omotesando. Optional: SHIBUYA SKY at sunset (book online).',id:'Makan siang dan jalan santai di Omotesando. Opsional: SHIBUYA SKY saat matahari terbenam (pesan online).'},
  {en:'Shinjuku Gyoen is closed on Mondays.',id:'Shinjuku Gyoen tutup hari Senin.'}]},
-{date:'2027-01-19',place:{en:'Tokyo · Tsukiji + Ginza',id:'Tokyo · Tsukiji + Ginza'},items:[
+{date:'2027-01-19',img:'tsukiji',place:{en:'Tokyo · Tsukiji + Ginza',id:'Tokyo · Tsukiji + Ginza'},items:[
  {en:'Morning: Tsukiji Outer Market, about 09:00–11:30.',id:'Pagi: Pasar Tsukiji, sekitar jam 09.00–11.30.'},
  {en:'Afternoon: Ginza / GINZA SIX, cafe break, then back to the hotel.',id:'Siang: Ginza / GINZA SIX, istirahat di kafe, lalu pulang ke hotel.'}]},
-{date:'2027-01-20',place:{en:'Tokyo · Asakusa + Skytree',id:'Tokyo · Asakusa + Skytree'},items:[
+{date:'2027-01-20',img:'sensoji',place:{en:'Tokyo · Asakusa + Skytree',id:'Tokyo · Asakusa + Skytree'},items:[
  {en:'Morning: Senso-ji temple, early (before 10:00).',id:'Pagi: Kuil Senso-ji, datang pagi (sebelum jam 10.00).'},
  {en:'Afternoon: Tokyo Skytree and Solamachi mall. Direct train home from Oshiage.',id:'Siang: Tokyo Skytree dan mal Solamachi. Pulang naik kereta langsung dari Oshiage.'},
  {en:'Tired? Easy day instead: Gotokuji (lucky cat temple) + Futako-Tamagawa Rise mall.',id:'Capek? Ganti hari santai: Gotokuji (kuil kucing) + mal Futako-Tamagawa Rise.'},
@@ -131,7 +177,7 @@ days:[
  {en:'Taxi to Shinagawa Station, then Nozomi Shinkansen to Nagoya (about 1 h 35).',id:'Taksi ke Stasiun Shinagawa, lalu Shinkansen Nozomi ke Nagoya (sekitar 1 jam 35 menit).'},
  {en:'Meitetsu μSKY to Centrair (about 28 min). Idea: sleep at a hotel at the airport.',id:'Meitetsu μSKY ke Centrair (sekitar 28 menit). Ide: menginap di hotel bandara.'}],
  tbd:{en:'Hotel for tonight is not booked yet. Best near Centrair airport.',id:'Hotel malam ini belum dipesan. Paling baik dekat Bandara Centrair.'}},
-{date:'2027-01-22',place:{en:'Nagoya → Singapore → Jakarta',id:'Nagoya → Singapura → Jakarta'},items:[
+{date:'2027-01-22',img:'plane',place:{en:'Nagoya → Singapore → Jakarta',id:'Nagoya → Singapura → Jakarta'},items:[
  {en:'Be at Centrair by 07:30–08:00. Tax refund first, then check-in.',id:'Tiba di Centrair jam 07.30–08.00. Urus pengembalian pajak dulu, lalu check-in.'},
  {en:'SQ671 10:20 → Singapore 16:15. Only 1 h 05 to change planes. Go straight to the gate.',id:'SQ671 10.20 → Singapura 16.15. Transit hanya 1 jam 5 menit. Langsung ke gate.'},
  {en:'SQ964 17:20 → Jakarta 18:10. Fill in All Indonesia before landing.',id:'SQ964 17.20 → Jakarta 18.10. Isi All Indonesia sebelum mendarat.'}]}
@@ -150,7 +196,7 @@ baggage:[
  {en:'Liquids in cabin bag: 100 ml or less per bottle.',id:'Cairan di tas kabin: maksimal 100 ml per botol.'}
 ],
 hotels:[
-{dates:{en:'15 → 16 Jan · 1 night',id:'15 → 16 Jan · 1 malam'},name:'WAY SHIRAKAWAGO',addr:{en:'56-1 Hatogaya, Shirakawa-mura, Ono-gun, Gifu 501-5629',id:'56-1 Hatogaya, Shirakawa-mura, Ono-gun, Gifu 501-5629'},
+{dates:{en:'15 → 16 Jan · 1 night',id:'15 → 16 Jan · 1 malam'},name:'WAY SHIRAKAWAGO',img:'shirakawa',addr:{en:'56-1 Hatogaya, Shirakawa-mura, Ono-gun, Gifu 501-5629',id:'56-1 Hatogaya, Shirakawa-mura, Ono-gun, Gifu 501-5629'},
  cin:{en:'From 14:00 or 15:00 (sites differ). Check the booking.',id:'Mulai 14.00 atau 15.00 (tiap situs beda). Cek booking.'},cout:{en:'10:00 or 11:00. Check the booking.',id:'10.00 atau 11.00. Cek booking.'},
  enter:[{en:'Tell the host your arrival time before the trip.',id:'Beri tahu host jam kedatangan sebelum berangkat.'},{en:'Entry instructions come from the host in the booking app. They are not on this site.',id:'Cara masuk dikirim host lewat aplikasi booking. Tidak ditulis di sini.'},{en:'Bring passport (photo ID). Local stay tax is paid there.',id:'Bawa paspor. Pajak menginap dibayar di tempat.'}],
  rules:[{en:'Whole house with kitchen, washing machine, free parking.',id:'Satu rumah, ada dapur, mesin cuci, parkir gratis.'},{en:'No smoking. No pets.',id:'Dilarang merokok. Tidak boleh bawa hewan.'},{en:'About 7–10 min walk to the village. In snow it can take 20+ min. Take a taxi if possible.',id:'Sekitar 7–10 menit jalan kaki ke desa. Saat salju bisa 20 menit lebih. Naik taksi kalau bisa.'}],
@@ -158,7 +204,7 @@ hotels:[
  around:[{i:'🚌',n:{en:'Shirakawa-go Bus Terminal',id:'Terminal Bus Shirakawa-go'},d:{en:'Main bus stop, 1 min from the village. Some Nagoya buses also stop at Hatogaya (鳩ヶ谷), nearer the house. Check your ticket.',id:'Halte utama, 1 menit dari desa. Sebagian bus dari Nagoya juga berhenti di Hatogaya (鳩ヶ谷), lebih dekat ke penginapan. Cek tiket.'},q:'Shirakawa-go Bus Terminal'},
   {i:'ℹ️',n:{en:'Tourist info: +81-5769-6-1013 (9:00–17:00)',id:'Info wisata: +81-5769-6-1013 (9.00–17.00)'},q:'Shirakawa-go Tourist Information Center'}]},
 {tbd:1,dates:{en:'Night of 16 Jan',id:'Malam 16 Jan'},notes:[{en:'Idea: Kanazawa, near the station (bus from Shirakawa-go about 1 h 15). Easy Shinkansen to Tokyo next day.',id:'Ide: Kanazawa, dekat stasiun (bus dari Shirakawa-go sekitar 1 jam 15 menit). Besoknya mudah naik Shinkansen ke Tokyo.'},{en:'Other idea: Takayama old town. But the trip to Tokyo is longer (about 5 h, 2 changes).',id:'Ide lain: kota tua Takayama. Tapi ke Tokyo lebih lama (sekitar 5 jam, 2 kali ganti kereta).'}]},
-{dates:{en:'17 → 21 Jan · 4 nights',id:'17 → 21 Jan · 4 malam'},name:'LEGALAND Sangenjaya ANNEX',addr:{en:'1-13-12 Kamiuma, Setagaya-ku, Tokyo 154-0011',id:'1-13-12 Kamiuma, Setagaya-ku, Tokyo 154-0011'},phone:'+81-3-6778-7790',
+{dates:{en:'17 → 21 Jan · 4 nights',id:'17 → 21 Jan · 4 malam'},name:'LEGALAND Sangenjaya ANNEX',img:'sangenjaya',addr:{en:'1-13-12 Kamiuma, Setagaya-ku, Tokyo 154-0011',id:'1-13-12 Kamiuma, Setagaya-ku, Tokyo 154-0011'},phone:'+81-3-6778-7790',
  cin:{en:'17 Jan, 16:00–22:00',id:'17 Jan, 16.00–22.00'},cout:{en:'21 Jan, before 10:00',id:'21 Jan, sebelum 10.00'},
  enter:[{en:'Self check-in. Do the online pre-registration before arrival (link is in the booking email).',id:'Check-in sendiri. Isi registrasi online sebelum tiba (link ada di email booking).'},{en:'Door codes come by email/app. They are not on this site.',id:'Kode pintu dikirim lewat email/aplikasi. Tidak ditulis di sini.'}],
  rules:[{en:'See the house rules in the booking message.',id:'Lihat aturan di pesan booking.'},{en:'Be quiet at night. Sort trash as the hotel asks.',id:'Jangan berisik di malam hari. Pisahkan sampah sesuai aturan hotel.'}],
@@ -175,71 +221,84 @@ hotels:[
 {tbd:1,dates:{en:'Night of 21 Jan',id:'Malam 21 Jan'},notes:[{en:'Must be near Nagoya or Centrair airport: the flight on 22 Jan is 10:20.',id:'Harus dekat Nagoya atau Bandara Centrair: pesawat 22 Jan jam 10.20.'},{en:'Ideas at the airport: Comfort Hotel Central International Airport (indoor walkway to terminal), Toyoko Inn Chubu International Airport, Centrair Hotel.',id:'Ide di bandara: Comfort Hotel Central International Airport (jalan tertutup ke terminal), Toyoko Inn Chubu International Airport, Centrair Hotel.'},{en:'Or near Meitetsu Nagoya Station, then an early μSKY train.',id:'Atau dekat Stasiun Meitetsu Nagoya, lalu naik μSKY pagi-pagi.'}]}
 ],
 eat:[
-{h:{en:'🍙 How to eat in Japan',id:'🍙 Cara makan di Jepang'},open:1,list:[
+{cat:'how',h:{en:'How to eat in Japan',id:'Cara makan di Jepang'},open:1,list:[
  {en:'Many places use a ticket machine at the door. Pay first, give the ticket to staff.',id:'Banyak tempat pakai mesin tiket di pintu. Bayar dulu, berikan tiket ke pelayan.'},
  {en:'Plastic food models and photo menus help. Point and say "Kore, kudasai" (This, please).',id:'Ada contoh makanan plastik dan menu bergambar. Tunjuk dan bilang "Kore, kudasai" (Yang ini, tolong).'},
  {en:'Water and tea are usually free. No tipping.',id:'Air dan teh biasanya gratis. Tidak perlu tip.'},
  {en:'Pay at the counter by the exit. Cash is still useful.',id:'Bayar di kasir dekat pintu keluar. Uang tunai masih berguna.'},
  {en:'Eating while walking is not polite in many places. Eat at the shop.',id:'Makan sambil jalan dianggap kurang sopan. Makan di toko saja.'}]},
-{h:{en:'🏪 Konbini and supermarket',id:'🏪 Konbini dan supermarket'},list:[
+{cat:'how',img:'konbini',h:{en:'Konbini and supermarket',id:'Konbini dan supermarket'},list:[
  {en:'7-Eleven, FamilyMart, Lawson: onigiri, bento, hot drinks, open 24 h. Staff can heat bento.',id:'7-Eleven, FamilyMart, Lawson: onigiri, bento, minuman hangat, buka 24 jam. Bento bisa dipanaskan kasir.'},
  {en:'Supermarket deli is cheaper after about 19:00 (discount stickers).',id:'Lauk di supermarket lebih murah setelah sekitar jam 19.00 (stiker diskon).'},
  {en:'Easy veggie snacks: umeboshi or kombu onigiri, sweet potato, salads, fruit, bread.',id:'Camilan vegetarian mudah: onigiri umeboshi atau kombu, ubi bakar, salad, buah, roti.'},
  {en:'Pork is common. Look for 豚 (pork) on labels.',id:'Babi sering dipakai. Lihat tulisan 豚 (babi) di label.'}]},
-{h:{en:'🥦 Vegetarian tips',id:'🥦 Tips vegetarian'},list:[
+{cat:'how',h:{en:'Vegetarian tips',id:'Tips vegetarian'},list:[
  {en:'Soup stock (dashi) usually has fish. Soba and udon soup are not vegetarian.',id:'Kaldu (dashi) biasanya dari ikan. Kuah soba dan udon tidak vegetarian.'},
  {en:'CoCo Ichibanya curry: ask for the special vegetarian menu. The normal "vegetable curry" uses meat sauce.',id:'Kari CoCo Ichibanya: minta menu vegetarian khusus. "Kari sayur" biasa pakai saus daging.'},
  {en:'Sauces may contain mirin (alcohol).',id:'Saus bisa mengandung mirin (alkohol).'}],
  phr:[{m:{en:'No meat, fish or fish stock, please',id:'Tanpa daging, ikan, dan kaldu ikan'},jp:'肉・魚・だしなしでお願いします',r:'Niku, sakana, dashi nashi de onegaishimasu'},{m:{en:'I am vegetarian',id:'Saya vegetarian'},jp:'ベジタリアンです',r:'Bejitarian desu'}]},
-{h:{en:'Near the Tokyo hotel and in town',id:'Dekat hotel Tokyo dan di kota'},p:{en:'Hours change. Check on the day.',id:'Jam buka bisa berubah. Cek di hari H.'},places:[
+{cat:'tokyo',h:{en:'Near the Tokyo hotel and in town',id:'Dekat hotel Tokyo dan di kota'},p:{en:'Hours change. Check on the day.',id:'Jam buka bisa berubah. Cek di hari H.'},places:[
  {name:'Tokyu Store deli',jp:'東急ストア 三軒茶屋店',area:'Carrot Tower B1',price:'¥',veg:1,order:{en:'Bento, salads, onigiri, ANDERSEN bakery. Easy hotel dinner.',id:'Bento, salad, onigiri, roti ANDERSEN. Makan malam praktis di hotel.'},q:'Tokyu Store Sangenjaya'},
  {name:'Gourmet Plaza',jp:'キャロットタワー グルメプラザ',area:'Carrot Tower B1',price:'¥–¥¥',order:{en:'Soba, conveyor sushi (Misaki), Italian, Chinese.',id:'Soba, sushi ban berjalan (Misaki), Italia, Cina.'},q:'Carrot Tower Sangenjaya'},
  {name:'cafe The SUN LIVES HERE',area:'Carrot Tower 1F',price:'¥',veg:1,order:{en:'Coffee and CHILK cheesecake in a jar.',id:'Kopi dan kue keju CHILK dalam toples.'},q:'The SUN LIVES HERE Sangenjaya'},
  {name:'Okura Restaurant Sky Carrot',jp:'オークラレストラン スカイキャロット',area:'Carrot Tower 26F',price:'¥¥¥',order:{en:'Chinese lunch set with a city view. Ask for a window seat.',id:'Set makan siang Cina dengan pemandangan kota. Minta kursi dekat jendela.'},q:'Okura Restaurant Sky Carrot Sangenjaya'},
- {name:'Kanazawa Maimon Sushi',jp:'金沢まいもん寿司 三軒茶屋',area:'Sangen-jaya',price:'¥¥',order:{en:'Fresh conveyor sushi. Veg: cucumber or egg rolls.',id:'Sushi ban berjalan segar. Vegetarian: gulung timun atau telur.'},q:'Kanazawa Maimon Sushi Sangenjaya'},
+ {name:'Kanazawa Maimon Sushi',img:'sushi',jp:'金沢まいもん寿司 三軒茶屋',area:'Sangen-jaya',price:'¥¥',order:{en:'Fresh conveyor sushi. Veg: cucumber or egg rolls.',id:'Sushi ban berjalan segar. Vegetarian: gulung timun atau telur.'},q:'Kanazawa Maimon Sushi Sangenjaya'},
  {name:'Sancha Teppen Organic 85 Bal',area:'Sangenjaya 1-33-16',price:'¥¥¥',veg:1,order:{en:'Organic Italian. Ask for vegan dishes.',id:'Masakan Italia organik. Tanya menu vegan.'},q:'Sancha Teppen Organic 85 Bal'},
- {name:'CoCo Ichibanya',jp:'CoCo壱番屋',area:{en:'Chain, many branches',id:'Jaringan, banyak cabang'},price:'¥',veg:1,order:{en:'Japanese curry. Ask for the vegetarian menu.',id:'Kari Jepang. Minta menu vegetarian.'},q:'CoCo Ichibanya'},
+ {name:'CoCo Ichibanya',img:'curry',jp:'CoCo壱番屋',area:{en:'Chain, many branches',id:'Jaringan, banyak cabang'},price:'¥',veg:1,order:{en:'Japanese curry. Ask for the vegetarian menu.',id:'Kari Jepang. Minta menu vegetarian.'},q:'CoCo Ichibanya'},
  {name:"T's TanTan",jp:"T'sたんたん",area:{en:'Inside JR Tokyo Station gates',id:'Di dalam gerbang Stasiun JR Tokyo'},price:'¥',veg:1,order:{en:'Vegan tantan ramen, gyoza.',id:'Ramen tantan vegan, gyoza.'},q:"T's TanTan Tokyo Station"},
  {name:'Ain Soph. Journey',area:'Shinjuku 3-8-9',price:'¥¥',veg:1,order:{en:'Vegan pancakes, lunch sets. Booking recommended.',id:'Pancake vegan, set makan siang. Sebaiknya pesan tempat.'},q:'Ain Soph Journey Shinjuku'}]},
-{h:{en:'Shirakawa-go food',id:'Makanan di Shirakawa-go'},p:{en:'Hours and prices not published. Check on the day. Hida beef is not halal.',id:'Jam buka dan harga tidak dipublikasikan. Cek di hari H. Daging sapi Hida tidak halal.'},places:[
- {name:'Arai',jp:'お食事処 あらい',area:{en:'1 min from bus terminal',id:'1 menit dari terminal bus'},order:{en:'Soba; miso and Hida beef set.',id:'Soba; set miso dan daging sapi Hida.'},q:'Arai Shirakawa-go restaurant'},
- {name:'Keyaki',jp:'けやき',area:{en:'4 min from bus terminal',id:'4 menit dari terminal bus'},order:{en:'Hoba miso (miso grilled on a leaf), soba, Takayama ramen.',id:'Hoba miso (miso dibakar di atas daun), soba, ramen Takayama.'},q:'Keyaki Shirakawa-go'},
+{cat:'shira',h:{en:'Shirakawa-go food',id:'Makanan di Shirakawa-go'},p:{en:'Hours and prices not published. Check on the day. Hida beef is not halal.',id:'Jam buka dan harga tidak dipublikasikan. Cek di hari H. Daging sapi Hida tidak halal.'},places:[
+ {name:'Arai',img:'soba',jp:'お食事処 あらい',area:{en:'1 min from bus terminal',id:'1 menit dari terminal bus'},order:{en:'Soba; miso and Hida beef set.',id:'Soba; set miso dan daging sapi Hida.'},q:'Arai Shirakawa-go restaurant'},
+ {name:'Keyaki',img:'hoba',jp:'けやき',area:{en:'4 min from bus terminal',id:'4 menit dari terminal bus'},order:{en:'Hoba miso (miso grilled on a leaf), soba, Takayama ramen.',id:'Hoba miso (miso dibakar di atas daun), soba, ramen Takayama.'},q:'Keyaki Shirakawa-go'},
  {name:'Shiraogi',area:{en:'7 min from bus terminal',id:'7 menit dari terminal bus'},order:{en:'Hida beef hoba set, grilled river fish (iwana), soba.',id:'Set hoba daging Hida, ikan sungai bakar (iwana), soba.'},q:'Shiraogi Shirakawa-go'},
  {name:'Cafe Sato',area:{en:'In front of bus terminal',id:'Depan terminal bus'},veg:1,order:{en:'Home-style seasonal and mountain vegetable dishes. Best for vegetarians.',id:'Masakan rumahan sayur gunung musiman. Paling cocok untuk vegetarian.'},q:'Cafe Sato Shirakawa-go'},
  {name:'Yukinko',area:{en:'Near Wada House',id:'Dekat Rumah Wada'},veg:1,order:{en:'Takeaway gohei-mochi (grilled rice cake) and dumplings.',id:'Gohei-mochi (kue beras bakar) dan dango untuk dibawa.'},q:'Yukinko Shirakawa-go'}]}
 ],
 explore:[
-{h:{en:'🏯 Shirakawa-go: one-day plan',id:'🏯 Shirakawa-go: rencana satu hari'},open:1,steps:[
+{cat:'plan',img:'wada',h:{en:'Shirakawa-go: one-day plan',id:'Shirakawa-go: rencana satu hari'},open:1,steps:[
  {en:'Wada House (和田家): biggest thatched house. 9:00–17:00. ¥400, cash only. Steep stairs inside: go slowly.',id:'Rumah Wada (和田家): rumah gassho terbesar. 9.00–17.00. ¥400, hanya tunai. Tangga di dalam curam: pelan-pelan.'},
  {en:'Walk the flat main street of Ogimachi. Watch for ice.',id:'Jalan di jalan utama Ogimachi yang datar. Hati-hati es.'},
  {en:'Gassho-zukuri Minkaen (open-air museum): winter 9:00–16:00, closed Thursdays. ¥600. Free warm tea by the fire.',id:'Gassho-zukuri Minkaen (museum terbuka): musim dingin 9.00–16.00, tutup Kamis. ¥600. Teh hangat gratis dekat perapian.'},
  {en:'Viewpoint (Shiroyama): take the shuttle bus from near Wada House. Do not walk up. Times and fare: check on the day.',id:'Titik pandang (Shiroyama): naik shuttle bus dari dekat Rumah Wada. Jangan jalan mendaki. Jam dan harga: cek di hari H.'},
  {en:'No light-up on our dates. 2027 light-up days are 11, 17, 24 and 31 Jan only (booking needed).',id:'Tidak ada light-up saat kita di sana. Light-up 2027 hanya 11, 17, 24, dan 31 Jan (wajib pesan).'},
  {en:'January: about −4 °C to 3 °C, lots of snow. Waterproof boots + snow grips.',id:'Januari: sekitar −4 °C sampai 3 °C, banyak salju. Sepatu bot anti-air + alas anti-licin.'}],q:'Shirakawa-go Ogimachi'},
-{h:{en:'🛏️ Ideas for the 2 unbooked nights',id:'🛏️ Ide untuk 2 malam yang belum dipesan'},list:[
+{cat:'plan',img:'kanazawa',h:{en:'Ideas for the 2 unbooked nights',id:'Ide untuk 2 malam yang belum dipesan'},list:[
  {en:'16 Jan: Kanazawa near the station. Bus from Shirakawa-go ~1 h 15, then Shinkansen Kagayaki to Tokyo ~2 h 30 on 17 Jan. Kenroku-en garden or Omicho market if you have energy.',id:'16 Jan: Kanazawa dekat stasiun. Bus dari Shirakawa-go ±1 jam 15 menit, lalu 17 Jan Shinkansen Kagayaki ke Tokyo ±2,5 jam. Taman Kenroku-en atau pasar Omicho kalau masih kuat.'},
  {en:'21 Jan: hotel at Centrair airport. Walk to check-in on 22 Jan, no early train.',id:'21 Jan: hotel di Bandara Centrair. 22 Jan tinggal jalan ke check-in, tidak perlu kereta pagi.'}]},
-{h:{en:'⛩️ Temples and culture',id:'⛩️ Kuil dan budaya'},places:[
- {name:'Meiji Jingu',jp:'明治神宮',area:'Harajuku',effort:'medium',why:{en:"Tokyo's great forest shrine. Calm and free.",id:'Kuil Shinto megah di tengah hutan kota. Tenang dan gratis.'},how:{en:'Den-en-toshi to Shibuya, JR Yamanote 1 stop to Harajuku. About 20–25 min.',id:'Den-en-toshi ke Shibuya, JR Yamanote 1 stasiun ke Harajuku. Sekitar 20–25 menit.'},best:{en:'Morning',id:'Pagi'},hours:{en:'January 06:40–16:20, free. Long gravel paths.',id:'Januari 06.40–16.20, gratis. Jalan kerikil panjang.'},q:'Meiji Jingu'},
- {name:'Senso-ji',jp:'浅草寺',area:'Asakusa',effort:'medium',why:{en:"Tokyo's oldest temple, giant lantern gate, snack street.",id:'Kuil tertua Tokyo, gerbang lampion raksasa, jalan jajanan.'},how:{en:'Den-en-toshi to Shibuya, Ginza line direct to Asakusa. About 30–40 min.',id:'Den-en-toshi ke Shibuya, jalur Ginza langsung ke Asakusa. Sekitar 30–40 menit.'},best:{en:'Before 10:00',id:'Sebelum 10.00'},hours:{en:'Main hall from 06:30. Grounds open 24 h.',id:'Aula utama mulai 06.30. Halaman buka 24 jam.'},q:'Senso-ji Asakusa'},
- {name:'Gotokuji',jp:'豪徳寺',area:'Setagaya',effort:'easy',why:{en:'The lucky cat temple. Thousands of maneki-neko. Quiet and close.',id:'Kuil kucing pembawa hoki. Ribuan patung maneki-neko. Tenang dan dekat.'},how:{en:'Setagaya line (small tram, no stairs) to Miyanosaka, about 10–12 min, then 5 min walk.',id:'Jalur Setagaya (kereta kecil, tanpa tangga) ke Miyanosaka, sekitar 10–12 menit, lalu jalan 5 menit.'},best:{en:'Morning',id:'Pagi'},hours:{en:'Check on the day',id:'Cek di hari H'},q:'Gotokuji Temple Setagaya'},
- {name:'Zojoji',jp:'増上寺',area:'Shiba',effort:'easy',why:{en:'Big temple with Tokyo Tower right behind it.',id:'Kuil besar dengan Tokyo Tower tepat di belakangnya.'},how:{en:'Mita line to Onarimon or Shibakoen, 3 min walk. Ask Google Maps from the hotel.',id:'Jalur Mita ke Onarimon atau Shibakoen, jalan 3 menit. Cek rute di Google Maps.'},hours:{en:'Check on the day',id:'Cek di hari H'},q:'Zojoji Temple'}]},
-{h:{en:'🛍️ Shopping and malls',id:'🛍️ Belanja dan mal'},places:[
- {name:'Shibuya Crossing + Hikarie',jp:'渋谷ヒカリエ',area:'Shibuya',effort:'medium',why:{en:'The famous crossing and fancy food halls.',id:'Penyeberangan terkenal dan food hall mewah.'},how:{en:'Den-en-toshi 1 stop, about 5 min. Big, busy station: use elevators.',id:'Den-en-toshi 1 stasiun, sekitar 5 menit. Stasiun besar dan ramai: pakai lift.'},q:'Shibuya Hikarie'},
- {name:'Futako-Tamagawa Rise',jp:'二子玉川ライズ',area:'Futako-Tamagawa',effort:'easy',why:{en:'Spacious, calm mall by the river. Very easy for parents.',id:'Mal luas dan tenang di tepi sungai. Sangat nyaman untuk orang tua.'},how:{en:'Den-en-toshi, away from Shibuya, about 4 stops. Mall is connected to the station.',id:'Den-en-toshi arah berlawanan Shibuya, sekitar 4 stasiun. Mal tersambung ke stasiun.'},hours:{en:'Shops 10:00–20:00, restaurants 11:00–22:00',id:'Toko 10.00–20.00, restoran 11.00–22.00'},q:'Futako Tamagawa Rise'},
- {name:'Ginza / GINZA SIX',jp:'銀座',area:'Ginza',effort:'easy',why:{en:'Elegant streets and department stores.',id:'Jalan elegan dan department store.'},how:{en:'Den-en-toshi to Shibuya, Ginza line direct to Ginza. About 20–25 min.',id:'Den-en-toshi ke Shibuya, jalur Ginza langsung ke Ginza. Sekitar 20–25 menit.'},hours:{en:'GINZA SIX shops 10:30–20:30',id:'Toko GINZA SIX 10.30–20.30'},q:'GINZA SIX'},
- {name:'Omotesando',jp:'表参道',area:'Omotesando',effort:'easy',why:{en:'Flat, tree-lined avenue with shops and cafes.',id:'Jalan datar berpohon dengan toko dan kafe.'},how:{en:'Den-en-toshi direct (train continues as Hanzomon line). No change. About 10 min.',id:'Den-en-toshi langsung (kereta lanjut jadi jalur Hanzomon). Tanpa ganti. Sekitar 10 menit.'},q:'Omotesando Station'}]},
-{h:{en:'🌳 Parks and views',id:'🌳 Taman dan pemandangan'},places:[
- {name:'Shinjuku Gyoen',jp:'新宿御苑',area:'Shinjuku',effort:'medium',why:{en:'Huge, neat garden with greenhouses. Benches everywhere.',id:'Taman besar dan rapi dengan rumah kaca. Banyak bangku.'},how:{en:'Den-en-toshi to Shibuya, Fukutoshin line to Shinjuku-sanchome. About 25–30 min.',id:'Den-en-toshi ke Shibuya, jalur Fukutoshin ke Shinjuku-sanchome. Sekitar 25–30 menit.'},hours:{en:'Jan 09:00–16:30. Closed Mondays. ¥500, age 65+ ¥250 (show passport).',id:'Jan 09.00–16.30. Tutup Senin. ¥500, usia 65+ ¥250 (tunjukkan paspor).'},q:'Shinjuku Gyoen'},
- {name:'SHIBUYA SKY',jp:'渋谷スカイ',area:'Shibuya',effort:'easy',why:{en:'360° rooftop. Mt Fuji on clear days. Cold and windy.',id:'Atap 360°. Gunung Fuji terlihat saat cerah. Dingin dan berangin.'},how:{en:'Den-en-toshi 1 stop to Shibuya. In Scramble Square.',id:'Den-en-toshi 1 stasiun ke Shibuya. Di gedung Scramble Square.'},best:{en:'Sunset. Book online.',id:'Matahari terbenam. Pesan online.'},hours:{en:'Check official site; closes in strong wind or rain.',id:'Cek situs resmi; tutup saat angin kencang atau hujan.'},q:'SHIBUYA SKY'},
- {name:'Tokyo Skytree',jp:'東京スカイツリー',area:'Oshiage',effort:'easy',why:{en:"Japan's tallest tower, big mall below.",id:'Menara tertinggi Jepang, ada mal besar di bawahnya.'},how:{en:'Den-en-toshi train direct to Oshiage (check the train goes there). About 45–50 min.',id:'Den-en-toshi langsung ke Oshiage (cek kereta sampai sana). Sekitar 45–50 menit.'},best:{en:'Buy tickets online (counter costs more).',id:'Beli tiket online (di loket lebih mahal).'},hours:{en:'Check on the day',id:'Cek di hari H'},q:'Tokyo Skytree'},
- {name:'Komazawa Olympic Park',jp:'駒沢オリンピック公園',area:'Setagaya',effort:'long',why:{en:'Local park from the 1964 Olympics. Flat morning stroll.',id:'Taman lokal bekas Olimpiade 1964. Jalan pagi yang datar.'},how:{en:'15–20 min walk from Komazawa-daigaku Station. Taxi is easier.',id:'15–20 menit jalan dari Stasiun Komazawa-daigaku. Lebih mudah naik taksi.'},q:'Komazawa Olympic Park'}]},
-{h:{en:'🍡 Food markets and cafes',id:'🍡 Pasar makanan dan kafe'},places:[
- {name:'Tsukiji Outer Market',jp:'築地場外市場',area:'Tsukiji',effort:'medium',why:{en:'Street food: tamagoyaki, sushi, grilled seafood.',id:'Jajanan: tamagoyaki, sushi, seafood bakar.'},how:{en:'To Tsukiji (Hibiya line) or Tsukijishijo (Oedo line). About 35–45 min, 1–2 changes.',id:'Ke Tsukiji (jalur Hibiya) atau Tsukijishijo (jalur Oedo). Sekitar 35–45 menit, 1–2 kali ganti.'},best:{en:'09:00–13:00',id:'09.00–13.00'},hours:{en:'Many shops closed Sun, Wed and holidays. Go Mon or Tue.',id:'Banyak toko tutup Minggu, Rabu, dan hari libur. Datang Senin atau Selasa.'},q:'Tsukiji Outer Market'},
- {name:'Ameyoko',jp:'アメ横',area:'Ueno',effort:'medium',why:{en:'Busy bargain street: snacks, dried fruit, cosmetics.',id:'Jalan pasar murah dan ramai: camilan, buah kering, kosmetik.'},how:{en:'Den-en-toshi to Shibuya, Ginza line direct to Ueno.',id:'Den-en-toshi ke Shibuya, jalur Ginza langsung ke Ueno.'},hours:{en:'Varies by shop',id:'Beda tiap toko'},q:'Ameyoko Ueno'},
- {name:'Shimokitazawa',jp:'下北沢',area:'Setagaya',effort:'medium',why:{en:'Vintage shops and cafes, close to the hotel.',id:'Toko barang antik dan kafe, dekat hotel.'},how:{en:'Short taxi from the hotel. Check the train route on the day.',id:'Taksi sebentar dari hotel. Cek rute kereta di hari H.'},q:'Shimokitazawa'},
- {name:'Nakameguro',jp:'中目黒',area:'Meguro',effort:'medium',why:{en:'Quiet canal-side cafe street.',id:'Jalan kafe tenang di tepi kanal.'},how:{en:'Shibuya, then Tokyu Toyoko line 2 stops.',id:'Ke Shibuya, lalu jalur Tokyu Toyoko 2 stasiun.'},q:'Nakameguro Station'}]},
-{h:{en:'⚠️ Stations to take care at',id:'⚠️ Stasiun yang perlu hati-hati'},list:[
+{cat:'temple',h:{en:'Temples and culture',id:'Kuil dan budaya'},places:[
+ {name:'Meiji Jingu',img:'meiji',jp:'明治神宮',area:'Harajuku',effort:'medium',why:{en:"Tokyo's great forest shrine. Calm and free.",id:'Kuil Shinto megah di tengah hutan kota. Tenang dan gratis.'},how:{en:'Den-en-toshi to Shibuya, JR Yamanote 1 stop to Harajuku. About 20–25 min.',id:'Den-en-toshi ke Shibuya, JR Yamanote 1 stasiun ke Harajuku. Sekitar 20–25 menit.'},best:{en:'Morning',id:'Pagi'},hours:{en:'January 06:40–16:20, free. Long gravel paths.',id:'Januari 06.40–16.20, gratis. Jalan kerikil panjang.'},q:'Meiji Jingu'},
+ {name:'Senso-ji',img:'sensoji',jp:'浅草寺',area:'Asakusa',effort:'medium',why:{en:"Tokyo's oldest temple, giant lantern gate, snack street.",id:'Kuil tertua Tokyo, gerbang lampion raksasa, jalan jajanan.'},how:{en:'Den-en-toshi to Shibuya, Ginza line direct to Asakusa. About 30–40 min.',id:'Den-en-toshi ke Shibuya, jalur Ginza langsung ke Asakusa. Sekitar 30–40 menit.'},best:{en:'Before 10:00',id:'Sebelum 10.00'},hours:{en:'Main hall from 06:30. Grounds open 24 h.',id:'Aula utama mulai 06.30. Halaman buka 24 jam.'},q:'Senso-ji Asakusa'},
+ {name:'Gotokuji',img:'gotokuji',jp:'豪徳寺',area:'Setagaya',effort:'easy',why:{en:'The lucky cat temple. Thousands of maneki-neko. Quiet and close.',id:'Kuil kucing pembawa hoki. Ribuan patung maneki-neko. Tenang dan dekat.'},how:{en:'Setagaya line (small tram, no stairs) to Miyanosaka, about 10–12 min, then 5 min walk.',id:'Jalur Setagaya (kereta kecil, tanpa tangga) ke Miyanosaka, sekitar 10–12 menit, lalu jalan 5 menit.'},best:{en:'Morning',id:'Pagi'},hours:{en:'Check on the day',id:'Cek di hari H'},q:'Gotokuji Temple Setagaya'},
+ {name:'Zojoji',img:'zojoji',jp:'増上寺',area:'Shiba',effort:'easy',why:{en:'Big temple with Tokyo Tower right behind it.',id:'Kuil besar dengan Tokyo Tower tepat di belakangnya.'},how:{en:'Mita line to Onarimon or Shibakoen, 3 min walk. Ask Google Maps from the hotel.',id:'Jalur Mita ke Onarimon atau Shibakoen, jalan 3 menit. Cek rute di Google Maps.'},hours:{en:'Check on the day',id:'Cek di hari H'},q:'Zojoji Temple'}]},
+{cat:'malls',h:{en:'Shopping and malls',id:'Belanja dan mal'},places:[
+ {name:'Shibuya Crossing + Hikarie',img:'shibuya',jp:'渋谷ヒカリエ',area:'Shibuya',effort:'medium',why:{en:'The famous crossing and fancy food halls.',id:'Penyeberangan terkenal dan food hall mewah.'},how:{en:'Den-en-toshi 1 stop, about 5 min. Big, busy station: use elevators.',id:'Den-en-toshi 1 stasiun, sekitar 5 menit. Stasiun besar dan ramai: pakai lift.'},q:'Shibuya Hikarie'},
+ {name:'Futako-Tamagawa Rise',img:'futako',jp:'二子玉川ライズ',area:'Futako-Tamagawa',effort:'easy',why:{en:'Spacious, calm mall by the river. Very easy for parents.',id:'Mal luas dan tenang di tepi sungai. Sangat nyaman untuk orang tua.'},how:{en:'Den-en-toshi, away from Shibuya, about 4 stops. Mall is connected to the station.',id:'Den-en-toshi arah berlawanan Shibuya, sekitar 4 stasiun. Mal tersambung ke stasiun.'},hours:{en:'Shops 10:00–20:00, restaurants 11:00–22:00',id:'Toko 10.00–20.00, restoran 11.00–22.00'},q:'Futako Tamagawa Rise'},
+ {name:'Ginza / GINZA SIX',img:'ginza',jp:'銀座',area:'Ginza',effort:'easy',why:{en:'Elegant streets and department stores.',id:'Jalan elegan dan department store.'},how:{en:'Den-en-toshi to Shibuya, Ginza line direct to Ginza. About 20–25 min.',id:'Den-en-toshi ke Shibuya, jalur Ginza langsung ke Ginza. Sekitar 20–25 menit.'},hours:{en:'GINZA SIX shops 10:30–20:30',id:'Toko GINZA SIX 10.30–20.30'},q:'GINZA SIX'},
+ {name:'Omotesando',img:'omotesando',jp:'表参道',area:'Omotesando',effort:'easy',why:{en:'Flat, tree-lined avenue with shops and cafes.',id:'Jalan datar berpohon dengan toko dan kafe.'},how:{en:'Den-en-toshi direct (train continues as Hanzomon line). No change. About 10 min.',id:'Den-en-toshi langsung (kereta lanjut jadi jalur Hanzomon). Tanpa ganti. Sekitar 10 menit.'},q:'Omotesando Station'}]},
+{cat:'shop',h:{en:'Local shops (where locals buy)',id:'Toko lokal (tempat warga belanja)'},p:{en:'Cheap, practical, not touristy. Closest first. Hours change: check on the day.',id:'Murah, praktis, bukan untuk turis. Urut dari yang terdekat. Jam bisa berubah: cek di hari H.'},places:[
+ {name:'Tokyu Store (supermarket)',jp:'東急ストア 三軒茶屋店',area:'Sangen-jaya · Carrot Tower B1–2F',effort:'easy',price:'¥',why:{en:'Omiyage snacks at local prices: KitKat, Pocky, senbei, green tea. Much cheaper than the airport.',id:'Camilan oleh-oleh harga lokal: KitKat, Pocky, senbei, teh hijau. Jauh lebih murah dari bandara.'},hours:{en:'Weekdays 7:00–24:00, weekends 8:00–24:00',id:'Hari kerja 7.00–24.00, akhir pekan 8.00–24.00'},how:{en:'Connected to Sangen-jaya Station.',id:'Tersambung ke Stasiun Sangen-jaya.'},q:'Tokyu Store Sangenjaya Carrot Tower'},
+ {name:'Seiyu + Seria (¥100 shop)',jp:'西友 三軒茶屋店 / セリア',area:'Sangen-jaya · Taishido 4-24-8',effort:'easy',price:'¥',why:{en:'Cute ¥100 kitchen and storage goods at Seria (5F), cheap snacks downstairs. Lifts.',id:'Barang dapur dan wadah lucu ¥100 di Seria (lt. 5), camilan murah di bawah. Ada lift.'},hours:{en:'Check on the day (store may be renamed)',id:'Cek di hari H (nama toko bisa berubah)'},how:{en:'About 4 min walk from Sangen-jaya Station.',id:'Sekitar 4 menit jalan dari Stasiun Sangen-jaya.'},q:'Seiyu Sangenjaya'},
+ {name:'Matsumoto Kiyoshi (drugstore)',jp:'マツモトキヨシ 三軒茶屋店',area:'Sangen-jaya 2-13-20',effort:'easy',price:'¥',why:{en:'Hada Labo, Biore sunscreen, eye drops, Salonpas patches, heat packs. Calmer than Shibuya.',id:'Hada Labo, sunscreen Biore, tetes mata, koyo Salonpas, penghangat. Lebih sepi dari Shibuya.'},hours:{en:'9:00–22:00',id:'9.00–22.00'},how:{en:'About 100 m from Sangen-jaya Station.',id:'Sekitar 100 m dari Stasiun Sangen-jaya.'},q:'Matsumoto Kiyoshi Sangenjaya 2-13-20'},
+ {name:'MUJI Sangen-jaya',jp:'無印良品 三軒茶屋',area:'Sangen-jaya · Taishido 4-22-8',effort:'easy',price:'¥¥',why:{en:'Simple clothes, socks, travel pouches. Curry pouches and Baumkuchen make nice gifts.',id:'Baju simpel, kaus kaki, pouch travel. Kari kemasan dan Baumkuchen cocok untuk oleh-oleh.'},hours:{en:'Check on the day',id:'Cek di hari H'},q:'MUJI Sangenjaya'},
+ {name:'2nd STREET (secondhand)',jp:'セカンドストリート 駒沢大学店',area:'Komazawa 1-3-1, B1F',effort:'medium',price:'¥–¥¥',why:{en:'Used winter coats, bags, brand clothes for much less. Where locals buy and sell.',id:'Jaket musim dingin, tas, baju bermerek bekas, jauh lebih murah. Tempat warga lokal jual-beli.'},hours:{en:'Check on the day. Basement: check for a lift.',id:'Cek di hari H. Di basement: cek ada lift.'},how:{en:'Near Komazawa-daigaku Station.',id:'Dekat Stasiun Komazawa-daigaku.'},q:'2nd STREET Komazawa-daigaku'},
+ {name:'3COINS Futako-Tamagawa',jp:'スリーコインズ 二子玉川ライズ店',area:'Futako-Tamagawa Rise · Station Market 1F',effort:'easy',price:'¥',why:{en:'¥300 kitchen gadgets, cute pouches, socks, phone accessories, slippers.',id:'Gadget dapur ¥300, pouch lucu, kaus kaki, aksesoris HP, sandal rumah.'},hours:{en:'About 10:00–20:00 (check on the day)',id:'Sekitar 10.00–20.00 (cek di hari H)'},how:{en:'Den-en-toshi line away from Shibuya, about 10–15 min. Next to the station.',id:'Jalur Den-en-toshi arah berlawanan Shibuya, sekitar 10–15 menit. Sebelah stasiun.'},q:'3COINS Futako Tamagawa Rise'},
+ {name:'MUJI Futako-Tamagawa',jp:'無印良品 二子玉川',area:'Tamagawa Takashimaya S.C. 1–3F',effort:'easy',price:'¥¥',why:{en:'Big store. Pick-and-mix sweets on 3F, Café MUJI to rest.',id:'Toko besar. Permen timbang sendiri di lt. 3, Café MUJI untuk istirahat.'},hours:{en:'10:00–20:00',id:'10.00–20.00'},how:{en:'About 5 min walk from Futako-Tamagawa Station.',id:'Sekitar 5 menit jalan dari Stasiun Futako-Tamagawa.'},q:'MUJI Futako Tamagawa Takashimaya'},
+ {name:'Uniqlo Tamataka',jp:'ユニクロ タマタカ店',area:'Tamagawa Takashimaya S.C. South 4F',effort:'easy',price:'¥¥',why:{en:'HEATTECH innerwear and Ultra Light Down for the cold. Often cheaper than in Indonesia.',id:'Baju dalam HEATTECH dan jaket Ultra Light Down untuk dingin. Sering lebih murah dari di Indonesia.'},hours:{en:'Check on the day',id:'Cek di hari H'},q:'Uniqlo Tamagawa Takashimaya'},
+ {name:'Daiso + Standard Products',jp:'ダイソー / スタンダードプロダクツ',area:'Shibuya Mark City West 1F',effort:'easy',price:'¥',why:{en:'¥100 goods next to stylish ¥300–1,000 towels and tableware. Connected to the station.',id:'Barang ¥100 bersebelahan dengan handuk dan piring stylish ¥300–1.000. Tersambung ke stasiun.'},hours:{en:'9:30–21:00',id:'9.30–21.00'},how:{en:'Den-en-toshi 1 stop to Shibuya.',id:'Den-en-toshi 1 stasiun ke Shibuya.'},q:'Daiso Shibuya Mark City'},
+ {name:'Shibuya Tokyu Food Show',jp:'渋谷 東急フードショー',area:'Shibuya Mark City 1F / B1F',effort:'medium',price:'¥¥',why:{en:'Food hall for boxed Japanese sweets, plus Kaldi for imported snacks.',id:'Food hall untuk kotak kue Jepang, ada Kaldi untuk camilan impor.'},hours:{en:'10:00–21:00 daily',id:'10.00–21.00 setiap hari'},how:{en:'Connected to Shibuya Station.',id:'Tersambung ke Stasiun Shibuya.'},q:'Shibuya Tokyu Food Show'},
+ {name:'Shibuya LOFT',jp:'渋谷ロフト',area:'Shibuya · Udagawa-cho',effort:'medium',price:'¥¥',why:{en:'Best range of cute stationery, character goods and Japanese cosmetics.',id:'Pilihan alat tulis lucu, barang karakter, dan kosmetik Jepang paling lengkap.'},hours:{en:'11:00–21:00',id:'11.00–21.00'},how:{en:'5–7 min walk from Shibuya Station.',id:'5–7 menit jalan dari Stasiun Shibuya.'},q:'Shibuya LOFT'},
+ {name:'Hands Shibuya Scramble Square',jp:'ハンズ 渋谷スクランブルスクエア店',area:'Shibuya Scramble Square',effort:'easy',price:'¥¥',why:{en:'Travel gadgets, pillows, health goods. The old big Hands store in Shibuya closed in Nov 2026.',id:'Gadget travel, bantal, alat kesehatan. Toko Hands lama di Shibuya tutup Nov 2026.'},hours:{en:'Check on the day',id:'Cek di hari H'},how:{en:'Connected to Shibuya Station.',id:'Tersambung ke Stasiun Shibuya.'},q:'Hands Shibuya Scramble Square'}]},
+{cat:'park',h:{en:'Parks and views',id:'Taman dan pemandangan'},places:[
+ {name:'Shinjuku Gyoen',img:'gyoen',jp:'新宿御苑',area:'Shinjuku',effort:'medium',why:{en:'Huge, neat garden with greenhouses. Benches everywhere.',id:'Taman besar dan rapi dengan rumah kaca. Banyak bangku.'},how:{en:'Den-en-toshi to Shibuya, Fukutoshin line to Shinjuku-sanchome. About 25–30 min.',id:'Den-en-toshi ke Shibuya, jalur Fukutoshin ke Shinjuku-sanchome. Sekitar 25–30 menit.'},hours:{en:'Jan 09:00–16:30. Closed Mondays. ¥500, age 65+ ¥250 (show passport).',id:'Jan 09.00–16.30. Tutup Senin. ¥500, usia 65+ ¥250 (tunjukkan paspor).'},q:'Shinjuku Gyoen'},
+ {name:'SHIBUYA SKY',img:'shibuyasky',jp:'渋谷スカイ',area:'Shibuya',effort:'easy',why:{en:'360° rooftop. Mt Fuji on clear days. Cold and windy.',id:'Atap 360°. Gunung Fuji terlihat saat cerah. Dingin dan berangin.'},how:{en:'Den-en-toshi 1 stop to Shibuya. In Scramble Square.',id:'Den-en-toshi 1 stasiun ke Shibuya. Di gedung Scramble Square.'},best:{en:'Sunset. Book online.',id:'Matahari terbenam. Pesan online.'},hours:{en:'Check official site; closes in strong wind or rain.',id:'Cek situs resmi; tutup saat angin kencang atau hujan.'},q:'SHIBUYA SKY'},
+ {name:'Tokyo Skytree',img:'skytree',jp:'東京スカイツリー',area:'Oshiage',effort:'easy',why:{en:"Japan's tallest tower, big mall below.",id:'Menara tertinggi Jepang, ada mal besar di bawahnya.'},how:{en:'Den-en-toshi train direct to Oshiage (check the train goes there). About 45–50 min.',id:'Den-en-toshi langsung ke Oshiage (cek kereta sampai sana). Sekitar 45–50 menit.'},best:{en:'Buy tickets online (counter costs more).',id:'Beli tiket online (di loket lebih mahal).'},hours:{en:'Check on the day',id:'Cek di hari H'},q:'Tokyo Skytree'},
+ {name:'Komazawa Olympic Park',img:'komazawa',jp:'駒沢オリンピック公園',area:'Setagaya',effort:'long',why:{en:'Local park from the 1964 Olympics. Flat morning stroll.',id:'Taman lokal bekas Olimpiade 1964. Jalan pagi yang datar.'},how:{en:'15–20 min walk from Komazawa-daigaku Station. Taxi is easier.',id:'15–20 menit jalan dari Stasiun Komazawa-daigaku. Lebih mudah naik taksi.'},q:'Komazawa Olympic Park'}]},
+{cat:'food',h:{en:'Food markets and cafes',id:'Pasar makanan dan kafe'},places:[
+ {name:'Tsukiji Outer Market',img:'tsukiji',jp:'築地場外市場',area:'Tsukiji',effort:'medium',why:{en:'Street food: tamagoyaki, sushi, grilled seafood.',id:'Jajanan: tamagoyaki, sushi, seafood bakar.'},how:{en:'To Tsukiji (Hibiya line) or Tsukijishijo (Oedo line). About 35–45 min, 1–2 changes.',id:'Ke Tsukiji (jalur Hibiya) atau Tsukijishijo (jalur Oedo). Sekitar 35–45 menit, 1–2 kali ganti.'},best:{en:'09:00–13:00',id:'09.00–13.00'},hours:{en:'Many shops closed Sun, Wed and holidays. Go Mon or Tue.',id:'Banyak toko tutup Minggu, Rabu, dan hari libur. Datang Senin atau Selasa.'},q:'Tsukiji Outer Market'},
+ {name:'Ameyoko',img:'ameyoko',jp:'アメ横',area:'Ueno',effort:'medium',why:{en:'Busy bargain street: snacks, dried fruit, cosmetics.',id:'Jalan pasar murah dan ramai: camilan, buah kering, kosmetik.'},how:{en:'Den-en-toshi to Shibuya, Ginza line direct to Ueno.',id:'Den-en-toshi ke Shibuya, jalur Ginza langsung ke Ueno.'},hours:{en:'Varies by shop',id:'Beda tiap toko'},q:'Ameyoko Ueno'},
+ {name:'Shimokitazawa',img:'shimokita',jp:'下北沢',area:'Setagaya',effort:'medium',why:{en:'Vintage shops and cafes, close to the hotel.',id:'Toko barang antik dan kafe, dekat hotel.'},how:{en:'Short taxi from the hotel. Check the train route on the day.',id:'Taksi sebentar dari hotel. Cek rute kereta di hari H.'},q:'Shimokitazawa'},
+ {name:'Nakameguro',img:'nakameguro',jp:'中目黒',area:'Meguro',effort:'medium',why:{en:'Quiet canal-side cafe street.',id:'Jalan kafe tenang di tepi kanal.'},how:{en:'Shibuya, then Tokyu Toyoko line 2 stops.',id:'Ke Shibuya, lalu jalur Tokyu Toyoko 2 stasiun.'},q:'Nakameguro Station'}]},
+{h:{en:'Stations to take care at',id:'Stasiun yang perlu hati-hati'},list:[
  {en:'Shibuya, Shinjuku, Tokyo: huge and confusing. Follow exit numbers and elevator signs.',id:'Shibuya, Shinjuku, Tokyo: sangat besar dan membingungkan. Ikuti nomor pintu keluar dan tanda lift.'},
  {en:'Shibuya: Den-en-toshi platform is deep underground. Allow extra time.',id:'Shibuya: peron Den-en-toshi jauh di bawah tanah. Siapkan waktu lebih.'},
  {en:'Sangen-jaya: use the West gate (elevator), not the Central gate.',id:'Sangen-jaya: pakai gerbang Barat (ada lift), bukan gerbang Tengah.'}]}
@@ -253,7 +312,7 @@ emergency:[
  {l:{en:'Himawari Tokyo medical info',id:'Himawari info medis Tokyo'},n:'03-5285-8181',note:{en:'English hours: check on the day.',id:'Jam layanan bahasa Inggris: cek di hari H.'}}
 ],
 info:[
-{h:{en:'✅ Before the trip',id:'✅ Sebelum berangkat'},open:1,list:[
+{h:{en:'Before the trip',id:'Sebelum berangkat'},open:1,list:[
  {en:'Japan visa waiver: register each e-passport online (JAVES) or at VFS. Without it, Japan refuses entry.',id:'Bebas visa Jepang: daftarkan tiap e-paspor online (JAVES) atau di VFS. Tanpa ini, ditolak masuk Jepang.'},
  {en:'Passport valid 6+ months, with 2 blank pages.',id:'Paspor berlaku 6 bulan lebih, ada 2 halaman kosong.'},
  {en:'Visit Japan Web: fill in immigration and customs 1–2 weeks before. Screenshot the QR codes.',id:'Visit Japan Web: isi imigrasi dan bea cukai 1–2 minggu sebelum. Simpan screenshot QR.'},
@@ -261,91 +320,95 @@ info:[
  {en:'Special meals: order in Manage Booking at least 2 days before.',id:'Makanan khusus: pesan di Manage Booking minimal 2 hari sebelum.'},
  {en:'Book the Nagoya–Shirakawa-go bus (opens 1 month before) and the Shinkansen.',id:'Pesan bus Nagoya–Shirakawa-go (dibuka 1 bulan sebelum) dan Shinkansen.'},
  {en:'Travel insurance. Download Google Maps offline areas.',id:'Asuransi perjalanan. Unduh peta offline di Google Maps.'}]},
-{h:{en:'🛫 Jakarta CGK Terminal 3 (14 Jan)',id:'🛫 Jakarta CGK Terminal 3 (14 Jan)'},steps:[
+{h:{en:'Jakarta CGK Terminal 3 (14 Jan)',id:'Jakarta CGK Terminal 3 (14 Jan)'},steps:[
  {en:'Arrive about 15:10, 3 hours before 18:10.',id:'Tiba sekitar 15.10, 3 jam sebelum 18.10.'},
  {en:'Have passport, visa-waiver proof and e-ticket ready.',id:'Siapkan paspor, bukti bebas visa, dan e-tiket.'},
  {en:'Check in at Singapore Airlines counters. Bags tagged to Nagoya (NGO). Get 2 boarding passes.',id:'Check-in di konter Singapore Airlines. Bagasi langsung ke Nagoya (NGO). Minta 2 boarding pass.'},
  {en:'Immigration autogate: remove passport cover, hat and mask. Scan photo page, look at the camera.',id:'Autogate imigrasi: lepas sampul paspor, topi, masker. Scan halaman foto, lihat kamera.'},
  {en:'Go to the gate early. Terminal 3 is long.',id:'Ke gate lebih awal. Terminal 3 sangat panjang.'}],q:'Soekarno-Hatta Terminal 3'},
-{h:{en:'🇸🇬 Changi transit, night of 14 Jan (4 h 25)',id:'🇸🇬 Transit Changi, malam 14 Jan (4 jam 25 menit)'},steps:[
+{h:{en:'Changi transit, night of 14 Jan (4 h 25)',id:'Transit Changi, malam 14 Jan (4 jam 25 menit)'},steps:[
  {en:'Follow "Transfer" signs. No immigration, no visa needed while you stay inside.',id:'Ikuti tanda "Transfer". Tidak lewat imigrasi, tidak perlu visa selama di dalam.'},
  {en:'Next flight SQ672 leaves from T2. If you arrive at another terminal, take the free Skytrain.',id:'Pesawat SQ672 berangkat dari T2. Kalau tiba di terminal lain, naik Skytrain gratis.'},
  {en:'Do not go to Jewel: it is outside and needs immigration.',id:'Jangan ke Jewel: ada di luar dan harus lewat imigrasi.'},
  {en:'Rest: free Snooze Lounges in T2. Paid Ambassador Transit Lounge is open 24 h.',id:'Istirahat: Snooze Lounge gratis di T2. Ambassador Transit Lounge (berbayar) buka 24 jam.'},
  {en:'Food and charging points in the transit area. Check the Changi app for what is open.',id:'Makanan dan colokan ada di area transit. Cek aplikasi Changi untuk yang buka.'},
  {en:'Check the gate on screens. Security is at the gate: be there 45 min before 01:20.',id:'Cek gate di layar. Pemeriksaan keamanan di gate: datang 45 menit sebelum 01.20.'}],q:'Changi Airport Terminal 2'},
-{h:{en:'🇯🇵 Arrival at Nagoya Centrair (15 Jan)',id:'🇯🇵 Tiba di Nagoya Centrair (15 Jan)'},steps:[
+{img:'centrair',h:{en:'Arrival at Nagoya Centrair (15 Jan)',id:'Tiba di Nagoya Centrair (15 Jan)'},steps:[
  {en:'Quarantine, then immigration (fingerprints and photo). Show passport and Visit Japan Web QR.',id:'Karantina, lalu imigrasi (sidik jari dan foto). Tunjukkan paspor dan QR Visit Japan Web.'},
  {en:'Pick up bags, then customs (face e-Gate, one person at a time).',id:'Ambil bagasi, lalu bea cukai (e-Gate wajah, satu per satu).'},
  {en:'Arrivals lobby is 2F. SIM/eSIM: SoftBank counter (07:30–21:00) or SIM machines.',id:'Lobi kedatangan di lantai 2. SIM/eSIM: konter SoftBank (07.30–21.00) atau mesin SIM.'},
  {en:'Cash: Seven Bank (7-Eleven) ATM in arrivals lobby, 24 h.',id:'Uang tunai: ATM Seven Bank (7-Eleven) di lobi kedatangan, 24 jam.'},
  {en:'IC card: Welcome Suica is not sold here. Ask for a manaca card at Meitetsu station, or use Suica in Apple Wallet.',id:'Kartu IC: Welcome Suica tidak dijual di sini. Tanya kartu manaca di stasiun Meitetsu, atau pakai Suica di Apple Wallet.'},
  {en:'Toilets (incl. accessible) are in the arrivals area. Use them before the bus.',id:'Toilet (termasuk difabel) ada di area kedatangan. Ke toilet dulu sebelum naik bus.'}],q:'Chubu Centrair International Airport'},
-{h:{en:'🚌 Nagoya → Shirakawa-go (15 Jan)',id:'🚌 Nagoya → Shirakawa-go (15 Jan)'},steps:[
+{h:{en:'Nagoya → Shirakawa-go (15 Jan)',id:'Nagoya → Shirakawa-go (15 Jan)'},steps:[
  {en:'Meitetsu μSKY to Meitetsu Nagoya, about 28 min. Every seat reserved: buy fare + μticket (¥450).',id:'Meitetsu μSKY ke Meitetsu Nagoya, sekitar 28 menit. Semua kursi dipesan: beli tiket + μticket (¥450).'},
  {en:'Walk about 5 min to Meitetsu Bus Center, 3F.',id:'Jalan sekitar 5 menit ke Meitetsu Bus Center, lantai 3.'},
  {en:'Highway bus to Shirakawa-go, about 2 h 45. Seats must be booked (highwaybus.com, opens 1 month before). Fare: check at booking.',id:'Bus ke Shirakawa-go, sekitar 2 jam 45 menit. Wajib pesan kursi (highwaybus.com, dibuka 1 bulan sebelum). Harga: cek saat pesan.'},
  {en:'Morning buses include 09:50. After landing at 08:30 this is tight. Next ones are in the afternoon.',id:'Bus pagi antara lain jam 09.50. Setelah mendarat 08.30 ini mepet. Bus berikutnya baru sore.'},
  {en:'Plan B: JR Limited Express Hida to Takayama (about 2 h 30), then Nohi Bus to Shirakawa-go (about 50 min).',id:'Rencana B: kereta JR Hida ke Takayama (sekitar 2,5 jam), lalu bus Nohi ke Shirakawa-go (sekitar 50 menit).'},
  {en:'Snow can delay or cancel buses. Check Gifu Bus notices on the day.',id:'Salju bisa membuat bus terlambat atau batal. Cek info Gifu Bus di hari H.'}],q:'Meitetsu Bus Center Nagoya'},
-{h:{en:'🚄 Shirakawa-go → Tokyo (16–17 Jan)',id:'🚄 Shirakawa-go → Tokyo (16–17 Jan)'},steps:[
+{h:{en:'Shirakawa-go → Tokyo (16–17 Jan)',id:'Shirakawa-go → Tokyo (16–17 Jan)'},steps:[
  {en:'16 Jan: bus Shirakawa-go → Kanazawa Station, about 1 h 15 (e.g. 12:40). Book seats.',id:'16 Jan: bus Shirakawa-go → Stasiun Kanazawa, sekitar 1 jam 15 menit (misal 12.40). Pesan kursi.'},
  {en:'Sleep near Kanazawa Station (not booked yet).',id:'Menginap dekat Stasiun Kanazawa (belum dipesan).'},
  {en:'17 Jan: Hokuriku Shinkansen Kagayaki to Tokyo, about 2 h 30. All seats reserved.',id:'17 Jan: Shinkansen Kagayaki ke Tokyo, sekitar 2,5 jam. Semua kursi harus dipesan.'},
  {en:'Tokyo → Shibuya → Den-en-toshi line to Sangen-jaya, or a taxi. Check-in from 16:00.',id:'Tokyo → Shibuya → jalur Den-en-toshi ke Sangen-jaya, atau taksi. Check-in mulai 16.00.'}],q:'Kanazawa Station'},
-{h:{en:'🚄 Tokyo → Nagoya / Centrair (21 Jan)',id:'🚄 Tokyo → Nagoya / Centrair (21 Jan)'},steps:[
+{img:'shinkansen',h:{en:'Tokyo → Nagoya / Centrair (21 Jan)',id:'Tokyo → Nagoya / Centrair (21 Jan)'},steps:[
  {en:'Optional: send big bags ahead with takkyubin (ask hotel, usually next-day). Can send straight to Centrair.',id:'Opsional: kirim koper duluan lewat takkyubin (tanya hotel, biasanya sampai besok). Bisa langsung ke Centrair.'},
  {en:'Taxi from the hotel to Shinagawa Station (easier with bags than changing at Shibuya).',id:'Taksi dari hotel ke Stasiun Shinagawa (lebih mudah bawa koper daripada ganti di Shibuya).'},
  {en:'Nozomi Shinkansen to Nagoya, about 1 h 35. Reserved seat about ¥11,300.',id:'Shinkansen Nozomi ke Nagoya, sekitar 1 jam 35 menit. Kursi reserved sekitar ¥11.300.'},
  {en:'Bags over 160 cm (L+W+H) need a seat with oversized baggage area booked. Else ¥1,000 fee.',id:'Koper lebih dari 160 cm (P+L+T) wajib pesan kursi dengan area bagasi besar. Kalau tidak, denda ¥1.000.'},
  {en:'At Nagoya, walk to Meitetsu Nagoya. μSKY to Centrair from platform 1, about 28–34 min.',id:'Di Nagoya, jalan ke Meitetsu Nagoya. μSKY ke Centrair dari peron 1, sekitar 28–34 menit.'}],q:'Shinagawa Station'},
-{h:{en:'🛫 Centrair departure (22 Jan)',id:'🛫 Berangkat dari Centrair (22 Jan)'},steps:[
+{h:{en:'Centrair departure (22 Jan)',id:'Berangkat dari Centrair (22 Jan)'},steps:[
  {en:'Be at the airport by 07:30–08:00. Check-in is on 3F.',id:'Tiba di bandara jam 07.30–08.00. Check-in di lantai 3.'},
  {en:'Tax refund (new from Nov 2026): BEFORE check-in, go to the tax-free kiosk with passport and the goods.',id:'Pengembalian pajak (baru sejak Nov 2026): SEBELUM check-in, ke kiosk tax-free dengan paspor dan barangnya.'},
  {en:'Check in. Bags tagged to Jakarta (CGK). Get 2 boarding passes.',id:'Check-in. Bagasi langsung ke Jakarta (CGK). Minta 2 boarding pass.'},
  {en:'Security: liquids 100 ml max, power banks in cabin bag.',id:'Pemeriksaan: cairan maks 100 ml, power bank di tas kabin.'},
  {en:'Immigration: staffed counters, or face gates if offered.',id:'Imigrasi: konter petugas, atau gerbang wajah kalau tersedia.'}],q:'Chubu Centrair International Airport'},
-{h:{en:'⏱️ Singapore transit home (only 1 h 05)',id:'⏱️ Transit Singapura pulang (hanya 1 jam 5 menit)'},steps:[
+{h:{en:'Singapore transit home (only 1 h 05)',id:'Transit Singapura pulang (hanya 1 jam 5 menit)'},steps:[
  {en:'Leave the plane quickly. Follow "Transfer" signs. Check the SQ964 gate on screens right away.',id:'Turun pesawat dengan cepat. Ikuti tanda "Transfer". Langsung cek gate SQ964 di layar.'},
  {en:'Bags go to Jakarta automatically.',id:'Bagasi otomatis ke Jakarta.'},
  {en:'Do not shop. Avoid big duty-free liquids from Japan (gate security).',id:'Jangan belanja. Hindari cairan duty-free besar dari Jepang (pemeriksaan di gate).'},
  {en:'If the first flight is late: one booking, so SQ must rebook you. Look for SQ staff at the gate or the transfer desk.',id:'Kalau pesawat pertama telat: satu booking, jadi SQ wajib mengatur penerbangan baru. Cari petugas SQ di gate atau meja transfer.'}],q:'Changi Airport Terminal 2'},
-{h:{en:'🏠 Back in Jakarta (22 Jan)',id:'🏠 Tiba di Jakarta (22 Jan)'},list:[
+{h:{en:'Back in Jakarta (22 Jan)',id:'Tiba di Jakarta (22 Jan)'},list:[
  {en:'Fill in All Indonesia (app or allindonesia.imigrasi.go.id) from 3 days before arrival. It includes customs.',id:'Isi All Indonesia (aplikasi atau allindonesia.imigrasi.go.id) mulai 3 hari sebelum tiba. Sudah termasuk bea cukai.'},
  {en:'Personal goods up to US$500 per person are duty-free.',id:'Barang pribadi sampai US$500 per orang bebas bea.'}]},
-{h:{en:'✈️ On the plane',id:'✈️ Di pesawat'},list:[
+{img:'plane',h:{en:'On the plane',id:'Di pesawat'},list:[
  {en:'Drink water often. Little coffee or alcohol.',id:'Sering minum air. Kurangi kopi dan alkohol.'},
  {en:'Stand and walk every 2 hours. Compression socks help.',id:'Berdiri dan jalan tiap 2 jam. Kaus kaki kompresi membantu.'},
  {en:'Ear pain on landing: swallow, yawn or chew.',id:'Telinga sakit saat mendarat: menelan, menguap, atau mengunyah.'},
  {en:'Bring a sweater. Planes are cold.',id:'Bawa sweter. Di pesawat dingin.'},
  {en:'Medicine, passports and documents in the cabin bag.',id:'Obat, paspor, dan dokumen di tas kabin.'},
  {en:'Aisle seats near the toilet are easier.',id:'Kursi lorong dekat toilet lebih mudah.'}]},
-{h:{en:'🎌 Japan manners',id:'🎌 Sopan santun di Jepang'},list:[
+{h:{en:'Japan manners',id:'Sopan santun di Jepang'},list:[
  {en:'No tipping.',id:'Tidak perlu tip.'},
  {en:'Quiet on trains. No phone calls.',id:'Tenang di kereta. Jangan menelepon.'},
  {en:'Few trash bins. Carry a small bag for trash.',id:'Tempat sampah jarang. Bawa kantong kecil untuk sampah.'},
  {en:'Shoes off when you see a step up or slippers at the door.',id:'Lepas sepatu kalau ada lantai naik atau sandal di pintu.'},
  {en:'Toilet slippers stay in the toilet.',id:'Sandal toilet jangan dibawa keluar toilet.'},
  {en:'Escalators in Tokyo and Nagoya: stand on the LEFT.',id:'Eskalator di Tokyo dan Nagoya: berdiri di sisi KIRI.'}]},
-{h:{en:'💴 Money and shopping',id:'💴 Uang dan belanja'},list:[
+{h:{en:'Money and shopping',id:'Uang dan belanja'},list:[
  {en:'Carry some cash. Small shops, temples and buses may be cash only.',id:'Bawa uang tunai. Toko kecil, kuil, dan bus kadang hanya terima tunai.'},
  {en:'7-Eleven ATMs take foreign cards.',id:'ATM 7-Eleven bisa pakai kartu luar negeri.'},
+ {en:'Buy omiyage snacks at supermarkets (Tokyu Store, Seiyu), not the airport. Much cheaper.',id:'Beli camilan oleh-oleh di supermarket (Tokyu Store, Seiyu), bukan di bandara. Jauh lebih murah.'},
+ {en:'Bring a foldable bag. Plastic bags cost a few yen.',id:'Bawa tas lipat. Kantong plastik bayar beberapa yen.'},
+ {en:'Japanese clothes run about one size smaller. Try on first; fitting rooms are free.',id:'Ukuran baju Jepang sekitar satu ukuran lebih kecil. Coba dulu; kamar pas gratis.'},
+ {en:'Keep tax-free items in your cabin bag: customs may want to see them.',id:'Simpan barang tax-free di tas kabin: bea cukai bisa minta lihat.'},
  {en:'Tax-free (new from 1 Nov 2026): pay full price in the shop (¥5,000+ same shop, same day, show passport). Get tax back at the airport before check-in. Keep goods unopened.',id:'Tax-free (baru sejak 1 Nov 2026): bayar harga penuh di toko (¥5.000+ di toko yang sama, hari yang sama, tunjukkan paspor). Pajak dikembalikan di bandara sebelum check-in. Jangan buka barangnya.'}]},
-{h:{en:'🚃 Trains, IC cards, phone',id:'🚃 Kereta, kartu IC, HP'},list:[
+{h:{en:'Trains, IC cards, phone',id:'Kereta, kartu IC, HP'},list:[
  {en:'Suica / PASMO cards are on sale again. Or add Suica to Apple Wallet (iPhone).',id:'Kartu Suica / PASMO dijual lagi. Atau tambahkan Suica di Apple Wallet (iPhone).'},
  {en:'Tap in and tap out. Top up at station machines (cash).',id:'Tap saat masuk dan keluar. Isi saldo di mesin stasiun (tunai).'},
  {en:'Google Maps shows trains, platforms and exits. Use exit numbers in big stations.',id:'Google Maps menunjukkan kereta, peron, dan pintu keluar. Pakai nomor pintu keluar di stasiun besar.'},
  {en:'Last trains are around midnight. Check before going out at night.',id:'Kereta terakhir sekitar tengah malam. Cek sebelum keluar malam.'},
  {en:'Coin lockers at big stations for bags.',id:'Loker koin di stasiun besar untuk tas.'},
  {en:'Power: 100 V, flat 2-pin plug (type A). Phone chargers are fine with an adapter.',id:'Listrik: 100 V, colokan 2 pin pipih (tipe A). Charger HP aman dengan adaptor.'}]},
-{h:{en:'❄️ Winter',id:'❄️ Musim dingin'},list:[
+{h:{en:'Winter',id:'Musim dingin'},list:[
  {en:'Tokyo in January: about 2 °C to 10 °C, dry and windy.',id:'Tokyo bulan Januari: sekitar 2 °C sampai 10 °C, kering dan berangin.'},
  {en:'Shirakawa-go: about −4 °C to 3 °C, deep snow, icy paths.',id:'Shirakawa-go: sekitar −4 °C sampai 3 °C, salju tebal, jalan licin.'},
  {en:'Wear layers: thermal inner, sweater, warm coat, hat, gloves, scarf.',id:'Pakai berlapis: baju thermal, sweter, jaket tebal, topi, sarung tangan, syal.'},
  {en:'Shoes with grip. Snow grips for Shirakawa-go. Small steps on ice.',id:'Sepatu bersol kasar. Alas anti-licin untuk Shirakawa-go. Langkah kecil di atas es.'},
  {en:'Heat packs (kairo) from konbini. Lip balm and lotion: air is dry.',id:'Penghangat (kairo) dari konbini. Lip balm dan lotion: udara kering.'},
  {en:'Hotels are heated. Take off layers inside.',id:'Hotel ada pemanas. Lepas jaket di dalam.'}]},
-{h:{en:'🆘 If lost or sick',id:'🆘 Kalau tersesat atau sakit'},list:[
+{h:{en:'If lost or sick',id:'Kalau tersesat atau sakit'},list:[
  {en:'Lost: go to a police box (koban) or station staff. Show the hotel address on the Stay tab.',id:'Tersesat: ke pos polisi (koban) atau petugas stasiun. Tunjukkan alamat hotel di menu Hotel.'},
  {en:'Sick: call AMDA or the Visitor Hotline to find a doctor with English. Emergency: 119.',id:'Sakit: telepon AMDA atau Visitor Hotline untuk cari dokter berbahasa Inggris. Darurat: 119.'},
  {en:'Keep travel insurance details on your phone.',id:'Simpan data asuransi perjalanan di HP.'}]}
@@ -363,15 +426,19 @@ phrases:[
 };
 </script>
 <script>
-/* ===== UI text ===== */
-const UI={en:{title:'Japan Trip · 14–22 Jan',trip:'Trip',stay:'Stay',eat:'Eat',explore:'Explore',info:'Info',near:'Near me',nearH:'What do you need?',nearP:'Opens Google Maps near where you are.',close:'Close',map:'Open in Google Maps',dir:'Directions',today:'TODAY',tbd:'TO BE BOOKED',ver:'Last verified',flights:'Flights',days:'Day by day',taxi:'Show this to the taxi driver',copy:'Copy address',copied:'Copied ✓',addr:'Address',phone:'Phone',in:'Check-in',out:'Check-out',enter:'How to enter',rules:'House rules',around:'Around the hotel',effort:{easy:'Easy',medium:'Medium',long:'Long walk'},how:'How to get there',best:'Best time',hours:'Hours',order:'What to order',veg:'Vegetarian OK',price:'Price',walk:'walk',bag:'Baggage',lay:'Layover',auto:'Auto',light:'Light',dark:'Dark',theme:'Theme',call:'Call',phr:'Key phrases',emg:'Emergency numbers',sizeA:'Text size'},
-id:{title:'Liburan Jepang · 14–22 Jan',trip:'Jadwal',stay:'Hotel',eat:'Makan',explore:'Wisata',info:'Info',near:'Dekat saya',nearH:'Cari apa?',nearP:'Buka Google Maps di sekitar Anda.',close:'Tutup',map:'Buka di Google Maps',dir:'Rute',today:'HARI INI',tbd:'BELUM DIPESAN',ver:'Terakhir dicek',flights:'Penerbangan',days:'Jadwal harian',taxi:'Tunjukkan ke sopir taksi',copy:'Salin alamat',copied:'Tersalin ✓',addr:'Alamat',phone:'Telepon',in:'Check-in',out:'Check-out',enter:'Cara masuk',rules:'Aturan hotel',around:'Sekitar hotel',effort:{easy:'Mudah',medium:'Sedang',long:'Jalan jauh'},how:'Cara ke sana',best:'Waktu terbaik',hours:'Jam buka',order:'Yang dipesan',veg:'Ada menu vegetarian',price:'Harga',walk:'jalan kaki',bag:'Bagasi',lay:'Transit',auto:'Otomatis',light:'Terang',dark:'Gelap',theme:'Tema',call:'Telepon',phr:'Kalimat penting',emg:'Nomor darurat',sizeA:'Ukuran huruf'}};
-const TABS=[['trip','🗓️'],['stay','🏨'],['eat','🍱'],['explore','🗺️'],['info','ℹ️']];
+const UI={en:{trip:'Trip',stay:'Stay',eat:'Eat',explore:'Explore',info:'Info',near:'Near me',nearP:'Opens Google Maps around where you are now.',close:'Close',map:'Maps',dir:'Directions',today:'Today',tbd:'To be booked',ver:'Last verified',flights:'Flights',days:'Day by day',taxi:'Show to taxi driver',copy:'Copy',copied:'Copied',addr:'Address',phone:'Phone',in:'Check-in',out:'Check-out',enter:'How to enter',rules:'Good to know',around:'Nearby',effort:{easy:'Easy',medium:'Medium',long:'Long walk'},how:'Getting there',best:'Best time',hours:'Hours',order:'Order',veg:'Vegetarian OK',bag:'Baggage',settings:'Settings',lang:'Language',theme:'Theme',size:'Text size',auto:'Auto',light:'Light',dark:'Dark',emg:'Emergency',guides:'Guides and tips',phr:'Phrases',all:'All',sample:'This is how text looks.',togo:n=>n===1?'1 day to go':n+' days to go',dayN:(n,t)=>'Day '+n+' of '+t,home:'Welcome home',heroT:'Japan, January 2027',photo:'Photo'},
+id:{trip:'Jadwal',stay:'Hotel',eat:'Makan',explore:'Wisata',info:'Info',near:'Dekat saya',nearP:'Membuka Google Maps di sekitar lokasi Anda sekarang.',close:'Tutup',map:'Maps',dir:'Rute',today:'Hari ini',tbd:'Belum dipesan',ver:'Terakhir dicek',flights:'Penerbangan',days:'Jadwal harian',taxi:'Tunjukkan ke sopir taksi',copy:'Salin',copied:'Tersalin',addr:'Alamat',phone:'Telepon',in:'Check-in',out:'Check-out',enter:'Cara masuk',rules:'Perlu diketahui',around:'Sekitar',effort:{easy:'Mudah',medium:'Sedang',long:'Jalan jauh'},how:'Cara ke sana',best:'Waktu terbaik',hours:'Jam buka',order:'Pesan',veg:'Ada vegetarian',bag:'Bagasi',settings:'Pengaturan',lang:'Bahasa',theme:'Tema',size:'Ukuran huruf',auto:'Otomatis',light:'Terang',dark:'Gelap',emg:'Darurat',guides:'Panduan dan tips',phr:'Kalimat penting',all:'Semua',sample:'Begini ukuran hurufnya.',togo:n=>n+' hari lagi',dayN:(n,t)=>'Hari ke-'+n+' dari '+t,home:'Selamat datang di rumah',heroT:'Jepang, Januari 2027',photo:'Foto'}};
+const IC={trip:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',stay:'<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/>',eat:'<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2 1.2-3 4-3 7.5h3"/>',explore:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',set:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',dir:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',go:'<path d="m9 6 6 6-6 6"/>'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const TABS=['trip','stay','eat','explore','info'];
+const FS_MIN=16,FS_MAX=26,START='2027-01-14',END='2027-01-22';
 const $=s=>document.querySelector(s);
 const store={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let L=store.g('lang')||((navigator.language||'').toLowerCase().startsWith('id')||(navigator.language||'').toLowerCase().startsWith('ms')?'id':'en');
+const nl=(navigator.language||'').toLowerCase();
+let L=store.g('lang')||(nl.startsWith('id')||nl.startsWith('ms')?'id':'en');
 let TH=store.g('theme')||'auto';
-let FS=+store.g('fs')||20;
+let FS=Math.min(FS_MAX,Math.max(FS_MIN,+store.g('fs2')||FS_MIN));
+let EXF='all',EAF='all';
 const u=k=>UI[L][k];
 const t=x=>x==null?'':typeof x==='string'?x:(x[L]??x.en??'');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -379,61 +446,79 @@ const T=x=>esc(t(x));
 const enc=encodeURIComponent;
 const mapU=q=>'https://www.google.com/maps/search/?api=1&query='+enc(q);
 const dirU=q=>'https://www.google.com/maps/dir/?api=1&destination='+enc(q)+'&travelmode=transit';
-const mapBtns=(q,noDir)=>q?`<div class="row"><a class="btn p" target="_blank" rel="noopener" href="${mapU(q)}">🗺️ ${u('map')}</a>${noDir?'':`<a class="btn" target="_blank" rel="noopener" href="${dirU(q)}">🚆 ${u('dir')}</a>`}</div>`:'';
-const ver=()=>`<p class="ver">✔︎ ${u('ver')}: ${fmtD(DATA.verified)}</p>`;
+const acts=(q,noDir)=>q?`<div class="acts"><a class="btn p" target="_blank" rel="noopener" href="${mapU(q)}">${ic('map')}${u('map')}</a>${noDir?'':`<a class="btn" target="_blank" rel="noopener" href="${dirU(q)}">${ic('dir')}${u('dir')}</a>`}</div>`:'';
+const ver=()=>`<p class="ver">${u('ver')}: ${fmtD(DATA.verified)}</p>`;
 const list=(a,o)=>a&&a.length?`<${o?'ol':'ul'}>${a.map(x=>`<li>${T(x)}</li>`).join('')}</${o?'ol':'ul'}>`:'';
-const eff=e=>e?`<span class="tag">${e==='easy'?'🟢':e==='medium'?'🟡':'🔴'} ${u('effort')[e]}</span>`:'';
-const dd=(k,v)=>v&&t(v)?`<dt>${u(k)}</dt><dd>${T(v)}</dd>`:'';
-function fmtD(s,long){if(!s)return'';const d=new Date(s+'T12:00:00');return d.toLocaleDateString(L==='id'?'id-ID':'en-GB',long?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'short',year:'numeric'})}
+const eff=e=>e?`<span class="chip${e==='long'?' w':''}">${e==='easy'?'●':e==='medium'?'●●':'●●●'} ${u('effort')[e]}</span>`:'';
+const kv=(k,v)=>v&&t(v)?`<dt>${u(k)}</dt><dd>${T(v)}</dd>`:'';
+const credit=p=>`<small>${u('photo')}: <a href="${esc(p.link||p.src)}" target="_blank" rel="noopener">${esc(p.by||'')}</a>${p.lic?' · '+esc(p.lic):''}</small>`;
+const photo=k=>{const p=PHOTOS[k];if(!p)return'';return `<div class="ph"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()">${credit(p)}</div>`};
+function fmtD(s,o){if(!s)return'';return new Date(s+'T12:00:00').toLocaleDateString(L==='id'?'id-ID':'en-GB',o||{day:'numeric',month:'short',year:'numeric'})}
 const todayS=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const dDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
 
-function rTrip(){const D=DATA;let h=`<h2>${u('days')}</h2>`+ver();
-h+=D.days.map(d=>`<div class="card${d.date===todayS?' today':''}${d.tbd?' tbd':''}" id="d-${d.date}">${d.date===todayS?`<span class="tag">⭐ ${u('today')}</span>`:''}<h3>${fmtD(d.date,1)}</h3><p><b>📍 ${T(d.place)}</b></p>${list(d.items)}${d.tbd?`<p class="w"><b>⚠️ ${T(d.tbd)}</b></p>`:''}</div>`).join('');
-h+=`<h2>✈️ ${u('flights')}</h2>`+D.flights.map(f=>`<div class="card"><h3>${f.no} · ${fmtD(f.date,1)}</h3><div class="fl"><div><b>${f.from.code}</b>${T(f.from.n)}<br>${f.from.term||''}<br><b>${f.from.time}</b></div><div aria-hidden="true">→</div><div><b>${f.to.code}</b>${T(f.to.n)}<br>${f.to.term||''}<br><b>${f.to.time}</b></div></div>${f.lay?`<p><span class="tag${f.layW?' w':''}">⏱️ ${u('lay')}: ${T(f.lay)}</span></p>`:''}${list(f.notes)}</div>`).join('');
-h+=`<div class="card"><h3>🧳 ${u('bag')}</h3>${list(D.baggage)}</div>`;
+function rTrip(){const D=DATA,n=dDiff(todayS,START),tot=dDiff(START,END)+1,hp=PHOTOS.tokyo;
+const st=n>0?u('togo')(n):todayS<=END?u('dayN')(1-n,tot):u('home');
+let h=`<div class="hero">${hp?`<img src="${esc(hp.src)}" alt="" onerror="this.remove()">${credit(hp)}`:''}<div><span class="chip a">${esc(st)}</span><b>${u('heroT')}</b><span class="sm">Nagoya · Shirakawa-go · Tokyo</span></div></div>`;
+h+=`<p class="h">${u('days')}</p>`+ver()+DATA.days.map(d=>{const dt=new Date(d.date+'T12:00:00');return `<div class="day${d.date===todayS?' td':''}${d.tbd?' tbd':''}" id="d-${d.date}"><div class="dn"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString(L==='id'?'id-ID':'en-GB',{weekday:'short'})}</span></div><div class="card">${d.img?photo(d.img):''}<div class="pad">${d.date===todayS?`<span class="chip a">${u('today')}</span>`:''}<h3>${T(d.place)}</h3>${list(d.items)}${d.tbd?`<span class="chip w">${T(d.tbd)}</span>`:''}</div></div></div>`}).join('');
+h+=`<p class="h">${u('flights')}</p>`+D.flights.map(f=>`<div class="card pad"><div class="chips" style="margin:0"><span class="chip a">${f.no}</span><span class="chip">${fmtD(f.date,{weekday:'short',day:'numeric',month:'short'})}</span></div><div class="fl"><div><b>${f.from.code}</b><span class="mu sm">${T(f.from.n)} ${f.from.term||''}</span><div class="t">${f.from.time}</div></div><hr><div><b>${f.to.code}</b><span class="mu sm">${T(f.to.n)} ${f.to.term||''}</span><div class="t">${f.to.time}</div></div></div>${f.lay?`<span class="chip${f.layW?' w':''}">${T(f.lay)}</span>`:''}${list(f.notes)}</div>`).join('');
+h+=`<p class="h">${u('bag')}</p><div class="card pad">${list(D.baggage)}</div>`;
 return h}
 
-function rStay(){const D=DATA;let h=`<h2>🏨 ${u('stay')}</h2>`+ver();
-h+=D.hotels.map((x,i)=>x.tbd?`<div class="card tbd"><span class="tag w">⚠️ ${u('tbd')}</span><h3>${T(x.dates)}</h3>${list(x.notes)}</div>`:
-`<div class="card"><p class="mu"><b>${T(x.dates)}</b></p><h3>${esc(x.name)}</h3>${x.jpName?`<p>${esc(x.jpName)}</p>`:''}<dl>${dd('addr',x.addr)}${x.phone?`<dt>${u('phone')}</dt><dd><a href="tel:${x.phone.replace(/[^+\d]/g,'')}">${x.phone}</a></dd>`:''}${dd('in',x.cin)}${dd('out',x.cout)}</dl>${x.enter?`<h4>${u('enter')}</h4>${list(x.enter,1)}`:''}${x.rules?`<h4>${u('rules')}</h4>${list(x.rules)}`:''}${mapBtns(x.q)}${x.jp?`<div class="card"><h4>🚕 ${u('taxi')}</h4><p class="jp" id="jp${i}">${esc(x.jp)}</p><button class="btn" data-copy="jp${i}">📋 ${u('copy')}</button></div>`:''}${x.around?`<h4>${u('around')}</h4>${x.around.map(a=>`<div class="card"><b>${a.i||''} ${T(a.n)}</b>${a.d?`<br>${T(a.d)}`:''}${mapBtns(a.q,1)}</div>`).join('')}`:''}</div>`).join('');
+function rStay(){let h=`<h2>${u('stay')}</h2>`+ver();
+h+=DATA.hotels.map((x,i)=>x.tbd?`<div class="card pad tbdc"><span class="chip w">${u('tbd')}</span><h3 style="margin-top:.4rem">${T(x.dates)}</h3>${list(x.notes)}</div>`:
+`<div class="card">${photo(x.img)}<div class="pad"><span class="chip a">${T(x.dates)}</span><h3 style="margin-top:.4rem">${esc(x.name)}</h3><dl class="kv">${kv('addr',x.addr)}${x.phone?`<dt>${u('phone')}</dt><dd><a href="tel:${x.phone.replace(/[^+\d]/g,'')}">${x.phone}</a></dd>`:''}${kv('in',x.cin)}${kv('out',x.cout)}</dl>${acts(x.q)}</div>`+
+(x.jp?`<div class="pad" style="border-top:1px solid var(--ln)"><p class="h" style="margin-top:0">${u('taxi')}</p><p class="jp" id="jp${i}" lang="ja">${esc(x.jp)}</p><div class="acts"><button class="btn" data-copy="jp${i}">${ic('copy')}${u('copy')}</button></div></div>`:'')+
+(x.enter?`<details class="card sub"><summary>${u('enter')}</summary><div>${list(x.enter,1)}</div></details>`:'')+(x.rules?`<details class="card sub"><summary>${u('rules')}</summary><div>${list(x.rules)}</div></details>`:'')+`</div>`+
+(x.around?`<p class="h">${u('around')} · ${esc(x.name)}</p><div class="card">${x.around.map(a=>`<a class="row" target="_blank" rel="noopener" href="${mapU(a.q)}"><span class="ic">${a.i||''}</span><div><b>${T(a.n)}</b>${a.d?`<div class="mu sm">${T(a.d)}</div>`:''}</div><span class="go">${ic('map')}</span></a>`).join('')}</div>`:'')).join('');
 return h}
 
-function place(p){return `<div class="card"><h3>${esc(p.name)}</h3>${p.jp?`<p class="mu">${esc(p.jp)}</p>`:''}<p>${eff(p.effort)}${p.veg?`<span class="tag">🥦 ${u('veg')}</span>`:''}${p.price?`<span class="tag">${esc(p.price)}</span>`:''}${p.area?`<span class="tag">📍 ${T(p.area)}</span>`:''}</p>${p.why?`<p>${T(p.why)}</p>`:''}<dl>${dd('order',p.order)}${dd('how',p.how)}${dd('best',p.best)}${dd('hours',p.hours)}</dl>${mapBtns(p.q)}</div>`}
-function blocks(a){return(a||[]).map(b=>b.places?`<h2>${T(b.h)}</h2>${b.p?`<p>${T(b.p)}</p>`:''}${b.places.map(place).join('')}`:`<details${b.open?' open':''}><summary>${T(b.h)}</summary>${b.p?`<p>${T(b.p)}</p>`:''}${list(b.steps,1)}${list(b.list)}${b.phr?phr(b.phr):''}${b.q?mapBtns(b.q):''}</details>`).join('')}
-function phr(a){return a.map(p=>`<div class="card"><p class="mu"><b>${T(p.m)}</b></p><p class="big" lang="ja">${esc(p.jp)}</p><p class="mu">${esc(p.r)}</p></div>`).join('')}
-function rEat(){return `<h2>🍱 ${u('eat')}</h2>`+ver()+blocks(DATA.eat)}
-function rExplore(){return `<h2>🗺️ ${u('explore')}</h2>`+ver()+blocks(DATA.explore)}
-function rInfo(){const D=DATA;return `<h2>ℹ️ ${u('info')}</h2>`+ver()+`<div class="card"><h3>🆘 ${u('emg')}</h3>${D.emergency.map(e=>`<div class="row"><a class="btn${e.p?' p':''}" href="tel:${e.n.replace(/[^+\d]/g,'')}">📞 ${T(e.l)} · ${e.n}</a></div>${e.note?`<p class="mu">${T(e.note)}</p>`:''}`).join('')}</div>`+blocks(D.info)+`<h2>💬 ${u('phr')}</h2>`+phr(D.phrases)}
+function place(p){return `<div class="card">${photo(p.img)}<div class="pad"><h3>${esc(p.name)}</h3>${p.jp?`<div class="mu sm" lang="ja">${esc(p.jp)}</div>`:''}<div class="chips">${eff(p.effort)}${p.area?`<span class="chip">${T(p.area)}</span>`:''}${p.price?`<span class="chip">${esc(p.price)}</span>`:''}${p.veg?`<span class="chip a">${u('veg')}</span>`:''}</div>${p.why?`<p>${T(p.why)}</p>`:''}${p.order||p.how||p.best||p.hours?`<dl class="kv">${kv('order',p.order)}${kv('how',p.how)}${kv('best',p.best)}${kv('hours',p.hours)}</dl>`:''}${acts(p.q)}</div></div>`}
+function phr(a){return a.map(p=>`<div class="card pad"><div class="mu sm">${T(p.m)}</div><p class="big" lang="ja">${esc(p.jp)}</p><div class="mu sm">${esc(p.r)}</div></div>`).join('')}
+function blocks(a,f){return(a||[]).filter(b=>!f||f==='all'||b.cat===f).map(b=>b.places?`<p class="h">${T(b.h)}</p>${b.p?`<p class="mu sm">${T(b.p)}</p>`:''}${b.places.map(place).join('')}`:`<details class="card"${b.open?' open':''}><summary>${T(b.h)}</summary><div>${b.img?photo(b.img):''}${b.p?`<p>${T(b.p)}</p>`:''}${list(b.steps,1)}${list(b.list)}${b.phr?phr(b.phr):''}${acts(b.q,1)}</div></details>`).join('')}
+function filt(a,cur,key){const cats=[...new Set(a.filter(b=>b.cat).map(b=>b.cat))];return cats.length?`<div class="flt" role="group">${['all',...cats].map(c=>`<button data-f="${key}" data-c="${c}" aria-pressed="${cur===c}">${c==='all'?u('all'):T(DATA.cats[c])}</button>`).join('')}</div>`:''}
+function rEat(){return `<h2>${u('eat')}</h2>`+ver()+filt(DATA.eat,EAF,'eat')+blocks(DATA.eat,EAF)}
+function rExplore(){return `<h2>${u('explore')}</h2>`+ver()+filt(DATA.explore,EXF,'ex')+blocks(DATA.explore,EXF)}
+function rInfo(){const D=DATA;return `<h2>${u('info')}</h2>`+ver()+`<p class="h">${u('emg')}</p><div class="card">${D.emergency.map(e=>`<a class="row" href="tel:${e.n.replace(/[^+\d]/g,'')}"><span class="ic"${e.p?' style="background:var(--was);color:var(--wa)"':''}>${ic('tel')}</span><div><b>${T(e.l)}</b><div class="${e.p?'wa':'mu'}" style="font-weight:700">${e.n}</div>${e.note?`<div class="mu sm">${T(e.note)}</div>`:''}</div><span class="go">${ic('go')}</span></a>`).join('')}</div><p class="h">${u('guides')}</p>`+blocks(D.info)+`<p class="h">${u('phr')}</p>`+phr(D.phrases)}
 
 const R={trip:rTrip,stay:rStay,eat:rEat,explore:rExplore,info:rInfo};
-function tab(){const k=(location.hash.slice(1)||'trip');return R[k]?k:'trip'}
-function render(){document.documentElement.lang=L;document.title=u('title');$('#ttl').textContent='🗾 '+u('title');
+function tab(){const k=location.hash.slice(1);return R[k]?k:'trip'}
+function render(){document.documentElement.lang=L;document.title=L==='id'?'Liburan Jepang':'Japan Trip';
 for(const k in R)$('#s-'+k).innerHTML=R[k]();
-$('#nav').innerHTML=TABS.map(([k,i])=>`<a href="#${k}"><span aria-hidden="true">${i}</span>${u(k)}</a>`).join('');
-$('#fabt').textContent=u('near');$('#nmh').textContent=u('nearH');$('#nmp').textContent=u('nearP');$('#nmc').textContent=u('close');$('#nmx').setAttribute('aria-label',u('close'));$('#thm').title=u('theme');
-$('#nml').innerHTML=NEAR_ME.map((n,i)=>`<a class="btn${i<2?' x p':''}" href="${mapU(n.q)}" data-q="${esc(n.q)}" target="_blank" rel="noopener">${n.i||''} ${esc(L==='id'?n.id_:n.en)}</a>`).join('');
-['en','id'].forEach(l=>$('#l-'+l).setAttribute('aria-pressed',L===l));
-$('#thm').textContent=TH==='dark'?'🌙':TH==='light'?'☀️':'🌓';$('#thm').setAttribute('aria-label',u('theme')+': '+u(TH));
-show()}
-function show(){const k=tab();for(const x in R)$('#s-'+x).classList.toggle('on',x===k);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+$('#nav').innerHTML=TABS.map(k=>`<a href="#${k}">${ic(k)}${u(k)}</a>`).join('');
+$('#fab').innerHTML=ic('pin')+u('near');
+$('#lang').textContent=L==='id'?'EN':'ID';$('#lang').setAttribute('aria-label',L==='id'?'Switch to English':'Ganti ke Bahasa Indonesia');
+$('#set').innerHTML=ic('set');$('#set').setAttribute('aria-label',u('settings'));
+document.querySelectorAll('[data-close]').forEach(b=>{b.innerHTML=ic('x');b.setAttribute('aria-label',u('close'))});
+$('#nmh').textContent=u('near');$('#nmp').textContent=u('nearP');
+$('#nml').innerHTML=NEAR_ME.map((n,i)=>`<a class="${i<2?'x':''}" href="${mapU(n.q)}" data-q="${esc(n.q)}" target="_blank" rel="noopener"><span>${n.i||''}</span>${esc(L==='id'?n.id_:n.en)}</a>`).join('');
+rSet();show()}
+function rSet(){$('#sth').textContent=u('settings');const seg=(k,opts,cur)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-${k}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+$('#stb').innerHTML=`<div class="lbl">${u('lang')}</div>${seg('l',[['en','English'],['id','Bahasa Indonesia']],L)}<div class="lbl">${u('theme')}</div>${seg('th',[['auto',u('auto')],['light',u('light')],['dark',u('dark')]],TH)}<div class="lbl">${u('size')}</div><div class="seg"><button data-fs="-1" aria-label="Smaller"${FS<=FS_MIN?' disabled':''}>A−</button><button disabled style="color:var(--mu)">${FS}px</button><button data-fs="1" aria-label="Bigger"${FS>=FS_MAX?' disabled':''}>A+</button></div><p class="mu">${u('sample')}</p>`}
+function show(){const k=tab();for(const x in R)$('#s-'+x).classList.toggle('on',x===k);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#ttl').textContent=L==='id'?'Liburan Jepang':'Japan Trip'}
 function applyTheme(){const r=document.documentElement;TH==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',TH)}
 function applyFs(){document.documentElement.style.setProperty('--fs',FS+'px')}
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
-document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
-if(b.dataset.l){L=b.dataset.l;store.s('lang',L);render()}
-else if(b.id==='thm'){TH=TH==='auto'?'light':TH==='light'?'dark':'auto';store.s('theme',TH);applyTheme();render()}
-else if(b.id==='fs+'||b.id==='fs-'){FS=Math.min(28,Math.max(20,FS+(b.id==='fs+'?2:-2)));store.s('fs',FS);applyFs()}
+addEventListener('scroll',()=>$('#hd').classList.toggle('sc',scrollY>4),{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const ds=b.dataset;
+if(b.id==='lang'){L=L==='id'?'en':'id';store.s('lang',L);render()}
+else if(ds.l){L=ds.l;store.s('lang',L);render()}
+else if(ds.th){TH=ds.th;store.s('theme',TH);applyTheme();rSet()}
+else if(ds.fs){FS=Math.min(FS_MAX,Math.max(FS_MIN,FS+2*ds.fs));store.s('fs2',FS);applyFs();rSet()}
+else if(ds.f){if(ds.f==='ex')EXF=ds.c;else EAF=ds.c;const k=ds.f==='ex'?'explore':'eat';$('#s-'+k).innerHTML=R[k]();const c=$('#s-'+k+' .flt [aria-pressed=true]');c&&c.scrollIntoView({inline:'center',block:'nearest'})}
+else if(b.id==='set'){$('#std').showModal()}
 else if(b.id==='fab'){$('#nmd').showModal()}
-else if(b.id==='nmc'||b.id==='nmx'){$('#nmd').close()}
-else if(b.dataset.copy){const s=$('#'+b.dataset.copy).textContent,ok=()=>{b.textContent=u('copied');setTimeout(render,1500)};
-if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,()=>{});else{const r=document.createRange();r.selectNode($('#'+b.dataset.copy));getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy');ok()}catch(x){}}}
-else if(b.dataset.q){e.preventDefault();nearMe(b.dataset.q)}});
+else if('close'in ds){b.closest('dialog').close()}
+else if(ds.copy){const s=$('#'+ds.copy).textContent,ok=()=>{b.innerHTML=ic('copy')+u('copied');setTimeout(()=>b.innerHTML=ic('copy')+u('copy'),1500)};
+if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,()=>{});else{const r=document.createRange();r.selectNode($('#'+ds.copy));getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy');ok()}catch(x){}}}
+else if(ds.q){e.preventDefault();nearMe(ds.q)}});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 function nearMe(q){let done=false;const w=window.open('about:blank','_blank');const go=url=>{if(done)return;done=true;if(w&&!w.closed)w.location=url;else location.href=url};
 const tm=setTimeout(()=>go(mapU(q)),3000);
 if(!navigator.geolocation){clearTimeout(tm);return go(mapU(q))}
 navigator.geolocation.getCurrentPosition(p=>{clearTimeout(tm);go('https://www.google.com/maps/search/'+enc(q)+'/@'+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5)+',17z')},()=>{clearTimeout(tm);go(mapU(q))},{timeout:3000,maximumAge:120000})}
 applyTheme();applyFs();render();
-const td=document.getElementById('d-'+todayS);if(td&&tab()==='trip')td.scrollIntoView();
+const td=document.getElementById('d-'+todayS);if(td&&tab()==='trip')td.scrollIntoView({block:'center'});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
