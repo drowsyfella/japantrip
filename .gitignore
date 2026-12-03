@@ -1,0 +1,4 @@
+# Japan PRD stays local (not public)
+*PRD*.md
+.DS_Store
+.vercel
