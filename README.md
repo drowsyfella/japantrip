@@ -3,14 +3,16 @@
 A small static itinerary site for a family trip to Japan (14–22 Jan 2027). It has English and Bahasa Indonesia, light and dark mode, and big text. It is built for older parents using a phone.
 
 - One `index.html` file with inline CSS and JS. No framework, no web fonts, no CDN, no analytics.
-- The page itself is about 88 KB. Photos load from Unsplash and Wikimedia Commons, so they don't count toward that, and they are cached for offline use after the first view.
-- After the first visit it works offline (`sw.js`), and it can be added to the home screen (`manifest.webmanifest`).
+- Light mode by default (dark is in Settings). Big touch targets, emoji icons and simple words so it is easy for parents. Colors meet WCAG AA.
+- Photos are stored in `img/` as WebP (Unsplash and Wikimedia Commons, with credits). After the first visit the site works offline (`sw.js`), and it can be added to the home screen (`manifest.webmanifest`).
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole site: styles, content (`DATA`), Near me buttons (`NEAR_ME`), UI text (`UI`) |
+| `img/` | Photos as WebP, about 1000 px wide |
+| `docs/` | Optional PDFs (tickets, bookings). See the privacy note first |
 | `sw.js` | Offline cache, network first |
 | `manifest.webmanifest`, `icon.svg` | Add to Home Screen |
 | `vercel.json` | noindex, security headers and cache headers |
@@ -19,34 +21,32 @@ A small static itinerary site for a family trip to Japan (14–22 Jan 2027). It 
 
 Open `index.html`. Content lives in three marked blocks:
 
-- **`NEAR_ME`**: the Near me buttons. Each line is one button: `{ id, en, id_, q, i }`. `q` is the Google Maps search term and `i` is the emoji. The first two entries are shown as the biggest buttons.
+- **`NEAR_ME`**: the Near me buttons. Each line is one button: `{ id, en, id_, q, i }`.
+- **`PHOTOS`**: `key: {by, lic, link}`. The file is `img/<key>.webp`. Use a photo with `img:'key'`. To add one: download it, then `cwebp -q 70 -resize 1000 0 in.jpg -o img/key.webp`. Use only freely licensed photos (Unsplash, or Wikimedia Commons with author and license).
 - **`DATA`**: all trip content. Any text is a `{en:'…', id:'…'}` pair, or a plain string if it is the same in both languages.
-  - `days`: the day-by-day timeline. Add `tbd` to mark a day as not booked.
-  - `flights`, `baggage`.
-  - `hotels`: an entry with `tbd:1` shows the "To be booked" placeholder. Replace it with a full hotel object once booked. Hotel fields:
-    - `q` is the Google Maps query.
-    - `jp` is the Japanese address shown in the taxi card.
-  - `eat`, `explore`, `info`: these are lists of blocks.
-    - A block with `places` renders a list of place cards with `name, jp, area, why, effort (easy|medium|long), how, best, hours, order, price, veg, q`.
-    - Any other block renders a collapsible section with `steps` (numbered), `list` (bullets) or `phr` (phrase cards).
-  - `emergency`, `phrases`.
-  - `verified`: the "Last verified" date shown on each tab.
-  - `plan`: the time steps for the Now / Next card at the top of the Trip tab. `at` is the local time with its UTC offset, for example `2027-01-15T08:30+09:00`. Set `fix:1` for fixed times such as flights; other steps show as "planned".
-  - `book`: the To book reminders. `opens` is the date booking opens, `by` is the deadline, and `url` is the official site.
-  - `pack`: the packing list groups.
-  - `nights` on a hotel: the dates for the "I'm lost" sheet, which shows tonight's hotel first.
-- **`PHOTOS`**: the photo list, as `key: {src, by, lic, link}`. Use a photo by adding `img:'key'` to a day, hotel, place or section. Use only freely licensed photos (Unsplash, or Wikimedia Commons with an author and license) and keep the credit fields. Other image hosts also need to be added to `img-src` in `vercel.json` and to `IMG_HOSTS` in `sw.js`.
-- **`DATA.cats`**: the filter chips on Eat and Explore. A block shows under a chip when its `cat` matches.
-- **`UI`**: the labels for buttons and headings.
-- **Text size**: the default is 16px, the smallest step. A+ in Settings goes up to 26px (`FS_MIN` / `FS_MAX`).
+  - `days`: the Trip > Days tab. Each step is `{e:'emoji', en, id}`. Add `tbd` to mark a day as not booked.
+  - `flights`, `important` (the yellow box), `baggage`: the Trip > Flights tab. A flight with `tbd:1` shows as "coming".
+  - `docs.flights`: the ticket PDF buttons. Set `f` to a file path (for example `docs/flight-go.pdf`) or a private share link. Empty `f` shows "PDF coming soon".
+  - `bring`: the Trip > Bring tab ("Nice to bring"). Ticks are saved on each phone only.
+  - `hotels`: `pdf` is the booking PDF (empty = coming soon), `gal` is the photo strip `[[key, caption], …]`, `hl` are the small feature chips. `tbd:1` = not booked, `bus:1` = night bus card.
+  - `places`: every card on Eat (`kind:'eat'`) and Explore (`kind:'see'`). Fields: `id, area, cat, name, jp, img, r` (rating), `rv` (review count), `src` (rating source, default Google), `rs` (rating note), `lvl` (0 free, 1 ¥, 2 ¥¥, 3 ¥¥¥), `pr` (price text), `veg, effort, where, why, order, how, best, hours, note, q`. Leave `r` empty if you cannot verify it; never guess.
+  - `areas`, `cats`: the filter tabs. A tab only shows if a place uses it.
+  - `eatTips`, `exploreTips`, `info`: collapsible guides with `img`, `steps` (numbered), `list` or `phr`.
+  - `plan`: the Now / Next card. `at` is local time with its UTC offset. `fix:1` = fixed time.
+  - `verified`: the "Last checked" date.
+- **`UI`**: labels for buttons and headings.
 
-Ticks on the To book and packing lists are saved on each phone only (localStorage). They are not shared between phones.
+Each place has its own page at `#p/<id>`. Trip tabs are `#trip/days`, `#trip/flights`, `#trip/bring`.
 
 To test the Now / Next card at another time, add `?now=` to the URL, for example `?now=2027-01-15T09:20%2B09:00`.
 
-After editing, bump `V` in `sw.js` (for example to `trip-v2`) so phones load the new version.
+After editing, bump `V` in `sw.js` so phones load the new version. After replacing a photo or PDF with the same name, also bump `IMG`.
 
 ### Privacy (the URL is public)
+
+Exception, chosen on purpose: `docs/flight-go.pdf` and `docs/flight-home.pdf` are the real e-tickets, so names and the booking code are public. Anyone with a surname and the booking code can change or cancel the booking. Remove them from `docs/` (and from git history) if that risk is no longer OK.
+
+The hotel PDFs in `docs/` are redacted copies (booking numbers, the voucher PIN, guest name and email addresses blacked out, pages flattened to images). Make new ones the same way; never add the original voucher.
 
 Never add any of these:
 
