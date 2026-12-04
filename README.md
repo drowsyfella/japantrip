@@ -34,6 +34,7 @@ Open `index.html`. Content lives in three marked blocks:
   - `eatTips`, `exploreTips`, `info`: collapsible guides with `img`, `steps` (numbered), `list` or `phr`.
   - `plan`: the Now / Next card. `at` is local time with its UTC offset. `fix:1` = fixed time.
   - `verified`: the "Last checked" date.
+  - `yen`: the yen converter (`#yen`, the ¥ → Rp button above Near me). `rate` is Rupiah for ¥1, `date` is when it was checked. Each phone can change the rate on the page (saved on that phone only).
 - **`UI`**: labels for buttons and headings.
 
 Each place has its own page at `#p/<id>`. Trip tabs are `#trip/days`, `#trip/flights`, `#trip/bring`.

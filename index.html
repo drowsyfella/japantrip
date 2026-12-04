@@ -17,7 +17,7 @@
 :root[data-theme=dark]{--bg:#101114;--sf:#1b1d22;--sf2:#262932;--tx:#f2f3f7;--mu:#b6bac6;--ln:#363a46;--ac:#8fb3ff;--acs:#1a2647;--on:#0b1533;--wa:#ff9aa5;--was:#3a1a1f;--ok:#7bd3a2;--oks:#15301f;--yl:#3a3110;--ylt:#ffe38a;--star:#fbbf24;--sh:none;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:var(--fs);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:calc(9rem + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:calc(13rem + env(safe-area-inset-bottom))}
 .i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .skip{position:absolute;left:-999px;top:0;z-index:20;background:var(--ac);color:var(--on);padding:.8rem 1rem;border-radius:0 0 12px 0;font-weight:700}
 .skip:focus{left:0}
@@ -206,6 +206,18 @@ nav a[aria-current=page] .e{filter:none;opacity:1}
 .seg.kind button[aria-pressed=true]{background:var(--ac);color:var(--on)}
 #s-explore{padding-bottom:4.5rem}
 #fab{position:fixed;right:1rem;bottom:calc(5.1rem + env(safe-area-inset-bottom));z-index:7;border:0;border-radius:999px;background:var(--ac);color:var(--on);font:inherit;font-weight:800;font-size:1rem;min-height:56px;padding:0 1.2rem 0 1rem;display:flex;align-items:center;gap:.4rem;box-shadow:0 6px 20px #0031d855;cursor:pointer}
+#yfab{position:fixed;right:1rem;bottom:calc(5.1rem + 56px + .7rem + env(safe-area-inset-bottom));z-index:7;border:2px solid var(--ac);border-radius:999px;background:var(--sf);color:var(--ac);font:inherit;font-weight:800;font-size:1rem;min-height:56px;padding:0 1.1rem 0 .9rem;display:flex;align-items:center;gap:.4rem;box-shadow:0 6px 20px #1a1f3a33;cursor:pointer}
+#yfab.off{display:none}
+.yc{padding:1rem}.yr{display:flex;align-items:center;gap:.6rem}.yr .cu{font-weight:800;font-size:1.05rem;min-width:4.6rem;color:var(--mu)}
+.yr output{flex:1;text-align:right;font-size:clamp(2rem,10vw,2.8rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.yr.to output{color:var(--ac)}.yr.to{border-top:2px solid var(--ln);padding-top:.5rem;margin-top:.5rem}
+.ysw{display:flex;justify-content:center;margin:.3rem 0}.ysw .btn{flex:0 0 auto}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
+.kp button{min-height:64px;border-radius:16px;border:2px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;font-size:1.6rem;font-weight:800;cursor:pointer}
+.kp button.c{background:var(--was);color:var(--wa);border-color:transparent;font-size:1.1rem}
+.yq{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.yq button{min-height:48px;border-radius:999px;border:2px solid var(--ln);background:var(--sf2);color:var(--tx);font:inherit;font-weight:800;padding:0 .9rem;cursor:pointer}
+.yt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.yt td{padding:.55rem 1rem;border-top:1px solid var(--ln);font-size:1.1rem}.yt tr:first-child td{border-top:0}.yt td+td{text-align:right;font-weight:800}
+.yrt{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.yrt input{width:6.5rem;min-height:48px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;font-size:1.1rem;font-weight:800;padding:0 .6rem}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:40rem;max-height:92vh;border-radius:24px 24px 0 0;background:var(--bg);color:var(--tx)}
 dialog[open]{animation:up .2s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:.4}}
@@ -226,7 +238,7 @@ dialog::backdrop{background:#000a}
 a{color:var(--ac);text-underline-offset:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.top,nav,#fab,#ffab,.acts,.flt,.tabs,dialog,.ph{display:none!important}section{display:block!important}body{padding:0}.card{break-inside:avoid}details>div{display:block!important}}
+@media print{.top,nav,#fab,#ffab,#yfab,.acts,.flt,.tabs,dialog,.ph{display:none!important}section{display:block!important}body{padding:0}.card{break-inside:avoid}details>div{display:block!important}}
 </style>
 </head>
 <body>
@@ -239,8 +251,10 @@ a{color:var(--ac);text-underline-offset:2px}
 <section id="s-phrases"></section>
 <section id="s-info"></section>
 <section id="s-place" class="dt"></section>
+<section id="s-yen"></section>
 </main>
 <button id="ffab" aria-haspopup="dialog"></button>
+<button id="yfab"></button>
 <button id="fab"></button>
 <dialog id="nmd" aria-labelledby="nmh"><div class="sh"><div class="gr"></div><div class="shh"><h2 id="nmh"></h2><button class="ib" data-close></button></div><button class="lost" id="lostb"></button><p id="nmp" class="mu sm"></p><div class="nm" id="nml"></div></div></dialog>
 <dialog id="lsd" aria-labelledby="lsh"><div class="sh"><div class="gr"></div><div class="shh"><h2 id="lsh"></h2><button class="ib" data-close></button></div><div id="lsb"></div></div></dialog>
@@ -269,6 +283,8 @@ const PHOTOS = {"shirakawa":{"by":"Hyungman Jeon","lic":"Unsplash"},"wada":{"by"
 /* ===== EDIT HERE: all trip content. {en,id} pairs = bilingual text. img = key in PHOTOS ===== */
 const DATA = {
 verified:'2026-12-04',
+/* Yen converter: Rupiah for 1 yen (mid-market, checked Dec 2026). Each phone can change it on the page. */
+yen:{rate:115,date:'2026-12-04'},
 /* docs: PDF buttons. f = file path (e.g. 'docs/flight-go.pdf') or a private share link. Empty f = "coming soon".
    The site URL is public: do not add PDFs that show names or booking codes unless you accept that risk. */
 docs:{
@@ -754,8 +770,8 @@ hear:[
 };
 </script>
 <script>
-const UI={en:{phrases:'Phrases',filter:'Filter',reset:'Reset',showN:n=>n===1?'Show 1 place':'Show '+n+' places',kAll:'All',kEat:'Food',kSee:'Explore',kind:'Show me',trip:'Trip',stay:'Stay',eat:'Eat',explore:'Explore',info:'Info',near:'Near me',nearP:'Opens Google Maps around where you are now.',close:'Close',map:'Map',dir:'Directions',today:'Today',tbd:'Not booked yet',ver:'Last checked',flights:'Flights',days:'Days',bring:'Bring',taxi:'Show to taxi driver',copy:'Copy',copied:'Copied',addr:'Address',phone:'Phone',in:'Check-in',out:'Check-out',enter:'How to get in',rules:'Good to know',around:'Nearby',effort:{easy:'Easy walk',medium:'Some walking',long:'Long walk'},how:'Getting there',best:'Best time',hours:'Open',order:'What to order',why:'Why go',veg:'Vegetarian OK',bag:'Baggage',settings:'Settings',lang:'Language',theme:'Colors',size:'Text size',light:'Light',dark:'Dark',emg:'Emergency',guides:'Step-by-step guides',phr:'Useful phrases',phrP:'Pick a situation. Tap 🔊 to hear it, or 🔍 to show it big to staff.',listen:'Listen',showBig:'Show',hear:'Things staff often say to you',hearP:'You will hear these a lot. Now you know what they mean.',all:'All',sample:'This is how text looks.',togo:n=>n===1?'1 day to go!':n+' days to go!',dayN:(n,t)=>'Day '+n+' of '+t,home:'Welcome home!',photo:'Photo',now:'Now',next:'Next',inT:x=>'in '+x,planned:'planned',first:'First step',min:'min',hr:'h',dys:'days',done:'Done',lost:'I\'m lost',lostB:'I\'m lost: take me to the hotel',tonight:'Tonight\'s hotel',other:'Other hotels',noT:'No hotel set for tonight. Pick one below, or ask station staff for help.',takeMe:'Show this to a taxi driver or police:',callH:'Call hotel',help:'Help lines',dayX:n=>'Day '+n,important:'Important',tickets:'Tickets (PDF)',soon:'PDF coming soon',openPdf:'Opens the PDF',tapOpen:'Tap to open',tapClose:'Tap to close',fullPdf:'Open full PDF',pageN:(a,b)=>'page '+a+' of '+b,bookPdf:'Booking (PDF)',niceBring:'Nice to bring',niceP:'Ideas, not a must. Tap to tick what you packed (saved on this phone).',packed:(a,b)=>a+' of '+b+' packed',area:'Area',type:'Type',price:'Price',any:'Any',free:'Free',rating:'Rating',reviews:n=>n.toLocaleString('en-GB')+' reviews',noRating:'No rating yet',places:n=>n===1?'1 place':n+' places',none:'Nothing here. Try another area or type.',clear:'Show all',back:'Back',tips:'Tips',from:'on',jpName:'Japanese name',where:'Where',cheap:'¥ cheap',mid:'¥¥ mid',high:'¥¥¥ pricey',checked:'Ratings and prices checked Dec 2026. They can change.',pfx:'Google',bus:'Night bus',gallery:'Photos of the area',skip:'Skip to content'},
-id:{phrases:'Frasa',filter:'Filter',reset:'Reset',showN:n=>'Lihat '+n+' tempat',kAll:'Semua',kEat:'Makanan',kSee:'Wisata',kind:'Tampilkan',trip:'Jadwal',stay:'Hotel',eat:'Makan',explore:'Jelajah',info:'Info',near:'Dekat saya',nearP:'Membuka Google Maps di sekitar lokasi Anda sekarang.',close:'Tutup',map:'Peta',dir:'Rute',today:'Hari ini',tbd:'Belum dipesan',ver:'Terakhir dicek',flights:'Pesawat',days:'Harian',bring:'Bawaan',taxi:'Tunjukkan ke sopir taksi',copy:'Salin',copied:'Tersalin',addr:'Alamat',phone:'Telepon',in:'Check-in',out:'Check-out',enter:'Cara masuk',rules:'Perlu diketahui',around:'Sekitar',effort:{easy:'Jalan sedikit',medium:'Jalan lumayan',long:'Jalan jauh'},how:'Cara ke sana',best:'Waktu terbaik',hours:'Buka',order:'Yang dipesan',why:'Kenapa ke sini',veg:'Ada vegetarian',bag:'Bagasi',settings:'Pengaturan',lang:'Bahasa',theme:'Warna',size:'Ukuran huruf',light:'Terang',dark:'Gelap',emg:'Darurat',guides:'Panduan langkah demi langkah',phr:'Kalimat penting',phrP:'Pilih situasi. Ketuk 🔊 untuk dengar, atau 🔍 untuk tunjukkan besar ke staf.',listen:'Dengar',showBig:'Tunjukkan',hear:'Kalimat yang sering diucapkan staf',hearP:'Kamu akan sering dengar ini. Sekarang kamu tahu artinya.',all:'Semua',sample:'Begini ukuran hurufnya.',togo:n=>n+' hari lagi!',dayN:(n,t)=>'Hari ke-'+n+' dari '+t,home:'Selamat datang di rumah!',photo:'Foto',now:'Sekarang',next:'Berikutnya',inT:x=>x+' lagi',planned:'rencana',first:'Langkah pertama',min:'menit',hr:'jam',dys:'hari',done:'Selesai',lost:'Saya tersesat',lostB:'Saya tersesat: antar ke hotel',tonight:'Hotel malam ini',other:'Hotel lain',noT:'Hotel malam ini belum diatur. Pilih di bawah, atau minta tolong petugas stasiun.',takeMe:'Tunjukkan ini ke sopir taksi atau polisi:',callH:'Telepon hotel',help:'Nomor bantuan',dayX:n=>'Hari '+n,important:'Penting',tickets:'Tiket (PDF)',soon:'PDF menyusul',openPdf:'Membuka PDF',tapOpen:'Ketuk untuk buka',tapClose:'Ketuk untuk tutup',fullPdf:'Buka PDF lengkap',pageN:(a,b)=>'halaman '+a+' dari '+b,bookPdf:'Booking (PDF)',niceBring:'Enak dibawa',niceP:'Ide saja, tidak wajib. Ketuk untuk centang yang sudah dikemas (tersimpan di HP ini).',packed:(a,b)=>a+' dari '+b+' dikemas',area:'Daerah',type:'Jenis',price:'Harga',any:'Semua',free:'Gratis',rating:'Rating',reviews:n=>n.toLocaleString('id-ID')+' ulasan',noRating:'Belum ada rating',places:n=>n+' tempat',none:'Tidak ada di sini. Coba daerah atau jenis lain.',clear:'Tampilkan semua',back:'Kembali',tips:'Tips',from:'di',jpName:'Nama Jepang',where:'Lokasi',cheap:'¥ murah',mid:'¥¥ sedang',high:'¥¥¥ mahal',checked:'Rating dan harga dicek Des 2026. Bisa berubah.',pfx:'Google',bus:'Bus malam',gallery:'Foto daerah sekitar',skip:'Langsung ke isi'}};
+const UI={en:{phrases:'Phrases',filter:'Filter',reset:'Reset',showN:n=>n===1?'Show 1 place':'Show '+n+' places',kAll:'All',kEat:'Food',kSee:'Explore',kind:'Show me',trip:'Trip',stay:'Stay',eat:'Eat',explore:'Explore',info:'Info',near:'Near me',nearP:'Opens Google Maps around where you are now.',close:'Close',map:'Map',dir:'Directions',today:'Today',tbd:'Not booked yet',ver:'Last checked',flights:'Flights',days:'Days',bring:'Bring',taxi:'Show to taxi driver',copy:'Copy',copied:'Copied',addr:'Address',phone:'Phone',in:'Check-in',out:'Check-out',enter:'How to get in',rules:'Good to know',around:'Nearby',effort:{easy:'Easy walk',medium:'Some walking',long:'Long walk'},how:'Getting there',best:'Best time',hours:'Open',order:'What to order',why:'Why go',veg:'Vegetarian OK',bag:'Baggage',settings:'Settings',lang:'Language',theme:'Colors',size:'Text size',light:'Light',dark:'Dark',emg:'Emergency',guides:'Step-by-step guides',phr:'Useful phrases',phrP:'Pick a situation. Tap 🔊 to hear it, or 🔍 to show it big to staff.',listen:'Listen',showBig:'Show',hear:'Things staff often say to you',hearP:'You will hear these a lot. Now you know what they mean.',all:'All',sample:'This is how text looks.',togo:n=>n===1?'1 day to go!':n+' days to go!',dayN:(n,t)=>'Day '+n+' of '+t,home:'Welcome home!',photo:'Photo',now:'Now',next:'Next',inT:x=>'in '+x,planned:'planned',first:'First step',min:'min',hr:'h',dys:'days',done:'Done',lost:'I\'m lost',lostB:'I\'m lost: take me to the hotel',tonight:'Tonight\'s hotel',other:'Other hotels',noT:'No hotel set for tonight. Pick one below, or ask station staff for help.',takeMe:'Show this to a taxi driver or police:',callH:'Call hotel',help:'Help lines',dayX:n=>'Day '+n,important:'Important',tickets:'Tickets (PDF)',soon:'PDF coming soon',openPdf:'Opens the PDF',tapOpen:'Tap to open',tapClose:'Tap to close',fullPdf:'Open full PDF',pageN:(a,b)=>'page '+a+' of '+b,bookPdf:'Booking (PDF)',niceBring:'Nice to bring',niceP:'Ideas, not a must. Tap to tick what you packed (saved on this phone).',packed:(a,b)=>a+' of '+b+' packed',area:'Area',type:'Type',price:'Price',any:'Any',free:'Free',rating:'Rating',reviews:n=>n.toLocaleString('en-GB')+' reviews',noRating:'No rating yet',places:n=>n===1?'1 place':n+' places',none:'Nothing here. Try another area or type.',clear:'Show all',back:'Back',tips:'Tips',from:'on',jpName:'Japanese name',where:'Where',cheap:'¥ cheap',mid:'¥¥ mid',high:'¥¥¥ pricey',checked:'Ratings and prices checked Dec 2026. They can change.',pfx:'Google',bus:'Night bus',gallery:'Photos of the area',skip:'Skip to content',yenB:'¥ → Rp',yen:'Yen to Rupiah',yenP:'Tap the price in yen. The Rupiah amount shows below.',swap:'Swap',quick:'Quick prices',cheat:'Cheat sheet',rate:'Rate',rateP:'Banks and money changers give a bit less. Change the rate if you got a different one.',rateSet:'Rate saved on this phone',del:'Delete',clr:'Clear'},
+id:{phrases:'Frasa',filter:'Filter',reset:'Reset',showN:n=>'Lihat '+n+' tempat',kAll:'Semua',kEat:'Makanan',kSee:'Wisata',kind:'Tampilkan',trip:'Jadwal',stay:'Hotel',eat:'Makan',explore:'Jelajah',info:'Info',near:'Dekat saya',nearP:'Membuka Google Maps di sekitar lokasi Anda sekarang.',close:'Tutup',map:'Peta',dir:'Rute',today:'Hari ini',tbd:'Belum dipesan',ver:'Terakhir dicek',flights:'Pesawat',days:'Harian',bring:'Bawaan',taxi:'Tunjukkan ke sopir taksi',copy:'Salin',copied:'Tersalin',addr:'Alamat',phone:'Telepon',in:'Check-in',out:'Check-out',enter:'Cara masuk',rules:'Perlu diketahui',around:'Sekitar',effort:{easy:'Jalan sedikit',medium:'Jalan lumayan',long:'Jalan jauh'},how:'Cara ke sana',best:'Waktu terbaik',hours:'Buka',order:'Yang dipesan',why:'Kenapa ke sini',veg:'Ada vegetarian',bag:'Bagasi',settings:'Pengaturan',lang:'Bahasa',theme:'Warna',size:'Ukuran huruf',light:'Terang',dark:'Gelap',emg:'Darurat',guides:'Panduan langkah demi langkah',phr:'Kalimat penting',phrP:'Pilih situasi. Ketuk 🔊 untuk dengar, atau 🔍 untuk tunjukkan besar ke staf.',listen:'Dengar',showBig:'Tunjukkan',hear:'Kalimat yang sering diucapkan staf',hearP:'Kamu akan sering dengar ini. Sekarang kamu tahu artinya.',all:'Semua',sample:'Begini ukuran hurufnya.',togo:n=>n+' hari lagi!',dayN:(n,t)=>'Hari ke-'+n+' dari '+t,home:'Selamat datang di rumah!',photo:'Foto',now:'Sekarang',next:'Berikutnya',inT:x=>x+' lagi',planned:'rencana',first:'Langkah pertama',min:'menit',hr:'jam',dys:'hari',done:'Selesai',lost:'Saya tersesat',lostB:'Saya tersesat: antar ke hotel',tonight:'Hotel malam ini',other:'Hotel lain',noT:'Hotel malam ini belum diatur. Pilih di bawah, atau minta tolong petugas stasiun.',takeMe:'Tunjukkan ini ke sopir taksi atau polisi:',callH:'Telepon hotel',help:'Nomor bantuan',dayX:n=>'Hari '+n,important:'Penting',tickets:'Tiket (PDF)',soon:'PDF menyusul',openPdf:'Membuka PDF',tapOpen:'Ketuk untuk buka',tapClose:'Ketuk untuk tutup',fullPdf:'Buka PDF lengkap',pageN:(a,b)=>'halaman '+a+' dari '+b,bookPdf:'Booking (PDF)',niceBring:'Enak dibawa',niceP:'Ide saja, tidak wajib. Ketuk untuk centang yang sudah dikemas (tersimpan di HP ini).',packed:(a,b)=>a+' dari '+b+' dikemas',area:'Daerah',type:'Jenis',price:'Harga',any:'Semua',free:'Gratis',rating:'Rating',reviews:n=>n.toLocaleString('id-ID')+' ulasan',noRating:'Belum ada rating',places:n=>n+' tempat',none:'Tidak ada di sini. Coba daerah atau jenis lain.',clear:'Tampilkan semua',back:'Kembali',tips:'Tips',from:'di',jpName:'Nama Jepang',where:'Lokasi',cheap:'¥ murah',mid:'¥¥ sedang',high:'¥¥¥ mahal',checked:'Rating dan harga dicek Des 2026. Bisa berubah.',pfx:'Google',bus:'Bus malam',gallery:'Foto daerah sekitar',skip:'Langsung ke isi',yenB:'¥ → Rp',yen:'Yen ke Rupiah',yenP:'Ketuk harga dalam yen. Jumlah Rupiah muncul di bawahnya.',swap:'Tukar',quick:'Harga cepat',cheat:'Contekan',rate:'Kurs',rateP:'Bank dan money changer memberi sedikit lebih rendah. Ubah kurs kalau dapat angka lain.',rateSet:'Kurs disimpan di HP ini',del:'Hapus',clr:'Hapus semua'}};
 const NAV=[['trip','🗓️'],['stay','🏨'],['explore','⛩️'],['phrases','💬'],['info','ℹ️']];
 const IC={pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',set:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',dir:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',go:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>',pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -906,14 +922,35 @@ ${p.jp?`<div class="card pad"><p class="h" style="margin-top:0"><span class="e" 
 /* ---------- Info ---------- */
 function rInfo(){const D=DATA;return `<h2><span aria-hidden="true">ℹ️</span>${u('info')}</h2>`+ver()+`<p class="h"><span class="e" aria-hidden="true">🚨</span>${u('emg')}</p><div class="card">${D.emergency.map(e=>`<a class="row" href="tel:${tel(e.n)}"><span class="ic"${e.p?' style="background:var(--was);color:var(--wa)"':''}>${ic('tel')}</span><div><b>${T(e.l)}</b><div class="${e.p?'wa':'mu'}" style="font-weight:800">${e.n}</div>${e.note?`<div class="mu sm">${T(e.note)}</div>`:''}</div><span class="go">${ic('go')}</span></a>`).join('')}</div><p class="h"><span class="e" aria-hidden="true">📖</span>${u('guides')}</p>`+tips(D.info)}
 
+/* ---------- Yen converter ---------- */
+const Y={v:'',dir:store.g('ydir')||'jy'};
+const yRate=()=>{const r=parseFloat(store.g('yrate'));return r>0?r:DATA.yen.rate};
+const nf=(n,d)=>n.toLocaleString(L==='id'?'id-ID':'en-GB',{maximumFractionDigits:d});
+const yJ=n=>'¥'+nf(n,0),yR=n=>'Rp '+nf(n,0);
+function yCalc(){const n=+Y.v||0,r=yRate();return Y.dir==='jy'?[yJ(n),yR(Math.round(n*r/100)*100)]:[yR(n),yJ(Math.round(n/r))]}
+function yOut(){const [a,b]=yCalc();$('#yin').textContent=a;$('#yout').textContent=b}
+function rYen(){const r=yRate(),jy=Y.dir==='jy',fl=jy?['🇯🇵','Yen','🇮🇩','Rupiah']:['🇮🇩','Rupiah','🇯🇵','Yen'],[a,b]=yCalc();
+const qs=jy?[100,500,1000,3000,5000,10000]:[10000,50000,100000,500000,1000000];
+return `<button class="back" data-back="${LAST}">${ic('back')}${u('back')}</button>
+<h2><span aria-hidden="true">💴</span>${u('yen')}</h2><p class="mu">${u('yenP')}</p>
+<div class="card yc"><div class="yr"><span class="cu"><span aria-hidden="true">${fl[0]}</span> ${fl[1]}</span><output id="yin" aria-live="polite">${a}</output></div>
+<div class="yr to"><span class="cu"><span aria-hidden="true">${fl[2]}</span> ${fl[3]}</span><output id="yout" aria-live="polite">${b}</output></div></div>
+<div class="ysw"><button class="btn o" data-yswap><span aria-hidden="true">⇅</span>${u('swap')}: ${fl[3]} → ${fl[1]}</button></div>
+<div class="kp">${['1','2','3','4','5','6','7','8','9'].map(k=>`<button data-yk="${k}">${k}</button>`).join('')}<button data-yk="000">000</button><button data-yk="0">0</button><button data-yk="del" aria-label="${u('del')}">⌫</button><button class="c" data-yk="clr" style="grid-column:1/-1">${u('clr')}</button></div>
+<p class="h"><span class="e" aria-hidden="true">⚡</span>${u('quick')}</p><div class="yq">${qs.map(q=>`<button data-yq="${q}">${jy?yJ(q):yR(q)}</button>`).join('')}</div>
+<p class="h"><span class="e" aria-hidden="true">📋</span>${u('cheat')}</p><div class="card"><table class="yt"><tbody>${[100,500,1000,2000,5000,10000].map(q=>`<tr><td>${yJ(q)}</td><td>${yR(Math.round(q*r/100)*100)}</td></tr>`).join('')}</tbody></table></div>
+<p class="h"><span class="e" aria-hidden="true">💱</span>${u('rate')}</p><div class="yrt"><label for="yrate">¥1 = Rp</label><input id="yrate" type="number" inputmode="decimal" min="1" step="0.1" value="${r}"><span class="mu sm" id="yrs"></span></div>
+<p class="mu sm">${u('rateP')} (${fmtD(DATA.yen.date)}: ¥1 ≈ Rp ${DATA.yen.rate})</p>`}
+function yKey(k){if(k==='del')Y.v=Y.v.slice(0,-1);else if(k==='clr')Y.v='';else if((Y.v+k).replace(/^0+/,'').length<=10)Y.v=(Y.v+k).replace(/^0+/,'');yOut()}
+
 /* ---------- Router ---------- */
 const R={trip:rTrip,stay:rStay,explore:rExplore,phrases:rPhrases,info:rInfo};
-function route(){const k=location.hash.slice(1);if(k.startsWith('p/'))return['place',k.slice(2)];const [a,b]=k.split('/');if(a==='trip'&&TT.includes(b))TRT=b;if(a==='eat'){F.kind='eat';saveF();history.replaceState(null,'','#explore');$('#s-explore')&&($('#s-explore').innerHTML=R.explore());return['explore']}return[R[a]?a:'trip']}
+function route(){const k=location.hash.slice(1);if(k.startsWith('p/'))return['place',k.slice(2)];if(k==='yen')return['yen'];const [a,b]=k.split('/');if(a==='trip'&&TT.includes(b))TRT=b;if(a==='eat'){F.kind='eat';saveF();history.replaceState(null,'','#explore');$('#s-explore')&&($('#s-explore').innerHTML=R.explore());return['explore']}return[R[a]?a:'trip']}
 let LAST='trip';
 function render(){document.documentElement.lang=L;document.title=L==='id'?'Liburan Jepang':'Japan Trip';
 for(const k in R)$('#s-'+k).innerHTML=R[k]();
 $('#nav').innerHTML='<div>'+NAV.map(([k,e])=>`<a href="#${k}"><span class="e" aria-hidden="true">${e}</span>${u(k)}</a>`).join('')+'</div>';
-$('#fab').innerHTML=ic('pin')+u('near');$('#flh').textContent=u('filter');rFab();
+$('#fab').innerHTML=ic('pin')+u('near');$('#yfab').innerHTML='<span aria-hidden="true">💴</span>'+u('yenB');$('#yfab').setAttribute('aria-label',u('yen'));$('#flh').textContent=u('filter');rFab();
 $('#skip').textContent=u('skip');
 $('#lang').textContent=L==='id'?'EN':'ID';$('#lang').setAttribute('aria-label',L==='id'?'Switch to English':'Ganti ke Bahasa Indonesia');
 $('#set').innerHTML=ic('set');$('#set').setAttribute('aria-label',u('settings'));
@@ -923,18 +960,19 @@ $('#nml').innerHTML=NEAR_ME.map((n,i)=>`<a class="${i<2?'x':''}" href="${mapU(n.
 rSet();show()}
 function show(){const [k,id]=route();$('#ttl').textContent=L==='id'?'Liburan Jepang':'Japan Trip';
 if(k==='place'){$('#s-place').innerHTML=rPlace(id)||'';}
-for(const x of[...Object.keys(R),'place'])$('#s-'+x).classList.toggle('on',x===k);
-const navK=k==='place'?'explore':k;$('#ffab').classList.toggle('on',k==='explore');
+if(k==='yen'){$('#s-yen').innerHTML=rYen()}$('#yfab').classList.toggle('off',k==='yen');
+for(const x of[...Object.keys(R),'place','yen'])$('#s-'+x).classList.toggle('on',x===k);
+const navK=k==='place'?'explore':k==='yen'?LAST:k;$('#ffab').classList.toggle('on',k==='explore');
 document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+navK?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(k==='trip'){$('#s-trip').innerHTML=rTrip()}
-if(k!=='place')LAST=k}
+if(k!=='place'&&k!=='yen')LAST=k}
 function rSet(){$('#sth').textContent=u('settings');const seg=(k,opts,cur)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-${k}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
 $('#stb').innerHTML=`<div class="lbl">${u('lang')}</div>${seg('l',[['en','English'],['id','Bahasa Indonesia']],L)}<div class="lbl">${u('theme')}</div>${seg('th',[['light','☀️ '+u('light')],['dark','🌙 '+u('dark')]],TH)}<div class="lbl">${u('size')}</div><div class="seg"><button data-fs="-1" aria-label="Smaller text"${FS<=FS_MIN?' disabled':''}>A−</button><button disabled style="color:var(--mu)">${FS}px</button><button data-fs="1" aria-label="Bigger text"${FS>=FS_MAX?' disabled':''}>A+</button></div><p class="mu">${u('sample')}</p>`}
 function applyTheme(){const r=document.documentElement;r.setAttribute('data-theme',TH);document.querySelector('meta[name=theme-color]').content=TH==='dark'?'#101114':'#f5f6fa'}
 function applyFs(){document.documentElement.style.setProperty('--fs',FS+'px')}
 let prevK='';
 addEventListener('hashchange',()=>{const [k]=route();show();
- if(k==='place'){scrollTo(0,0);const h=$('#ph');h&&h.focus({preventScroll:true})}
+ if(k==='place'||k==='yen'){scrollTo(0,0);const h=$('#ph');h&&h.focus({preventScroll:true})}
  else if(k==='trip'&&prevK==='trip'){/* tab switch: keep position at tabs */const tb=$('#s-trip .tabs');tb&&scrollY>tb.offsetTop&&scrollTo(0,tb.offsetTop)}
  else if(!(prevK==='place'&&k==='explore'))scrollTo(0,0);
  prevK=k});
@@ -963,6 +1001,10 @@ else if(ds.show){const p=PHL[ds.show];$('#phb').innerHTML=`<p class="phx" lang="
 else if(ds.back){if(LISTY.ok){LISTY.ok=0;history.back()}else location.hash=ds.back}
 else if(b.id==='set'){$('#std').showModal()}
 else if(b.id==='fab'){$('#nmd').showModal()}
+else if(b.id==='yfab'){location.hash='yen'}
+else if(ds.yk){yKey(ds.yk)}
+else if(ds.yq){Y.v=ds.yq;yOut()}
+else if('yswap'in ds){const n=+Y.v||0,r=yRate();Y.v=n?String(Y.dir==='jy'?Math.round(n*r):Math.round(n/r)):'';Y.dir=Y.dir==='jy'?'ry':'jy';store.s('ydir',Y.dir);$('#s-yen').innerHTML=rYen();$('[data-yswap]').focus()}
 else if(b.id==='lostb'){$('#nmd').close();$('#lsb').innerHTML=rLost();$('#lsd').showModal()}
 else if('close'in ds){b.closest('dialog').close()}
 else if(ds.copy){const s=$('#'+ds.copy).textContent,ok=()=>{b.innerHTML=ic('copy')+u('copied');setTimeout(()=>b.innerHTML=ic('copy')+u('copy'),1500)};
@@ -973,6 +1015,8 @@ else if(b.classList.contains('pc')){LISTY.ok=1}});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[role=tab]');if(!b)return;const i=TT.indexOf(b.dataset.tt);let j=-1;
 if(e.key==='ArrowRight')j=(i+1)%TT.length;else if(e.key==='ArrowLeft')j=(i+TT.length-1)%TT.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=TT.length-1;
 if(j<0)return;e.preventDefault();location.hash='trip/'+TT[j];setTimeout(()=>{const n=$('#tt-'+TT[j]);n&&n.focus()},0)});
+document.addEventListener('input',e=>{if(e.target.id!=='yrate')return;const r=parseFloat(e.target.value);if(!(r>0))return;store.s('yrate',r);yOut();const t=$('#s-yen .yt');if(t)t.querySelectorAll('tr').forEach((tr,i)=>{tr.cells[1].textContent=yR(Math.round([100,500,1000,2000,5000,10000][i]*r/100)*100)});$('#yrs').textContent='✓ '+u('rateSet')});
+document.addEventListener('keydown',e=>{if(route()[0]!=='yen'||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[0-9]$/.test(e.key))yKey(e.key);else if(e.key==='Backspace')yKey('del');else if(e.key==='Escape')yKey('clr');else return;e.preventDefault()});
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.ck;if(!c)return;e.target.checked?CHK.add(c):CHK.delete(c);saveChk();const l=e.target.closest('.bi');l&&l.classList.toggle('on',e.target.checked);const ch=$('#s-trip .chip.g');if(ch){const all=DATA.bring.flatMap(g=>g.items);ch.textContent=u('packed')(all.filter(x=>CHK.has('p-'+x.k)).length,all.length)}});
 setInterval(()=>{const el=$('#nowc');if(el)el.outerHTML=rNow()},60000);
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
