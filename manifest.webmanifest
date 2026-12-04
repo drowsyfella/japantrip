@@ -1,0 +1,9 @@
+{
+  "name": "Japan Trip Jan 2027",
+  "short_name": "Japan Trip",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#0b3d91",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
