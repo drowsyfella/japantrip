@@ -939,6 +939,15 @@ addEventListener('hashchange',()=>{const [k]=route();show();
  else if(!(prevK==='place'&&k==='explore'))scrollTo(0,0);
  prevK=k});
 const LISTY={};
+/* iPhone/iPad: open the Google Maps app (comgooglemaps://) instead of the web; falls back to the web page if the app is not installed */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const gmApp=w=>{const x=new URL(w),g=k=>x.searchParams.get(k),m=x.pathname.match(/^\/maps\/search\/([^/]+)\/@([-\d.]+),([-\d.]+),(\d+)z/);
+if(m)return 'comgooglemaps://?q='+m[1]+'&center='+m[2]+','+m[3]+'&zoom='+m[4];
+if(x.pathname.startsWith('/maps/dir/'))return 'comgooglemaps://?daddr='+enc(g('destination')||'')+'&directionsmode='+(g('travelmode')||'transit');
+return 'comgooglemaps://?q='+enc(g('query')||'')};
+function openMap(w){let left=false;const v=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',v);location.href=gmApp(w);
+setTimeout(()=>{document.removeEventListener('visibilitychange',v);if(!left&&!document.hidden)location.href=w},1500)}
+if(IOS)document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://www.google.com/maps"]');if(!a||a.dataset.q)return;e.preventDefault();e.stopPropagation();openMap(a.href)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const ds=b.dataset;
 if(b.id==='lang'){L=L==='id'?'en':'id';store.s('lang',L);render()}
 else if(ds.l){L=ds.l;store.s('lang',L);render()}
@@ -967,7 +976,7 @@ if(j<0)return;e.preventDefault();location.hash='trip/'+TT[j];setTimeout(()=>{con
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.ck;if(!c)return;e.target.checked?CHK.add(c):CHK.delete(c);saveChk();const l=e.target.closest('.bi');l&&l.classList.toggle('on',e.target.checked);const ch=$('#s-trip .chip.g');if(ch){const all=DATA.bring.flatMap(g=>g.items);ch.textContent=u('packed')(all.filter(x=>CHK.has('p-'+x.k)).length,all.length)}});
 setInterval(()=>{const el=$('#nowc');if(el)el.outerHTML=rNow()},60000);
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
-function nearMe(q){let done=false;const w=window.open('about:blank','_blank');const go=url=>{if(done)return;done=true;if(w&&!w.closed)w.location=url;else location.href=url};
+function nearMe(q){let done=false;const w=IOS?null:window.open('about:blank','_blank');const go=url=>{if(done)return;done=true;if(IOS)openMap(url);else if(w&&!w.closed)w.location=url;else location.href=url};
 const tm=setTimeout(()=>go(mapU(q)),3000);
 if(!navigator.geolocation){clearTimeout(tm);return go(mapU(q))}
 navigator.geolocation.getCurrentPosition(p=>{clearTimeout(tm);go('https://www.google.com/maps/search/'+enc(q)+'/@'+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5)+',17z')},()=>{clearTimeout(tm);go(mapU(q))},{timeout:3000,maximumAge:120000})}
