@@ -1,5 +1,5 @@
 // Offline cache. Bump V after editing index.html so phones get the new version.
-const V='trip-v3',IMG='trip-img-v1',FILES=['./','index.html','manifest.webmanifest','icon.svg'];
+const V='trip-v4',IMG='trip-img-v1',FILES=['./','index.html','manifest.webmanifest','icon.svg'];
 const IMG_HOSTS=['images.unsplash.com','upload.wikimedia.org'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==IMG).map(x=>caches.delete(x)))));self.clients.claim()});
