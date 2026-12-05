@@ -35,6 +35,8 @@ Open `index.html`. Content lives in three marked blocks:
   - `eatTips`, `exploreTips`, `info`: collapsible guides with `img`, `steps` (numbered), `list` or `phr`.
   - `plan`: the Now / Next card. `at` is local time with its UTC offset. `fix:1` = fixed time.
   - `verified`: the "Last checked" date.
+  - `visa`: Info > Our visa waivers. One line per person (`r` role, `n` name) plus dates and notes. Only names and dates: never add registration numbers or the personal QR codes (the site is public).
+  - `faq`: the FAQ button at the top of each page. `q` question, `a` answer, optional `go` = tab to open.
   - `hotelLL`: Tokyo hotel location. Places with `ll:[lat,lng]` in the `sancha` area that are within 1 km show under "Within 1 km of the hotel". Every card shows its distance from the hotel.
 - **`UI`**: labels for buttons and headings.
 
