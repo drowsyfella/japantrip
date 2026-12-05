@@ -3,7 +3,7 @@
 A small static itinerary site for a family trip to Japan (14–22 Jan 2027). It has English and Bahasa Indonesia, light and dark mode, and big text. It is built for older parents using a phone.
 
 - One `index.html` file with inline CSS and JS. No framework, no web fonts, no CDN, no analytics.
-- Light mode by default (dark is in Settings). Big touch targets, emoji icons and simple words so it is easy for parents. Colors meet WCAG AA.
+- Light mode by default (dark is in Settings). Clean, minimal look (white space, thin lines, line icons, rounded photos). Big touch targets and simple words so it is easy for parents. Colors meet WCAG AA.
 - Photos are stored in `img/` as WebP (Unsplash and Wikimedia Commons, with credits). After the first visit the site works offline (`sw.js`), and it can be added to the home screen (`manifest.webmanifest`).
 
 ## Files
@@ -11,7 +11,8 @@ A small static itinerary site for a family trip to Japan (14–22 Jan 2027). It 
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole site: styles, content (`DATA`), Near me buttons (`NEAR_ME`), UI text (`UI`) |
-| `img/` | Photos as WebP, about 1000 px wide |
+| `img/` | Photos as WebP, about 1000 px wide (detail pages) |
+| `img/t/` | Small copies (480 px) used in lists, so the phone does less work |
 | `docs/` | Optional PDFs (tickets, bookings). See the privacy note first |
 | `sw.js` | Offline cache, network first |
 | `manifest.webmanifest`, `icon.svg` | Add to Home Screen |
@@ -22,9 +23,9 @@ A small static itinerary site for a family trip to Japan (14–22 Jan 2027). It 
 Open `index.html`. Content lives in three marked blocks:
 
 - **`NEAR_ME`**: the Near me buttons. Each line is one button: `{ id, en, id_, q, i }`.
-- **`PHOTOS`**: `key: {by, lic, link}`. The file is `img/<key>.webp`. Use a photo with `img:'key'`. To add one: download it, then `cwebp -q 70 -resize 1000 0 in.jpg -o img/key.webp`. Use only freely licensed photos (Unsplash, or Wikimedia Commons with author and license).
+- **`PHOTOS`**: `key: {by, lic, link}`. The file is `img/<key>.webp`. Use a photo with `img:'key'`. To add one: download it, then `cwebp -q 70 -resize 1000 0 in.jpg -o img/key.webp`, then the small copy: `magick img/key.webp -resize 480x480^ -quality 72 img/t/key.webp`. Use only freely licensed photos (Unsplash, or Wikimedia Commons with author and license).
 - **`DATA`**: all trip content. Any text is a `{en:'…', id:'…'}` pair, or a plain string if it is the same in both languages.
-  - `days`: the Trip > Days tab. Each step is `{e:'emoji', en, id}`. Add `tbd` to mark a day as not booked.
+  - `days`: the Trip > Days tab. Each step is `{en, id}`. Tap a day to open its page (`#d/<date>`). `see` = place ids shown on that day, `docs` = index in `docs.flights`. Add `tbd` to mark a day as not booked.
   - `flights`, `important` (the yellow box), `baggage`: the Trip > Flights tab. A flight with `tbd:1` shows as "coming".
   - `docs.flights`: the ticket PDF buttons. Set `f` to a file path (for example `docs/flight-go.pdf`) or a private share link. Empty `f` shows "PDF coming soon".
   - `bring`: the Trip > Bring tab ("Nice to bring"). Ticks are saved on each phone only.
@@ -34,7 +35,7 @@ Open `index.html`. Content lives in three marked blocks:
   - `eatTips`, `exploreTips`, `info`: collapsible guides with `img`, `steps` (numbered), `list` or `phr`.
   - `plan`: the Now / Next card. `at` is local time with its UTC offset. `fix:1` = fixed time.
   - `verified`: the "Last checked" date.
-  - `yen`: the yen converter (`#yen`, the ¥ → Rp button above Near me). `rate` is Rupiah for ¥1, `date` is when it was checked. Each phone can change the rate on the page (saved on that phone only).
+  - `hotelLL`: Tokyo hotel location. Places with `ll:[lat,lng]` in the `sancha` area that are within 1 km show under "Within 1 km of the hotel". Every card shows its distance from the hotel.
 - **`UI`**: labels for buttons and headings.
 
 Each place has its own page at `#p/<id>`. Trip tabs are `#trip/days`, `#trip/flights`, `#trip/bring`.
