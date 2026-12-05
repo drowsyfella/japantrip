@@ -644,10 +644,10 @@ exploreTips:[
    Registration numbers and the personal QR codes stay in the PDFs on our phones (never share the QR). */
 visa:{reg:'2025-12-16',exp:'2028-12-16',days:15,people:[
  /* f = PDF path, e.g. 'docs/visa-me.pdf' (n2 = page count if you add docs/visa-me-1.webp previews). Empty = not added yet. */
- {r:{en:'Me',id:'Saya'},n:'SUTANTO ANTONIO KENDRICK',f:''},
- {r:{en:'Wife',id:'Istri'},n:'ANITA OEY',f:''},
- {r:{en:'Mom',id:'Mama'},n:'DARMAWAN JOELIANA JANTI',f:''},
- {r:{en:'Dad',id:'Papa'},n:'SUTANTO OEY HERY',f:''}],
+ {r:{en:'Me',id:'Saya'},n:'SUTANTO ANTONIO KENDRICK',f:'docs/visa-me.pdf'},
+ {r:{en:'Wife',id:'Istri'},n:'ANITA OEY',f:'docs/visa-wife.pdf'},
+ {r:{en:'Mom',id:'Mama'},n:'DARMAWAN JOELIANA JANTI',f:'docs/visa-mom.pdf'},
+ {r:{en:'Dad',id:'Papa'},n:'SUTANTO OEY HERY',f:'docs/visa-dad.pdf'}],
  notes:[
  {en:'Indonesian e-passport holders can visit Japan without a visa for up to 15 days, after registering the passport (JAVES). All four of us are registered.',id:'Pemegang e-paspor Indonesia bisa ke Jepang tanpa visa sampai 15 hari, setelah paspor didaftarkan (JAVES). Kita berempat sudah terdaftar.'},
  {en:'Our trip in Japan is 15 to 22 January: 8 days, well under 15.',id:'Kita di Jepang 15 sampai 22 Januari: 8 hari, jauh di bawah 15.'},
@@ -1050,7 +1050,7 @@ const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('');
 function rMember(i){const V=DATA.visa,x=V&&V.people[i];if(!x)return '';const d=o=>fmtD(V[o],{day:'numeric',month:'long',year:'numeric'});
 let h=`<div class="sheet np"><div class="tc"><div class="av" aria-hidden="true">${esc(ini(x.n))}</div><h1 id="ph" tabindex="-1">${T(x.r)}</h1><p class="s1">${esc(x.n)}</p><p style="margin:.6rem 0 0"><span class="pill" style="color:var(--ok)">${ic('check','s')} ${u('visaOk')}</span></p></div>`;
 h+=`<div class="sec nb"><h2>${u('person')}</h2><div class="box pd" style="padding-top:.2rem;padding-bottom:.2rem">${[[u('fullN'),esc(x.n)],[u('rel'),T(x.r)],[u('nat'),u('natV')],[u('regd'),d('reg')],[u('validU'),d('exp')],[u('maxStay'),u('stay15')(V.days)]].map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div></div>`;
-h+=`<div class="sec"><h2>${u('visaPdf')}</h2>`+(x.f?`${x.n2?`<div class="pages" style="margin-bottom:1rem">${Array.from({length:x.n2},(_,j)=>`<img src="${esc(x.f.replace(/\.pdf$/,''))}-${j+1}.webp" alt="${esc(u('visaPdf'))}" loading="lazy" decoding="async">`).join('')}</div>`:''}<div class="acts" style="margin-top:0"><a class="btn" href="${esc(x.f)}"${ext()}>${ic('pdf')}${u('openPdf')}</a><a class="btn" href="${esc(x.f)}" download>${ic('down')}${u('dlPdf')}</a></div>`:note(u('noPdf'),1))+`</div>`;
+h+=`<div class="sec"><h2>${u('visaPdf')}</h2>`+(x.f?`${x.n2?`<div class="pages" style="margin-bottom:1rem">${Array.from({length:x.n2},(_,j)=>`<img src="${esc(x.f.replace(/\.pdf$/,''))}-${j+1}.webp" alt="${esc(u('visaPdf'))}" loading="lazy" decoding="async">`).join('')}</div>`:''}<a class="lr" href="${esc(x.f)}"${ext()}><span class="ic">${ic('pdf')}</span><div><b>JAVES · ${esc(x.n)}</b><div class="mu">${u('tapOpen')}</div></div><span class="go">${ic('go')}</span></a>`:note(u('noPdf'),1))+`</div>`;
 return h+`</div>`}
 function rFaq(){return DATA.faq.map(f=>`<details class="ac"><summary><span>${T(f.q)}</span></summary><div><p>${T(f.a)}</p>${f.go?`<a class="btn sm" href="#${f.go}" data-close>${u('openI')} ${u(f.go)}</a>`:''}</div></details>`).join('')}
 let INT='info';
