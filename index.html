@@ -135,7 +135,7 @@ a{color:var(--tx)}
 .lr .th{width:5rem;height:5rem;border-radius:10px;overflow:hidden;background:var(--sf2);flex:none}
 .lr .th img{width:100%;height:100%;object-fit:cover;display:block}
 .mapc{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(32deg,transparent 0 46px,var(--map2) 46px 51px),repeating-linear-gradient(-58deg,transparent 0 72px,var(--map2) 72px 78px),var(--map1);text-decoration:none}
-.mapc .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:3.5rem;height:3.5rem;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 10px #e31c5f33}
+.mapc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mapc .osm{position:absolute;right:.4rem;bottom:.3rem;font-size:.65rem;color:#333;background:#fffc;border-radius:4px;padding:0 .3rem}.mapc .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:3.5rem;height:3.5rem;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 10px #e31c5f33}
 .mapc .lb{position:absolute;left:.75rem;bottom:.75rem;background:var(--bg);color:var(--tx);font-size:.8rem;font-weight:600;border-radius:8px;padding:.35rem .6rem;box-shadow:0 1px 3px #0003}
 .jp{font-size:1.5rem;line-height:1.45;font-weight:600;word-break:break-all;margin:.4rem 0 .6rem}
 .lbl{font-size:.875rem;color:var(--mu)}
@@ -919,7 +919,7 @@ function fmtD(s,o){if(!s)return'';return new Date(s+'T12:00:00').toLocaleDateStr
 const dDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
 const tel=n=>n.replace(/[^+\d]/g,'');
 const note=(x,w)=>`<div class="note${w?' w':''}">${ic(w?'warn':'info')}<p>${T(x)}</p></div>`;
-const mapCard=(q,nm,i)=>`<a class="mapc" href="${mapU(q)}"${ext(u('map')+': '+nm)}><span class="pin">${ic(i||'pin')}</span><span class="lb">${u('openMap')}</span></a>`;
+const mapCard=(q,nm,i,k)=>`<a class="mapc" href="${mapU(q)}"${ext(u('map')+': '+nm)}>${k?`<img src="img/map/${k}.webp" alt="" loading="lazy" decoding="async"><span class="osm">© OpenStreetMap</span>`:''}<span class="pin">${ic(i||'pin')}</span><span class="lb">${u('openMap')}</span></a>`;
 const taxi=(jp,id)=>`<div class="box pd"><p class="lbl" style="margin:0">${u('taxiP')}</p><p class="jp" lang="ja" id="${id}">${esc(jp)}</p><button class="btn sm" data-copy="${id}">${ic('copy')}${u('copy')}</button></div>`;
 const hdr=(title,sub,tabs)=>`<div class="stk top"><header class="hd"><div><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div><button class="ib" data-faq aria-haspopup="dialog" aria-label="${u('faqT')}">${ic('help')}${u('faq')}</button><button class="ib" data-lang aria-label="${L==='id'?'Switch to English':'Ganti ke Bahasa Indonesia'}">${ic('globe')}${L==='id'?'EN':'ID'}</button><button class="ib" data-set aria-label="${u('settings')}">${ic('set')}</button></header>${tabs||''}</div>`;
 
@@ -992,7 +992,7 @@ if(x.cin||x.cout)h+=`<div class="box cio"><div><div class="k">${u('in')}</div><d
 if(x.tbd)h+=note(u('tbd'),1);
 if(x.notes)h+=`<div class="sec nb">${x.notes.map(n=>`<div class="hl">${ic('info')}<div><div style="color:var(--tx);font-size:1rem">${T(n)}</div></div></div>`).join('')}</div>`;
 if(x.hl)h+=`<div class="sec${x.cin?' nb':''}" style="margin-top:${x.cin?'.5rem':'0'}"><h2>${u('offers')}</h2>${x.hl.slice(0,5).map(am).join('')}${x.hl.length>5?`<button class="btn" style="margin-top:1rem" data-sheet="am:${i}">${u('showAll')(x.hl.length)}</button>`:''}</div>`;
-if(x.q)h+=`<div class="sec"><h2>${u('where')}</h2>${mapCard(x.q,t(x.name),'home')}${x.addr?`<p style="margin:1rem 0 0">${T(x.addr)}</p>`:''}${acts(x.q,0,t(x.name))}</div>`;
+if(x.q)h+=`<div class="sec"><h2>${u('where')}</h2>${mapCard(x.q,t(x.name),'home','h'+i)}${x.addr?`<p style="margin:1rem 0 0">${T(x.addr)}</p>`:''}${acts(x.q,0,t(x.name))}</div>`;
 if(x.around)h+=`<div class="sec"><h2>${u('around')}</h2>${x.around.map(a=>`<a class="lr" href="${mapU(a.q)}"${ext()}><span class="ic r">${ic(ei(a.i))}</span><div><b>${T(a.n)}</b>${a.d?`<div class="mu">${T(a.d)}</div>`:''}</div><span class="go">${ic('go')}</span></a>`).join('')}</div>`;
 if(x.jp)h+=`<div class="sec"><h2>${u('taxi')}</h2>${taxi(x.jp,'hjp')}</div>`;
 const k=[];if(x.enter)k.push(`<button class="lr" data-sheet="en:${i}"><span class="ic">${ic('key')}</span><div><b>${u('enter')}</b><div class="mu">${T(x.enter[0])}</div></div><span class="go">${ic('go')}</span></button>`);
@@ -1053,7 +1053,7 @@ if(p.note)h+=note(p.note,1);
 const H=[];if(p.why)H.push(['star',u('why'),p.why]);if(p.pr)H.push(['yen',u('price'),p.pr]);if(p.best)H.push(['clock',u('best'),p.best]);if(p.hours)H.push(['clock',u('hours'),p.hours]);if(p.effort)H.push(['walk',u('effort')[p.effort],null]);if(p.veg)H.push(['leaf',u('veg'),null]);
 h+=`<div class="sec nb" style="margin-top:.5rem">${H.map(([i,k,v])=>`<div class="hl">${ic(i)}<div><b>${esc(k)}</b>${v?`<div>${T(v)}</div>`:''}</div></div>`).join('')}</div>`;
 if(p.order)h+=`<div class="sec"><h2>${u('order')}</h2><p>${T(p.order)}</p></div>`;
-if(p.q)h+=`<div class="sec"><h2>${u('how')}</h2>${mapCard(p.q,p.name)}${p.where?`<div class="hl" style="margin-top:1rem">${ic('pin')}<div><b>${T(p.where)}</b></div></div>`:''}${p.how?`<div class="hl">${ic('train')}<div><div style="color:var(--tx);font-size:1rem">${T(p.how)}</div></div></div>`:''}${acts(p.q,0,p.name)}</div>`;
+if(p.q)h+=`<div class="sec"><h2>${u('how')}</h2>${mapCard(p.q,p.name,0,p.id)}${p.where?`<div class="hl" style="margin-top:1rem">${ic('pin')}<div><b>${T(p.where)}</b></div></div>`:''}${p.how?`<div class="hl">${ic('train')}<div><div style="color:var(--tx);font-size:1rem">${T(p.how)}</div></div></div>`:''}${acts(p.q,0,p.name)}</div>`;
 if(p.jp)h+=`<div class="sec"><h2>${u('taxi')}</h2>${taxi(p.jp,'pjp')}</div>`;
 return h+`<p class="ver">${u('checked')}</p></div>`}
 
