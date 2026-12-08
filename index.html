@@ -412,7 +412,9 @@ days:[
 {date:'2027-01-14',docs:[0],img:'checkin',place:{en:'Jakarta → Singapore',id:'Jakarta → Singapura'},items:[
  {e:'🛄',en:'Be at Soekarno-Hatta Terminal 3 by about 15:10 (3 hours early).',id:'Tiba di Terminal 3 Soekarno-Hatta sekitar jam 15.10 (3 jam sebelum terbang).'},
  {e:'✈️',en:'SQ963 departs 18:10, lands Singapore 20:55.',id:'SQ963 berangkat 18.10, tiba di Singapura 20.55.'},
- {e:'🛋️',en:'Stay in the transit area at Changi. Rest, eat, charge phones.',id:'Tetap di area transit Changi. Istirahat, makan, isi baterai HP.'}]},
+ {e:'🛋️',en:'Stay in the transit area at Changi. Rest, eat, charge phones.',id:'Tetap di area transit Changi. Istirahat, makan, isi baterai HP.'},
+ {e:'🦋',en:'To see in transit (no form needed): Butterfly Garden (T3), Sunflower Garden (T2), free movie theatre. The Skytrain links the terminals.',id:'Bisa dilihat di area transit (tanpa formulir): Taman Kupu-kupu (T3), Taman Bunga Matahari (T2), bioskop gratis. Skytrain menghubungkan antar terminal.'},
+ {e:'📝',en:'Jewel (the indoor waterfall) is outside transit. Going there means passing immigration, so fill in the SG Arrival Card (free) within 3 days before landing. Shops close around 22:00, so time is short.',id:'Jewel (air terjun dalam gedung) ada di luar area transit. Ke sana berarti lewat imigrasi, jadi isi SG Arrival Card (gratis) maksimal 3 hari sebelum tiba. Toko tutup sekitar jam 22.00, jadi waktunya singkat.',a:{u:'https://eservices.ica.gov.sg/arrivalcard/sgac',t:{en:'SG Arrival Card (official ICA site)',id:'SG Arrival Card (situs resmi ICA)'}}}]},
 {date:'2027-01-15',see:['ogimachi','wada'],docs:[0],img:'shirakawa',place:{en:'Singapore → Nagoya → Shirakawa-go',id:'Singapura → Nagoya → Shirakawa-go'},items:[
  {e:'😴',en:'SQ672 departs 01:20, lands Nagoya Centrair 08:30. Sleep on the plane.',id:'SQ672 berangkat 01.20, tiba di Nagoya (Centrair) 08.30. Tidur di pesawat.'},
  {e:'🛂',en:'Immigration, bags, customs. Get SIM, cash (7-Eleven ATM).',id:'Imigrasi, ambil bagasi, bea cukai. Beli SIM, ambil uang di ATM 7-Eleven.'},
@@ -969,7 +971,7 @@ const pl=(d.see||[]).map(id=>DATA.places.find(p=>p.id===id)).filter(Boolean),fl=
 let h=hero(PHOTOS[d.img]?[[d.img,'']]:[],'trip')+`<div class="sheet${PHOTOS[d.img]?'':' np'}"><div class="tc"><p class="s2" style="margin:0 0 .4rem">${u('dayN')(i+1,DATA.days.length)}</p><h1 id="ph" tabindex="-1">${T(d.place)}</h1><p class="s1">${fmtD(d.date,{weekday:'long',day:'numeric',month:'long'})}${d.date===todayS?`<span class="today">${u('today')}</span>`:''}</p></div>`;
 if(d.date===todayS)h+=rNow();
 if(d.tbd)h+=note(d.tbd,1);
-h+=`<div class="sec nb"><h2>${u('plan')}</h2><ol class="tl">${d.items.map(x=>`<li>${T(x)}</li>`).join('')}</ol></div>`;
+h+=`<div class="sec nb"><h2>${u('plan')}</h2><ol class="tl">${d.items.map(x=>`<li>${T(x)}${x.a?` <a href="${esc(x.a.u)}"${ext()}>${T(x.a.t)}</a>`:''}</li>`).join('')}</ol></div>`;
 if(fl.length||docs.length)h+=`<div class="sec"><h2>${u('flights')}</h2><div class="cards">${fl.map(flCard).join('')}</div>${docs.length?`<div style="margin-top:.5rem">${docs.map(docRow).join('')}</div>`:''}</div>`;
 if(hi>=0)h+=`<div class="sec"><h2>${u('tonight')}</h2>${stayRow(hi)}</div>`;
 if(pl.length)h+=`<div class="sec"><h2>${u('todayPl')}</h2><div class="rail">${pl.map(card).join('')}</div></div>`;
