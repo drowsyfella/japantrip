@@ -14,6 +14,7 @@ A small static itinerary site for a family trip to Japan (14–22 Jan 2027). It 
 | `img/` | Photos as WebP, about 1000 px wide (detail pages) |
 | `img/t/` | Small copies (480 px) used in lists, so the phone does less work |
 | `docs/` | Optional PDFs (tickets, bookings). See the privacy note first |
+| `konbini.json` | All 7-Eleven, FamilyMart and Lawson in Tokyo (islands left out): `[lat, lng, branch, type]`, type 1 = Lawson Store 100, 2 = Natural Lawson. From OpenStreetMap (ODbL), 1 Jan 2027 |
 | `sw.js` | Offline cache, network first |
 | `manifest.webmanifest`, `icon.svg` | Add to Home Screen |
 | `vercel.json` | noindex, security headers and cache headers |
@@ -31,8 +32,9 @@ Open `index.html`. Content lives in three marked blocks:
   - `bring`: the Trip > Bring tab ("Nice to bring"). Ticks are saved on each phone only.
   - `hotels`: `pdf` is the booking PDF (empty = coming soon), `gal` is the photo strip `[[key, caption], …]`, `hl` are the small feature chips. `tbd:1` = not booked, `bus:1` = night bus card.
   - `places`: every card on Eat (`kind:'eat'`) and Explore (`kind:'see'`). Fields: `id, area, cat, name, jp, img, r` (rating), `rv` (review count), `src` (rating source, default Google), `rs` (rating note), `lvl` (0 free, 1 ¥, 2 ¥¥, 3 ¥¥¥), `pr` (price text), `veg, effort, where, why, order, how, best, hours, note, q`. Leave `r` empty if you cannot verify it; never guess.
+    `nm:1` = no small map picture (exact position not checked).
   - `areas`, `cats`: the filter tabs. A tab only shows if a place uses it.
-  - `eatTips`, `exploreTips`, `info`: collapsible guides with `img`, `steps` (numbered), `list` or `phr`.
+  - `eatTips`, `exploreTips`, `info`: collapsible guides with `img`, `steps` (numbered), `list` or `phr`. In the Info tab, `info` shows as photo boxes ("Other Information") that open a detail page, so give each one an `img`.
   - `plan`: the Now / Next card. `at` is local time with its UTC offset. `fix:1` = fixed time.
   - `verified`: the "Last checked" date.
   - `visa`: Info > Our visa waivers. One line per person (`r` role, `n` name) plus dates and notes. Only names and dates: never add registration numbers or the personal QR codes (the site is public).
