@@ -15,6 +15,7 @@ A small static itinerary site for a family trip to Japan (14–22 Jan 2027). It 
 | `img/t/` | Small copies (480 px) used in lists, so the phone does less work |
 | `docs/` | Optional PDFs (tickets, bookings). See the privacy note first |
 | `konbini.json` | All 7-Eleven, FamilyMart and Lawson in Tokyo (islands left out): `[lat, lng, branch, type]`, type 1 = Lawson Store 100, 2 = Natural Lawson. From OpenStreetMap (ODbL), 1 Jan 2027 |
+| `maps.json` | Offline day maps for Info > Itinerary: streets, rail, water, parks and the route lines. Per date, a list of maps: `b` = [south, west, north, east], `h` height (width is 1000), `l` layers, `st` station labels, `g` route legs (`to` = time of the stop, `k` walk/ride/train, `m` metres). The first map of a day is the whole day, hotel to hotel: `ar` area pins in order, `ho` hotel pins, `w` the steps shown under it (`h` hotel, `a` area, `l` leg). Coast: Natural Earth. Made from OpenStreetMap (ODbL), 2 Jan 2027 |
 | `sw.js` | Offline cache, network first |
 | `manifest.webmanifest`, `icon.svg` | Add to Home Screen |
 | `vercel.json` | noindex, security headers and cache headers |
@@ -36,6 +37,7 @@ Open `index.html`. Content lives in three marked blocks:
   - `areas`, `cats`: the filter tabs. A tab only shows if a place uses it.
   - `eatTips`, `exploreTips`, `info`: collapsible guides with `img`, `steps` (numbered), `list` or `phr`. In the Info tab, `info` shows as photo boxes ("Other Information") that open a detail page, so give each one an `img`.
   - `plan`: the Now / Next card. `at` is local time with its UTC offset. `fix:1` = fixed time.
+  - `itin`: Info > Itinerary (`#info/itin`), the shopping route 15–21 Jan. Times are Japan time. Each stop: `t` time, `k` dot colour (`go`, `see`, `shop`, `eat`), `n` name, `img` photo key for the card, `h` small line, `q` map search, `ap:1` = estimated time (shown with ~). `ll` = pin on the day map (`#r/<date>`). If you move a stop or change its time, its route leg in `maps.json` (`to`) must change too. Stops added with the + button are saved on that phone only. It is separate from `days` and `plan`: change both if a shared travel time changes.
   - `verified`: the "Last checked" date.
   - `visa`: Info > Our visa waivers. One line per person (`r` role, `n` name) plus dates and notes. Only names and dates: never add registration numbers or the personal QR codes (the site is public).
   - `faq`: the FAQ button at the top of each page. `q` question, `a` answer, optional `go` = tab to open.
